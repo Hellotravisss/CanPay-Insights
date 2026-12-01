@@ -4738,4 +4738,133 @@ If your 2026 salary is already above $74,600, a year-end bonus on top of it will
 The 2026 CPP maximum pensionable earnings ($74,600) and EI maximum insurable earnings ($68,900) are the figures the Canada Revenue Agency and Service Canada publish each year for CPP and EI payroll deductions, and match the constants the CanPay Insights tax engine already uses throughout its 2026 coverage, including [our CPP 2027 ceiling article](/blog/cpp-2027-ceiling-confirmed) and [EI premium rate article](/blog/ei-premium-rate-2027). The general description of the CRA's bonus withholding method reflects how Canadian payroll software commonly calculates withholding on irregular payments; it describes withholding only, not final tax liability, which this article computes directly. All bonus and take-home figures are calculated by the CanPay Insights tax engine using 2026 federal and provincial tax brackets, CPP/CPP2, and EI, for a single filer with basic personal amounts only, paid bi-weekly, with no other deductions or credits claimed. This is general information, not financial or tax advice.
 `,
   },
+  {
+    id: 'study-43',
+    slug: 'cra-2027-tax-brackets-confirmed',
+    title: '2027 Tax Brackets Confirmed: CRA Sets Indexation at 2.6%',
+    subtitle:
+      "The CRA has posted the 2027 indexation rate — 2.6%, up from 2.0% in 2026 — which moves the federal tax brackets and the basic personal amount for next year. Nobody's rate changes; the income it takes to reach each rate does.",
+    excerpt:
+      "The CRA's 2027 indexation rate is 2.6%, confirmed on its indexation adjustment page dated November 26, 2026. The federal 14% bracket now covers the first $60,044 of income (up from $58,523), and the basic personal amount rises to $16,879 (up from $16,452). Run the two years' numbers against the same $75,000 salary and the 2027 federal tax bill is $158.65 lower — down from what 2026's brackets would have charged on the identical income.",
+    metaTitle: '2027 Tax Brackets Confirmed: CRA Sets Indexation at 2.6%',
+    metaDescription:
+      "The CRA confirms 2027 indexation at 2.6%: the basic personal amount rises to $16,879 and the 14% bracket extends to $60,044.",
+    keywords: [
+      '2027 tax brackets canada',
+      'cra indexation rate 2027',
+      'basic personal amount 2027',
+      'federal tax brackets 2027',
+      'canada income tax changes 2027',
+      '2027 indexation adjustment',
+    ],
+    category: 'news',
+    tags: ['CRA', 'Tax Brackets', 'Indexation', '2027'],
+    publishedAt: '2026-12-01',
+    readTime: 6,
+    imageUrl: '/blog/covers/cra-2027-tax-brackets-confirmed.png',
+    directAnswer:
+      "The Canada Revenue Agency has confirmed the 2027 indexation rate at 2.6%, up from 2.0% in 2026, on its indexation adjustment page (dated November 26, 2026). That moves every indexed federal tax figure: the first federal tax bracket (still 14%, unchanged since 2026) now covers income up to $60,044, up from $58,523, and the maximum basic personal amount rises to $16,879, up from $16,452. None of the rates themselves changed — only the income thresholds at which each rate starts. Comparing the two years' brackets and basic personal amounts at the same salary, a worker earning $75,000 or $100,000 owes $158.65 less federal tax under the 2027 numbers — down from what 2026's brackets and basic personal amount would charge on identical income; a worker earning $40,000 or $50,000 owes $59.78 less, down from 2026's figures, purely from the bigger basic personal amount.",
+    faq: [
+      {
+        question: "What is the CRA's 2027 indexation rate, and how does it compare to recent years?",
+        answer:
+          "2.6%, confirmed on the CRA's indexation adjustment page, dated November 26, 2026. That is up from 2.0% in 2026, but still below 2.7% in 2025 and well below 4.7% in 2024 — the indexation rate tracks a 12-month measure of inflation, so it moves with the Consumer Price Index rather than following a fixed schedule.",
+      },
+      {
+        question: 'What are the new 2027 federal tax brackets?',
+        answer:
+          "14% on the first $60,044 of taxable income (up from $58,523 in 2026), 20.5% from $60,044 to $120,088 (was $58,523 to $117,045), 26% from $120,088 to $186,157 (was $117,045 to $181,440), 29% from $186,157 to $265,203 (was $181,440 to $258,482), and 33% above $265,203 (was above $258,482). Every rate is unchanged — the 14% lowest rate has been locked in by law since 2026 — only the thresholds moved, by the confirmed 2.6%.",
+      },
+      {
+        question: 'How much does the basic personal amount rise in 2027?',
+        answer:
+          "The maximum federal basic personal amount — the income every taxpayer shelters from federal tax before any other credits — rises to $16,879 for the 2027 tax year, a $427 increase. As a federal tax credit at the 14% lowest rate, that extra $427 of sheltered income is worth $59.78 in reduced federal tax to anyone whose net income stays below the credit's phase-out range, which also moved: it now starts at $186,157 and finishes at $265,203 net income, above which the credit drops to a base amount of $15,214.",
+      },
+      {
+        question: 'How much is this actually worth on my paycheque, in dollars?',
+        answer:
+          "Comparing federal tax only, at the same salary under each year's brackets and basic personal amount: at $40,000 or $50,000, both years still fall entirely in the lowest bracket, so the only difference is the bigger basic personal amount — a flat $59.78 saved. At $75,000 or $100,000, both years fall in the second bracket (20.5%), so the saving is $158.65 — the $59.78 basic-personal-amount saving plus roughly $98.87 from more income being taxed at 14% instead of 20.5%. These are CanPay Insights' own calculations comparing the confirmed 2026 and 2027 federal brackets and basic personal amount at a fixed income; they exclude CPP, EI, and provincial tax, and are not themselves published by the CRA.",
+      },
+      {
+        question: 'Does this change my tax bill for 2026, or anything on my current paycheque?',
+        answer:
+          "No. These figures apply to the 2027 tax year — income earned, and payroll deducted, from January 1, 2027 onward. Your 2026 federal brackets and basic personal amount stay exactly as they've been all year: 14% on the first $58,523, and a maximum basic personal amount of $16,452.",
+      },
+      {
+        question: "What else moves because of this year's 2.6% indexation?",
+        answer:
+          "A long list of income-tested benefits and credits, all confirmed on the same CRA page: the Canada Workers Benefit, Canada Child Benefit, Child Disability Benefit, and Canada Groceries and Essentials Benefit amounts and thresholds (most taking effect with the new benefit year starting July 2027, rather than January), the age amount, disability amount, and medical expense thresholds, and the Old Age Security repayment (clawback) threshold, which rises to $97,801. The 2027 TFSA limit ($7,500) and CPP ceiling ($76,700) are confirmed separately and were already covered in our [TFSA and RRSP](/blog/tfsa-rrsp-limits-2027) and [CPP ceiling](/blog/cpp-2027-ceiling-confirmed) articles.",
+      },
+    ],
+    content: `
+## The number behind every other 2027 figure just got confirmed
+
+Each year the Canada Revenue Agency adjusts a long list of federal tax figures for inflation — not by legislating new numbers one at a time, but by applying a single indexation rate to all of them at once. For 2027, that rate is **2.6%**, confirmed on the CRA's [indexation adjustment page](https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html), which carries a page-modified date of November 26, 2026.
+
+That single number is why the federal tax brackets, the basic personal amount, the Canada Workers Benefit, the Canada Child Benefit, and dozens of other thresholds all move by roughly the same percentage every year. None of the tax *rates* change — the lowest federal rate has been locked at 14% since 2026, and the four rates above it (20.5%, 26%, 29%, 33%) haven't moved in years. What changes is the income it takes to reach each rate.
+
+### How this year's rate compares
+
+| Tax year | Indexation increase |
+| --- | --- |
+| 2024 | 4.7% |
+| 2025 | 2.7% |
+| 2026 | 2.0% |
+| **2027** | **2.6%** |
+
+2027's rate is higher than 2026's, reversing two straight years of slowing indexation — but it's still below 2025's 2.7%, and well below 2024's 4.7%. The rate tracks a 12-month measure of consumer price inflation, so it rises and falls with it rather than following a fixed schedule.
+
+## The 2027 federal tax brackets
+
+| 2027 taxable income | Rate | vs. the prior tax year |
+| --- | --- | --- |
+| $0 – $60,044 | 14% | up from $0 – $58,523 |
+| $60,044 – $120,088 | 20.5% | up from $58,523 – $117,045 |
+| $120,088 – $186,157 | 26% | up from $117,045 – $181,440 |
+| $186,157 – $265,203 | 29% | up from $181,440 – $258,482 |
+| Above $265,203 | 33% | up from above $258,482 |
+
+Every threshold rose by the confirmed 2.6% (rounded to the nearest dollar by the CRA). The practical effect: anyone whose income doesn't change from 2026 to 2027 gets to keep a slightly larger share of it taxed at the lower rate just below them, because the ceiling of each bracket moved up while their income stood still.
+
+## The basic personal amount rises too
+
+| Figure | 2027 | vs. the prior tax year |
+| --- | --- | --- |
+| Maximum basic personal amount | **$16,879** | up from $16,452 |
+| Base basic personal amount (high-income) | **$15,214** | up from $14,829 |
+| Net income where the credit starts phasing down | $186,157 | up from $181,440 |
+| Net income where the credit reaches its base amount | $265,203 | up from $258,482 |
+
+The basic personal amount is the income every taxpayer shelters from federal tax before any other credit, applied as a 14% tax credit rather than a straight deduction. Its bigger 2027 maximum, on its own, is worth **$427 × 14% = $59.78** in reduced federal tax to anyone whose net income stays below the phase-out range.
+
+## What that's actually worth on your paycheque
+
+Holding income fixed and comparing the two years' brackets and basic personal amount directly shows how much the indexation itself is worth — separate from any raise:
+
+| Annual salary | 2026 federal tax | 2027 federal tax (same income) | Saved |
+| --- | --- | --- | --- |
+| $40,000 | $3,296.72 | $3,236.94 | $59.78 |
+| $50,000 | $4,696.72 | $4,636.94 | $59.78 |
+| $75,000 | $9,267.73 | $9,109.08 | $158.65 |
+| $100,000 | $14,392.73 | $14,234.08 | $158.65 |
+
+At $40,000 and $50,000, both years' income sits entirely inside the lowest 14% bracket, so the only difference is the bigger basic personal amount — a flat $59.78. At $75,000 and $100,000, both years' income reaches into the second bracket (20.5%), so the saving is larger: $158.65, made up of the same $59.78 basic-personal-amount effect plus about $98.87 from an extra $1,521 of income now taxed at 14% instead of 20.5%. These are CanPay Insights' own calculations — federal tax only, before CPP, EI, or provincial tax, assuming a single filer claiming only the basic personal amount with identical income in both years — not figures published by the CRA.
+
+## Not a 2026 change
+
+None of this touches your current paycheque. Everything above applies to income earned, and tax deducted, from January 1, 2027 onward. Your 2026 federal bracket and basic personal amount are unchanged for the rest of this year: 14% on the first $58,523, with a maximum basic personal amount of $16,452.
+
+## The same 2.6% moves a long list of other figures
+
+The CRA's indexation adjustment page applies the same rate across dozens of other thresholds, most of which take effect with the new benefit year starting July 2027 rather than January: the Canada Workers Benefit, the Canada Child Benefit, the Child Disability Benefit, the Canada Groceries and Essentials Benefit, the age amount, the disability amount, and the Old Age Security repayment (clawback) threshold, which rises to $97,801. Two related 2027 figures were already confirmed separately and covered on this site: the [2027 TFSA contribution limit ($7,500) and RRSP limit](/blog/tfsa-rrsp-limits-2027), and the [2027 CPP earnings ceiling ($76,700)](/blog/cpp-2027-ceiling-confirmed), both of which follow their own indexing formulas rather than the personal-income-tax indexation rate.
+
+## See it against your own paycheque
+
+For your exact 2026 take-home pay under today's rules, use the free [CanPay Insights take-home pay calculator](/), or see how a marginal tax rate differs from your average rate in our [marginal vs. average tax rate guide](/marginal-vs-average-tax-rate). For CPP and EI on their own, see the [CPP & EI calculator](/cpp-ei-calculator); for a province-by-province view of take-home pay generally, see [compare provinces](/compare-provinces).
+
+## Sources & disclaimer
+
+The 2027 indexation rate (2.6%), the 2027 federal tax bracket thresholds ($60,044, $120,088, $186,157, $265,203), the 2027 basic personal amount figures ($16,879 maximum, $15,214 base, with the phase-out range from $186,157 to $265,203), and the other 2027 figures cited above (Old Age Security repayment threshold of $97,801, and the general list of benefits affected) are quoted directly from the Canada Revenue Agency's ["Indexation adjustment for personal income tax and benefit amounts" page](https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html). That CRA page carries a page-modified date of November 26, 2026. The federal bracket thresholds for the prior tax year ($58,523, $117,045, $181,440, $258,482) and basic personal amount figures ($16,452 maximum) match the constants the CanPay Insights tax engine already uses. The history of indexation rates by year (4.7% for 2024, 2.7% for 2025, 2.0% for 2026) is drawn from the same CRA page's own historical figures. The salary-by-salary federal tax comparison is CanPay Insights' own arithmetic, applying the confirmed 2027 brackets and basic personal amount to fixed incomes and comparing the result down from what the prior tax year's brackets would have charged; it is not itself quoted from a government source, and excludes CPP, EI, and provincial tax. This is general information, not tax or financial advice — confirm your own figures with the [Canada Revenue Agency](https://www.canada.ca/en/revenue-agency.html).
+`,
+  },
 ];

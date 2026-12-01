@@ -1,0 +1,35 @@
+{
+ "head": [
+  [
+   "2027 indexation confirmed: ",
+   "2.6%",
+   "."
+  ],
+  [
+   "Basic personal amount hits ",
+   "$16,879",
+   "."
+  ]
+ ],
+ "sub": "CRA sets next year's tax brackets — nobody's rate changes, the income it takes to reach it does.",
+ "pill": "14% bracket now covers the first $60,044 of income, up from $58,523",
+ "label": "CANPAY INSIGHTS · CRA CONFIRMED · 2027 TAX YEAR",
+ "tiles": [
+  [
+   "$60,044 — 2027 top of 14% bracket",
+   "up from $58,523 in 2026"
+  ],
+  [
+   "$16,879 — 2027 basic personal amount",
+   "up from $16,452 in 2026"
+  ],
+  [
+   "2.6% — 2027 indexation rate",
+   "up from 2.0% in 2026"
+  ],
+  [
+   "$158.65 — federal tax saved",
+   "at $75,000, same salary both years"
+  ]
+ ]
+}
