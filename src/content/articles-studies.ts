@@ -4867,4 +4867,143 @@ For your exact 2026 take-home pay under today's rules, use the free [CanPay Insi
 The 2027 indexation rate (2.6%), the 2027 federal tax bracket thresholds ($60,044, $120,088, $186,157, $265,203), the 2027 basic personal amount figures ($16,879 maximum, $15,214 base, with the phase-out range from $186,157 to $265,203), and the other 2027 figures cited above (Old Age Security repayment threshold of $97,801, and the general list of benefits affected) are quoted directly from the Canada Revenue Agency's ["Indexation adjustment for personal income tax and benefit amounts" page](https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html). That CRA page carries a page-modified date of November 26, 2026. The federal bracket thresholds for the prior tax year ($58,523, $117,045, $181,440, $258,482) and basic personal amount figures ($16,452 maximum) match the constants the CanPay Insights tax engine already uses. The history of indexation rates by year (4.7% for 2024, 2.7% for 2025, 2.0% for 2026) is drawn from the same CRA page's own historical figures. The salary-by-salary federal tax comparison is CanPay Insights' own arithmetic, applying the confirmed 2027 brackets and basic personal amount to fixed incomes and comparing the result down from what the prior tax year's brackets would have charged; it is not itself quoted from a government source, and excludes CPP, EI, and provincial tax. This is general information, not tax or financial advice — confirm your own figures with the [Canada Revenue Agency](https://www.canada.ca/en/revenue-agency.html).
 `,
   },
+  {
+    id: 'study-44',
+    slug: 'average-weekly-earnings-september-2026',
+    title: "Canada's Average Paycheque Hit $1,357.92 a Week in September — Here's the After-Tax Number by Province",
+    subtitle:
+      "Statistics Canada's payroll survey — a different measure than the monthly jobs report — put average weekly earnings at $1,357.92 in September 2026, up 3.3% from a year earlier. We ran that figure, and every province's own number, through the CanPay Insights tax engine.",
+    excerpt:
+      "Statistics Canada's Survey of Employment, Payrolls and Hours put average weekly earnings at $1,357.92 in September 2026, up 3.3% year-over-year, in a release published November 26, 2026. Annualized, that is $70,611.84 in gross pay. Run through the CanPay Insights tax engine for a single worker claiming only the basic personal amount, an Ontario resident earning exactly that keeps $54,187.87 of it — an effective deduction rate of 23.3%. Here is the same math for every province and territory, using each one's own average weekly earnings.",
+    metaTitle: 'Average Paycheque Hits $1,357.92/Week in September',
+    metaDescription:
+      "StatCan's payroll survey: Canada's average weekly earnings hit $1,357.92 in September 2026, up 3.3%. See what that nets after tax, by province.",
+    keywords: [
+      'average weekly earnings canada 2026',
+      'average salary canada 2026',
+      'statistics canada payroll survey september 2026',
+      'seph average weekly earnings',
+      'canada job vacancies september 2026',
+      'average canadian paycheque after tax',
+    ],
+    category: 'news',
+    tags: ['Wage Growth', 'Statistics Canada', 'Payroll', '2026'],
+    publishedAt: '2026-12-02',
+    readTime: 7,
+    imageUrl: '/blog/covers/average-weekly-earnings-september-2026.png',
+    directAnswer:
+      "Statistics Canada's Survey of Employment, Payrolls and Hours (SEPH) — a different survey than the monthly Labour Force Survey that this site's other wage coverage usually tracks — put average weekly earnings in Canada at $1,357.92 in September 2026, up 3.3% year-over-year, in a release published November 26, 2026. Annualized (× 52), that is $70,611.84 in gross pay. Run through the CanPay Insights tax engine for a single full-time worker claiming only the basic personal amount, that income nets $54,187.87 a year ($1,042.07 a week) in Ontario, a 23.3% effective deduction rate once federal tax, provincial tax, CPP, and EI are all counted. The same release also reported payroll employment up 127,800 (+0.7%) year-over-year and job vacancies at 528,100, their first month-over-month increase since December 2025.",
+    faq: [
+      {
+        question: "What exactly did Statistics Canada report, and how is it different from the Labour Force Survey?",
+        answer:
+          "Statistics Canada's Survey of Employment, Payrolls and Hours (SEPH) for September 2026, released November 26, 2026, reported average weekly earnings of $1,357.92, up 3.3% year-over-year. SEPH draws on employer payroll records, unlike the Labour Force Survey (LFS) this site covers monthly, which phones households and reports an hourly wage figure. The two surveys measure different things — SEPH's weekly-earnings figure reflects total pay including overtime and bonuses, divided by payroll employee counts, so it can move for reasons unrelated to any single worker's raise, such as a shift in the mix of full-time versus part-time jobs.",
+      },
+      {
+        question: 'How much is $1,357.92 a week after tax?',
+        answer:
+          "It depends on province, because provincial tax rates differ. Annualized to $70,611.84 and run through the CanPay Insights tax engine for a single filer claiming only the basic personal amount: an Ontario resident keeps $54,187.87 a year ($1,042.07 a week), a 23.3% effective deduction rate. These are CanPay Insights' own calculations applying 2026 federal and provincial tax, CPP/CPP2, and EI to the SEPH national figure; they are not themselves published by Statistics Canada.",
+      },
+      {
+        question: 'Which province had the highest and lowest average weekly earnings in September 2026?',
+        answer:
+          "Among the 10 provinces, Alberta had the highest average weekly earnings at $1,409.70 (up 3.1% year-over-year), and Nova Scotia had the lowest at $1,220.78 (up 2.9%). All three territories reported higher averages than every province — Nunavut topped the whole country at $1,918.95, up a striking 8.2% year-over-year, a figure that moves more than provincial figures do because the territory's payroll base is much smaller.",
+      },
+      {
+        question: 'Why did Prince Edward Island show 13.3% year-over-year wage growth — is that real?',
+        answer:
+          "That figure (average weekly earnings of $1,292.62, up 13.3% year-over-year) is exactly what Statistics Canada's September 2026 SEPH release reports for P.E.I. We are not aware of a data correction or footnote attached to it as of this writing. It is plausible rather than certainly representative of typical P.E.I. raises: SEPH figures for small provinces and territories are based on far fewer payroll records than Ontario or Quebec, so a shift in which employers or industries are hiring can swing the average sharply without reflecting a province-wide pay increase. Treat single-month, small-jurisdiction SEPH changes as noisier than the national figure.",
+      },
+      {
+        question: 'What else did the September 2026 release show about jobs?',
+        answer:
+          "Payroll employment was 'little changed' in September (+9,700; +0.1%), following a cumulative decline of 31,400 (-0.2%) in July and August, but was up 127,800 (+0.7%) over the prior 12 months. Job vacancies rose to 528,100, up 17,300 (+3.4%) from August — described by Statistics Canada as the first increase in job vacancies since December 2025 — and up 35,900 (+7.3%) year-over-year.",
+      },
+      {
+        question: 'Does this change my own paycheque?',
+        answer:
+          "No. This is a national statistical average, not a rate or threshold that applies to any individual's pay. Your own take-home pay depends on your actual salary, province, and pay frequency — use the free [CanPay Insights calculator](/) to run your own numbers, or [compare provinces](/compare-provinces) to see how the same salary differs across the country.",
+      },
+    ],
+    content: `
+## A different survey, with a different number
+
+Most of this site's wage coverage tracks the Labour Force Survey (LFS) — the monthly household survey that produces Canada's unemployment rate and an average *hourly* wage. Statistics Canada runs a second, separate survey of employers' own payroll records: the Survey of Employment, Payrolls and Hours (SEPH). Its headline figure is average *weekly* earnings, and its September 2026 edition — [released November 26, 2026](https://www150.statcan.gc.ca/n1/daily-quotidien/261126/dq261126a-eng.htm) — just landed.
+
+**Average weekly earnings across Canada hit $1,357.92 in September 2026, up 3.3% year-over-year.** Statistics Canada notes this figure reflects total pay, including overtime and bonuses, and can move for reasons unrelated to individual raises — such as a shift in the mix of full-time and part-time jobs, or in which industries are hiring.
+
+### The rest of the release
+
+| Measure | September 2026 | Change |
+| --- | --- | --- |
+| Payroll employment | — | +9,700 (+0.1%) from August; +127,800 (+0.7%) year-over-year |
+| Job vacancies | 528,100 | +17,300 (+3.4%) from August — first increase since December 2025; +35,900 (+7.3%) year-over-year |
+
+Payroll employment had slipped a cumulative 31,400 (-0.2%) over July and August, so September's small gain breaks that run, even as the year-over-year trend stayed positive.
+
+## What $1,357.92 a week is worth after tax
+
+Annualized (× 52 weeks), the national average weekly earnings figure works out to **$70,611.84** in gross annual pay — a calculation Statistics Canada does not itself publish, but one anyone comparing this figure to an annual salary would naturally make. Running that income through the CanPay Insights tax engine for a single full-time worker claiming only the basic personal amount, with 2026 federal and provincial tax, CPP/CPP2, and EI all applied:
+
+| Measure | Amount (Ontario) |
+| --- | --- |
+| Take-home / year | **$54,187.87** |
+| Take-home / week | $1,042.07 |
+| Effective deduction rate | 23.3% |
+
+## Every province and territory, using its own average
+
+The national figure blends very different provincial numbers. Here is each province and territory's own September 2026 average weekly earnings, as reported by Statistics Canada:
+
+| Province/territory | Avg. weekly earnings (Sept. 2026) | 12-month change |
+| --- | --- | --- |
+| Nunavut | $1,918.95 | +8.2% |
+| Northwest Territories | $1,773.27 | +1.5% |
+| Yukon | $1,536.40 | +1.2% |
+| Alberta | $1,409.70 | +3.1% |
+| Ontario | $1,393.46 | +3.2% |
+| British Columbia | $1,374.36 | +4.9% |
+| Saskatchewan | $1,318.72 | +3.5% |
+| Quebec | $1,302.35 | +2.5% |
+| Newfoundland and Labrador | $1,300.81 | +0.9% |
+| Prince Edward Island | $1,292.62 | +13.3% |
+| New Brunswick | $1,271.76 | +6.1% |
+| Manitoba | $1,235.55 | +3.9% |
+| Nova Scotia | $1,220.78 | +2.9% |
+
+Annualized, and run through the CanPay Insights tax engine the same way as the national figure above, each jurisdiction's own average turns into:
+
+| Province/territory | Annualized gross | Take-home / year | Take-home / week | Effective deduction rate |
+| --- | --- | --- | --- | --- |
+| Alberta | $73,304.40 | $56,253.21 | $1,081.79 | 23.3% |
+| Ontario | $72,459.92 | $55,400.94 | $1,065.40 | 23.5% |
+| British Columbia | $71,466.72 | $55,332.35 | $1,064.08 | 22.6% |
+| Saskatchewan | $68,573.44 | $51,780.42 | $995.78 | 24.5% |
+| Quebec | $67,722.20 | $49,732.93 | $956.40 | 26.6% |
+| Newfoundland and Labrador | $67,642.12 | $50,291.79 | $967.15 | 25.7% |
+| Prince Edward Island | $67,216.24 | $49,776.83 | $957.25 | 25.9% |
+| New Brunswick | $66,131.52 | $49,714.55 | $956.05 | 24.8% |
+| Manitoba | $64,248.60 | $48,369.76 | $930.19 | 24.7% |
+| Nova Scotia | $63,480.56 | $46,758.44 | $899.20 | 26.3% |
+| Yukon | $79,892.80 | $60,966.47 | $1,172.43 | 23.7% |
+| Northwest Territories | $92,210.04 | $69,681.39 | $1,340.03 | 24.4% |
+| Nunavut | $99,785.40 | $76,498.28 | $1,471.12 | 23.3% |
+
+*Take-home figures are CanPay Insights' own calculations — 2026 federal and provincial tax brackets, CPP/CPP2 (QPP/QPP2 and QPIP in Quebec), and EI, for a single full-time worker with the basic personal amount only — applied to each jurisdiction's own September 2026 average weekly earnings, annualized. They are not themselves published by Statistics Canada, and a real paycheque varies with credits, benefits, and actual hours.*
+
+Alberta's lower provincial tax burden puts it ahead of Ontario on take-home pay despite a smaller gross figure, while Nova Scotia's combination of the lowest average earnings and one of the higher provincial tax rates gives it the smallest take-home figure among the provinces. All three territories report higher average earnings than every province, with Nunavut topping the whole country at $1,918.95 a week.
+
+### A word on P.E.I.'s outlier number
+
+Prince Edward Island's reported 13.3% year-over-year increase stands well above every other province's growth rate. That is exactly what Statistics Canada's release shows, with no correction or footnote attached as of this writing — but SEPH figures for small jurisdictions rest on far fewer payroll records than Ontario or Quebec, so a shift in which employers are adding staff can swing a small province's average sharply in a single month without reflecting a broad-based pay increase there.
+
+## What it means for your own paycheque
+
+$1,357.92 a week is a national average, not anyone's actual salary. Your own take-home pay depends on your real income, province, and pay frequency. Use the free [CanPay Insights take-home pay calculator](/salary-after-tax-canada) to run your own numbers, or use [compare provinces](/compare-provinces) to see how the same salary changes across the country. For CPP and EI on their own, see the [CPP & EI calculator](/cpp-ei-calculator); for the Labour Force Survey's hourly-wage series this site tracks monthly, see our [September 2026 wage growth coverage](/blog/wage-growth-september-2026).
+
+## Sources & disclaimer
+
+Average weekly earnings ($1,357.92 national, with the per-province and per-territory figures cited above), the year-over-year change (3.3% national, with province/territory changes as cited), payroll employment figures (+9,700 in September, a 31,400 cumulative July–August decline, +127,800 year-over-year), and job vacancy figures (528,100, +17,300 from August, +35,900 year-over-year) are all quoted directly from Statistics Canada's ["Payroll employment, earnings and hours, and job vacancies, September 2026"](https://www150.statcan.gc.ca/n1/daily-quotidien/261126/dq261126a-eng.htm) release, published November 26, 2026. The annualized gross figures (weekly earnings × 52), and every take-home, effective-deduction-rate, and weekly-take-home figure in this article, are CanPay Insights' own calculations using the 2026 tax engine for a single full-time worker claiming only the basic personal amount; none of those derived figures are themselves published by Statistics Canada. This is general information, not financial or tax advice.
+`,
+  },
 ];
