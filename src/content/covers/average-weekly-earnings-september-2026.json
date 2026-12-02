@@ -1,0 +1,35 @@
+{
+ "head": [
+  [
+   "Average paycheque hits ",
+   "$1,357.92",
+   " a week —"
+  ],
+  [
+   "up ",
+   "3.3%",
+   " year-over-year."
+  ]
+ ],
+ "sub": "Statistics Canada payroll survey (SEPH), September 2026, released November 26, 2026.",
+ "pill": "Annualized to $70,611.84 — nets $54,187.87 in Ontario, after tax",
+ "label": "SEPTEMBER 2026 SEPH · AFTER-TAX FIGURES · CANPAY INSIGHTS TAX ENGINE",
+ "tiles": [
+  [
+   "$1,357.92/week national average",
+   "Up 3.3% year-over-year, per StatCan's payroll survey"
+  ],
+  [
+   "$1,409.70/week in Alberta",
+   "Highest average among the 10 provinces"
+  ],
+  [
+   "528,100 job vacancies",
+   "First month-over-month rise since Dec. 2025"
+  ],
+  [
+   "23.3% effective deduction rate",
+   "On the national average, annualized, in Ontario"
+  ]
+ ]
+}
