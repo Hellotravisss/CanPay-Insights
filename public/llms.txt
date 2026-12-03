@@ -77,6 +77,7 @@ CanPay Insights is an independent project based in Vancouver, Canada. All figure
 - [What a $5,000 year-end bonus nets you, province by province, 2026 — more once you've cleared the CPP/EI ceiling](https://canpayinsights.ca/blog/year-end-bonus-after-tax-2026)
 - [2027 tax brackets confirmed — CRA sets indexation at 2.6%, basic personal amount hits $16,879](https://canpayinsights.ca/blog/cra-2027-tax-brackets-confirmed)
 - [Canada's average paycheque hits $1,357.92/week, up 3.3% — the after-tax number by province, September 2026](https://canpayinsights.ca/blog/average-weekly-earnings-september-2026)
+- [$60,000 salary: take-home pay by province, 2026 — Nunavut $48,773 vs. Nova Scotia $44,726](https://canpayinsights.ca/blog/take-home-pay-60000-by-province-2026)
 
 ## Key 2026 facts
 - The federal lowest income-tax bracket is cut from 15% to 14% in 2026.

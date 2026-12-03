@@ -1,0 +1,35 @@
+{
+ "head": [
+  [
+   "A ",
+   "$60,000",
+   " salary."
+  ],
+  [
+   "Up to ",
+   "$4,047",
+   " apart."
+  ]
+ ],
+ "sub": "Same salary, same year — what 13 provinces actually pay you.",
+ "pill": "Nunavut nets $48,773 — Nova Scotia nets just $44,726",
+ "label": "2026 TAX BRACKETS · SAME $60,000 SALARY · CANPAY INSIGHTS TAX ENGINE",
+ "tiles": [
+  [
+   "$48,773/yr — Nunavut",
+   "Lowest effective rate in Canada, 18.7%"
+  ],
+  [
+   "$44,726/yr — Nova Scotia",
+   "Highest effective rate in Canada, 25.5%"
+  ],
+  [
+   "$5,338 federal tax",
+   "Nearly identical everywhere except Quebec"
+  ],
+  [
+   "$4,047 gap",
+   "Almost entirely provincial tax, not federal"
+  ]
+ ]
+}
