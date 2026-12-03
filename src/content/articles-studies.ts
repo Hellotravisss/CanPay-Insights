@@ -5006,4 +5006,112 @@ $1,357.92 a week is a national average, not anyone's actual salary. Your own tak
 Average weekly earnings ($1,357.92 national, with the per-province and per-territory figures cited above), the year-over-year change (3.3% national, with province/territory changes as cited), payroll employment figures (+9,700 in September, a 31,400 cumulative July–August decline, +127,800 year-over-year), and job vacancy figures (528,100, +17,300 from August, +35,900 year-over-year) are all quoted directly from Statistics Canada's ["Payroll employment, earnings and hours, and job vacancies, September 2026"](https://www150.statcan.gc.ca/n1/daily-quotidien/261126/dq261126a-eng.htm) release, published November 26, 2026. The annualized gross figures (weekly earnings × 52), and every take-home, effective-deduction-rate, and weekly-take-home figure in this article, are CanPay Insights' own calculations using the 2026 tax engine for a single full-time worker claiming only the basic personal amount; none of those derived figures are themselves published by Statistics Canada. This is general information, not financial or tax advice.
 `,
   },
+  {
+    id: 'study-45',
+    slug: 'take-home-pay-60000-by-province-2026',
+    title: '$60,000 Salary: What You Actually Take Home, Province by Province (2026)',
+    subtitle:
+      'A round, common benchmark salary run through the same 2026 tax engine that is checked row-by-row against the CRA payroll deduction tables, in all 13 provinces and territories.',
+    excerpt:
+      'A $60,000 salary nets $48,773 a year in Nunavut but only $44,726 in Nova Scotia — a $4,047 gap, almost all of it provincial tax. Exact 2026 take-home pay, tax, and deductions for all 13 provinces and territories.',
+    metaTitle: 'Take-Home Pay on $60,000 by Province (2026)',
+    metaDescription:
+      'A $60,000 salary nets $44,726 to $48,773 depending on province in 2026, a $4,047 gap. Exact take-home pay, tax, and deductions for all 13.',
+    keywords: [
+      'take home pay 60000 canada',
+      '60000 salary after tax',
+      'take home pay by province 2026',
+      '60k salary canada tax',
+      'salary after tax canada province comparison',
+      'how much is 60000 after tax',
+    ],
+    category: 'news',
+    tags: ['Take-Home Pay', 'Provinces', 'Tax Engine', '2026'],
+    publishedAt: '2026-12-03',
+    readTime: 6,
+    imageUrl: '/blog/covers/take-home-pay-60000-by-province-2026.png',
+    directAnswer:
+      'A $60,000 salary nets between $44,726 (Nova Scotia) and $48,773 (Nunavut) after federal tax, provincial tax, CPP/QPP, and EI in 2026 — a $4,047 gap driven almost entirely by provincial income tax. Ontario nets $47,340 a year ($3,945 a month), British Columbia $47,755, Alberta $47,691, and Quebec $45,329. These are CanPay Insights’ own 2026 calculations, from the same tax engine checked row by row against the CRA’s payroll deduction tables.',
+    faq: [
+      {
+        question: 'How much is $60,000 after tax in Ontario?',
+        answer:
+          'A $60,000 salary nets $47,340 a year in Ontario in 2026, or $3,945 a month, after federal tax, Ontario tax, CPP, and EI — an effective deduction rate of 21.1%.',
+      },
+      {
+        question: 'Which province keeps the most of a $60,000 salary?',
+        answer:
+          'Nunavut. A $60,000 salary there nets $48,773 a year, an 18.7% effective deduction rate, the lowest in the country, because the territory has the lowest provincial/territorial tax rates in Canada.',
+      },
+      {
+        question: 'Which province takes the most tax from a $60,000 salary?',
+        answer:
+          'Nova Scotia. The same $60,000 salary nets just $44,726 there, a 25.5% effective deduction rate, the highest of any province or territory in 2026.',
+      },
+      {
+        question: 'How much CPP and EI do I pay on a $60,000 salary?',
+        answer:
+          'CPP and EI together come to $4,340 a year in every province except Quebec, where CPP is replaced by the Quebec Pension Plan and QPIP, totalling $4,598 — a net $258 more, since Quebec’s QPP and QPIP premiums outweigh its own, slightly lower EI rate.',
+      },
+      {
+        question: 'Why is federal tax lower in Quebec but take-home pay still near the bottom?',
+        answer:
+          'Quebec residents get a federal tax abatement worth $911 on a $60,000 salary, so federal tax is $4,427 instead of $5,338 everywhere else. But Quebec’s own provincial tax on that salary is $5,647, among the highest in Canada, which more than cancels out the abatement.',
+      },
+      {
+        question: 'Does the provincial ranking change at $60,000 versus other salaries?',
+        answer:
+          'Yes, in two spots — and $60,000 is exactly where the switch happens. At $55,000, Newfoundland and Labrador edges out Manitoba, and Quebec edges out Prince Edward Island. At $60,000 and at $65,000, both pairs flip: Manitoba moves ahead of Newfoundland and Labrador, and Prince Edward Island moves ahead of Quebec. Nunavut and Nova Scotia stay at the top and bottom of the list at every income level checked.',
+      },
+    ],
+    content: `
+## A $60,000 salary is not the same paycheque everywhere
+
+Gross pay of $60,000 — a common, round benchmark salary — looks identical on an offer letter no matter where in Canada the job is. What lands in the bank account does not. We ran that exact salary — single filer, no other income, bi-weekly pay — through the CanPay Insights tax engine for all 13 provinces and territories, the same engine checked row by row against the CRA's T4032 payroll deduction tables before every release.
+
+## 2026 take-home pay on $60,000, every province and territory
+
+| Rank | Province | Take-home / year | Take-home / month | Federal tax | Provincial tax | CPP/QPP + EI | Total deductions | Effective rate |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Nunavut | **$48,773** | $4,064 | $5,338 | $1,549 | $4,340 | $11,227 | 18.7% |
+| 2 | Northwest Territories | **$47,938** | $3,995 | $5,338 | $2,384 | $4,340 | $12,062 | 20.1% |
+| 3 | Yukon | **$47,885** | $3,990 | $5,338 | $2,437 | $4,340 | $12,115 | 20.2% |
+| 4 | British Columbia | **$47,755** | $3,980 | $5,338 | $2,567 | $4,340 | $12,245 | 20.4% |
+| 5 | Alberta | **$47,691** | $3,974 | $5,338 | $2,631 | $4,340 | $12,309 | 20.5% |
+| 6 | Ontario | **$47,340** | $3,945 | $5,338 | $2,982 | $4,340 | $12,660 | 21.1% |
+| 7 | Saskatchewan | **$46,520** | $3,877 | $5,338 | $3,802 | $4,340 | $13,480 | 22.5% |
+| 8 | New Brunswick | **$46,048** | $3,837 | $5,338 | $4,274 | $4,340 | $13,952 | 23.3% |
+| 9 | Manitoba | **$45,772** | $3,814 | $5,338 | $4,550 | $4,340 | $14,228 | 23.7% |
+| 10 | Newfoundland and Labrador | **$45,763** | $3,814 | $5,338 | $4,559 | $4,340 | $14,237 | 23.7% |
+| 11 | Prince Edward Island | **$45,447** | $3,787 | $5,338 | $4,875 | $4,340 | $14,553 | 24.3% |
+| 12 | Quebec | **$45,329** | $3,777 | $4,427 | $5,647 | $4,598 | $14,671 | 24.5% |
+| 13 | Nova Scotia | **$44,726** | $3,727 | $5,338 | $5,596 | $4,340 | $15,274 | 25.5% |
+
+The spread between the best and worst outcome on an identical salary is **$4,047 a year** — about $337 a month — between Nunavut and Nova Scotia.
+
+## Why the gap is almost all provincial tax
+
+Look down the federal tax column and it barely moves: **$5,338** in every province except Quebec. CPP and EI barely move either, at **$4,340** everywhere except Quebec. The entire $4,047 spread between the best and worst province comes from provincial income tax, which ranges from **$1,549** in Nunavut to **$5,596** in Nova Scotia — more than a threefold difference on the same income.
+
+The three territories and British Columbia take the least, because their tax brackets and basic personal amounts are more generous at this income level. Atlantic Canada and Quebec take the most, because their provincial brackets climb faster and their basic personal amounts are smaller.
+
+## Quebec is a special case
+
+Quebec workers pay **$911 less federal tax** on $60,000 than everyone else ($4,427 instead of $5,338) — the federal abatement that exists because Quebec runs its own parental insurance (QPIP) and collects its own pension contributions (QPP) instead of relying entirely on federal programs. Quebec residents also pay **$258 more** into QPP/QPIP and EI combined than the rest of Canada ($4,598 versus $4,340).
+
+None of that saves Quebec workers money overall: **provincial tax in Quebec is $5,647** on a $60,000 salary, among the highest in the country, more than enough to offset the federal discount. Net result: $45,329 take-home, second-lowest in Canada.
+
+## $60,000 is exactly where two provinces swap places
+
+This is not simply a scaled-down version of the $55,000 or $65,000 comparisons — and $60,000 happens to sit right at the point where two pairs of provinces trade positions. At $55,000, the order runs Nunavut, Northwest Territories, Yukon, British Columbia, Alberta, Ontario, Saskatchewan, New Brunswick, **Newfoundland and Labrador, Manitoba**, **Quebec, Prince Edward Island**, Nova Scotia. At $60,000 — and again at $65,000 — both of those pairs flip: **Manitoba** moves ahead of **Newfoundland and Labrador**, and **Prince Edward Island** moves ahead of **Quebec**. Nunavut and Nova Scotia stay at the top and bottom of the list at every income level checked; it's only the middle of the pack that reorders, as each province's tax brackets and basic personal amount interact differently with a rising salary.
+
+## What this does and doesn't tell you
+
+This is a single, deliberately plain scenario — one income, no RRSP contribution, no dependants, no other credits — so the 13 numbers are directly comparable to each other. Your own take-home pay will differ if you contribute to an RRSP, claim other credits, or have a different pay frequency. Cost of living also varies enormously between, say, Nunavut and Nova Scotia, so the province that keeps the most of your paycheque is not automatically the one where it goes furthest.
+
+## How we calculated this
+
+Every figure above comes from CanPay Insights' own 2026 tax engine — the same engine whose output is checked, row by row, against the CRA's T4032 payroll deduction tables (claim code 1, bi-weekly) for all 13 jurisdictions, plus the CRA's CPP/EI tables and Revenu Québec's source deduction tables, before any release. Figures are rounded to the nearest dollar. To see your own numbers with your actual salary, deductions, and pay frequency, use the [free take-home pay calculator](/), or jump straight to your own province: [Ontario](/ontario-paycheck-calculator), [British Columbia](/bc-paycheck-calculator), [Alberta](/alberta-paycheck-calculator), [Quebec](/quebec-paycheck-calculator), [Manitoba](/manitoba-paycheck-calculator), [Saskatchewan](/saskatchewan-paycheck-calculator), [Nova Scotia](/nova-scotia-paycheck-calculator), [New Brunswick](/new-brunswick-paycheck-calculator), [Newfoundland and Labrador](/newfoundland-paycheck-calculator), [Prince Edward Island](/pei-paycheck-calculator), [Yukon](/yukon-paycheck-calculator), [Northwest Territories](/northwest-territories-paycheck-calculator), or [Nunavut](/nunavut-paycheck-calculator). For the same comparison at other salaries, see the [$55,000 salary breakdown](/blog/take-home-pay-55000-by-province-2026) and the [$65,000 salary breakdown](/blog/take-home-pay-65000-by-province-2026) by province. For a breakdown of CPP and EI specifically, see the [CPP/EI calculator](/cpp-ei-calculator) and [EI Premium Rate for 2027](/blog/ei-premium-rate-2027). This is general information, not financial advice.
+`,
+  },
 ];
