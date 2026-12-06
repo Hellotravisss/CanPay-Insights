@@ -15,59 +15,59 @@ import { ProvincialRule, Province } from './types';
 // The tax year every constant in this file implements. Anything that needs
 // "the engine's year" (audit scripts, disclaimers) must read it from here so
 // a year roll-over is one edit, not a hunt for hardcoded 2026s.
-export const TAX_YEAR = 2026;
+export const TAX_YEAR = 2027;
 
 // ============================================
 // 2026 FEDERAL TAX BRACKETS
 // ============================================
 export const FEDERAL_BRACKETS = [
-  { threshold: 58523, rate: 0.14 },    // 14% on first $58,523 (lowest rate cut 15%→14% for 2026)
-  { threshold: 117045, rate: 0.205 },  // 20.5% on $58,523 to $117,045
-  { threshold: 181440, rate: 0.26 },   // 26% on $117,045 to $181,440
-  { threshold: 258482, rate: 0.29 },   // 29% on $181,440 to $258,482
-  { threshold: Infinity, rate: 0.33 }, // 33% on amount over $258,482
+  { threshold: 60044, rate: 0.14 },    // T4127 124th ed. (2027-01) Table 8.1
+  { threshold: 120088, rate: 0.205 },
+  { threshold: 186157, rate: 0.26 },
+  { threshold: 265203, rate: 0.29 },
+  { threshold: Infinity, rate: 0.33 },
 ];
 
 // Federal Basic Personal Amount (2026) — max; BPA is a 14% tax CREDIT
-export const FEDERAL_BASIC_PERSONAL_AMOUNT = 16452; // 2026 maximum BPA
+export const FEDERAL_BASIC_PERSONAL_AMOUNT = 16879; // 2027 maximum BPAF (T4127 124th ed.)
 
 // ============================================
 // CPP CONTRIBUTIONS (2026)
 // ============================================
 // CPP First Tier
-export const CPP_RATE = 0.0595; // 5.95% employee contribution
-export const CPP_MAX_CONTRIBUTION = 4230.45; // 2026 max employee contribution (5.95% × (74,600 − 3,500))
+export const CPP_RATE = 0.0575; // 5.75% employee: base 4.75% (cut from 4.95% for 2027) + first additional 1%
+export const CPP_MAX_CONTRIBUTION = 4209.00; // 2027 max employee contribution (5.75% × (76,700 − 3,500)), T4127 Table 8.3
 export const CPP_EXEMPTION = 3500; // Annual basic exemption
-export const CPP_MAX_PENSIONABLE_EARNINGS = 74600; // 2026 YMPE (first ceiling)
+export const CPP_MAX_PENSIONABLE_EARNINGS = 76700; // 2027 YMPE (first ceiling)
 
 // CPP2 Second Tier
 export const CPP2_RATE = 0.04; // 4.00% employee contribution
-export const CPP2_MAX_CONTRIBUTION = 416; // 2026 max employee contribution (4% × (85,000 − 74,600))
-export const CPP2_MAX_PENSIONABLE_EARNINGS = 85000; // 2026 YAMPE (second ceiling)
-export const CPP2_MIN_PENSIONABLE_EARNINGS = 74600; // Same as CPP max (YMPE)
+export const CPP2_MAX_CONTRIBUTION = 428; // 2027 max employee contribution (4% × (87,400 − 76,700))
+export const CPP2_MAX_PENSIONABLE_EARNINGS = 87400; // 2027 YAMPE (second ceiling)
+export const CPP2_MIN_PENSIONABLE_EARNINGS = 76700; // Same as CPP max (YMPE)
 
 // ============================================
 // QUEBEC SPECIAL CONTRIBUTIONS (2026)
 // ============================================
 // QPP (Québec Pension Plan) — first tier (base 5.3% + first-additional 1.0% = 6.3% employee)
 export const QPP_RATE = 0.063; // 6.3% employee contribution (2026)
-export const QPP_MAX_CONTRIBUTION = 4479.30; // 2026 max (6.3% × (74,600 − 3,500))
+export const QPP_MAX_CONTRIBUTION = 4611.60; // 2027 max (6.3% × (76,700 − 3,500)), T4127 Table 8.3
 export const QPP_EXEMPTION = 3500; // Same as CPP
-export const QPP_MAX_PENSIONABLE_EARNINGS = 74600; // 2026 MPE for QPP (same first ceiling as CPP)
+export const QPP_MAX_PENSIONABLE_EARNINGS = 76700; // 2027 MPE for QPP (same first ceiling as CPP)
 
 // QPP2 Second Tier — second-additional (4% between the two ceilings, same as CPP2)
 export const QPP2_RATE = 0.04; // 4.00% employee contribution (2026)
-export const QPP2_MAX_CONTRIBUTION = 416; // 2026 max (4% × (85,000 − 74,600))
-export const QPP2_MAX_PENSIONABLE_EARNINGS = 85000; // 2026 YAMPE for QPP
+export const QPP2_MAX_CONTRIBUTION = 428; // 2027 max (4% × (87,400 − 76,700))
+export const QPP2_MAX_PENSIONABLE_EARNINGS = 87400; // 2027 YAMPE for QPP
 
 // QPIP / RQAP (Québec Parental Insurance Plan) — 13% rate reduction for 2026
 export const QPIP_RATE = 0.0043; // 0.430% employee premium (2026, down from 0.494%)
-export const QPIP_MAX_CONTRIBUTION = 442.90; // 2026 max employee premium (0.430% × 103,000)
-export const QPIP_MAX_INSURABLE_EARNINGS = 103000; // 2026 MIE for QPIP
+export const QPIP_MAX_CONTRIBUTION = 455.80; // 2027 max employee premium (0.430% × 106,000), T4127 Table 8.8
+export const QPIP_MAX_INSURABLE_EARNINGS = 106000; // 2027 MIE for QPIP
 
 // Quebec EI — lower rate due to QPIP
-export const QC_EI_RATE = 0.0130; // 1.30% employee premium (2026)
-export const QC_EI_MAX_CONTRIBUTION = 895.70; // 2026 max (1.30% × 68,900)
+export const QC_EI_RATE = 0.0129; // 1.29% employee premium (2027), T4127 Table 8.7
+export const QC_EI_MAX_CONTRIBUTION = 913.32; // 2027 max (1.29% × 70,800)
 
 // Quebec Abatement — 16.5% reduction on federal tax
 export const QUEBEC_ABATEMENT_RATE = 0.165;
@@ -100,7 +100,7 @@ export const BC_TAX_REDUCTION_RATE = 0.0356;
 // Canada employment amount — T4127 factor K4 (federal) and, in Yukon only,
 // K4P. A credit at the lowest rate on the lesser of income and this amount.
 // T4127-JUL (123rd edition), 2026: 1,501.
-export const CANADA_EMPLOYMENT_AMOUNT = 1501;
+export const CANADA_EMPLOYMENT_AMOUNT = 1540; // 2027, T4127 124th ed. Table 8.2 (CEA)
 
 // Quebec deduction for workers — Revenu Québec TP-1015.F-V (2026-01), variable
 // H: 6% of employment income, up to $1,450 for 2026. Quebec's own income tax
@@ -112,17 +112,19 @@ export const QC_WORKER_DEDUCTION_MAX = 1450;
 // Enhanced CPP/QPP — T4127 factor F5. The "first additional" 1% slice of the
 // tier-1 contribution and the whole tier-2 (CPP2/QPP2) contribution are a
 // DEDUCTION from income; only the base slice earns the lowest-rate credit.
-export const CPP_BASE_RATE = 0.0495; // of CPP_RATE 5.95%
+export const CPP_BASE_RATE = 0.0475; // of CPP_RATE 5.75% (base cut 4.95% → 4.75% for 2027)
 export const QPP_BASE_RATE = 0.053;  // of QPP_RATE 6.3%
 
 // Federal BPA phase-out — CRA form TD1-WS (26), line 1.
 // BPA = BASE + MAX_TOPUP × (RANGE − (net income − THRESHOLD)) / RANGE, clamped.
 // At $181,440 the top-up is full ($14,829 + $1,623 = $16,452, the max above);
 // it is gone at $181,440 + $77,042 = $258,482.
-export const FEDERAL_BPA_BASE = 14829;        // TD1-WS line 1, base amount
-export const FEDERAL_BPA_THRESHOLD = 181440;  // TD1-WS line 3, income threshold
-export const FEDERAL_BPA_RANGE = 77042;       // TD1-WS lines 5-6, divisor
-export const FEDERAL_BPA_TOPUP = 1623;        // TD1-WS line 7, applicable amount
+// 2027 (T4127 124th ed., BPAF formula): $16,879 at or below $186,157, falling
+// by $1,665 / $79,046 per dollar to $15,214 at $265,203.
+export const FEDERAL_BPA_BASE = 15214;
+export const FEDERAL_BPA_THRESHOLD = 186157;
+export const FEDERAL_BPA_RANGE = 79046;
+export const FEDERAL_BPA_TOPUP = 1665;
 
 // Ontario Health Premium — CRA T4127 (122nd ed., effective 2026-01-01), factor V2.
 // WITHHELD AT SOURCE, so it belongs in take-home pay. Each tier is "the lesser of
@@ -140,7 +142,7 @@ export const ON_HEALTH_PREMIUM_TIERS: { floor: number; base: number; rate: numbe
 // form shows $294 — it is indexed). S = lesser of (tax) or (2 × $300 − tax), so
 // Ontario tax is wiped below $300 and the reduction is gone at $600.
 // Dependant amounts ($544 each on ON428) are outside this single-filer model.
-export const ON_TAX_REDUCTION_BASE = 300;
+export const ON_TAX_REDUCTION_BASE = 306; // 2027, T4127 124th ed. Table 8.2 (S2)
 
 // ============================================
 // SAVINGS-ROOM LIMITS (2026) — not used by the payroll engine, but the site
@@ -154,9 +156,9 @@ export const RRSP_CONTRIBUTION_RATE_OF_INCOME = 0.18; // 18% of earned income up
 // ============================================
 // EI PREMIUMS (2026)
 // ============================================
-export const EI_RATE = 0.0163; // 1.63% employee premium rate (2026, down from 1.64%)
-export const EI_MAX_CONTRIBUTION = 1123.07; // 2026 max employee premium
-export const EI_MAX_INSURABLE_EARNINGS = 68900; // 2026 MIE
+export const EI_RATE = 0.0164; // 1.64% employee premium rate (2027, up from 1.63%), T4127 Table 8.7
+export const EI_MAX_CONTRIBUTION = 1161.12; // 2027 max employee premium
+export const EI_MAX_INSURABLE_EARNINGS = 70800; // 2027 MIE
 
 // ============================================
 // PROVINCIAL DATA (2026 brackets & basic personal amounts)
@@ -169,14 +171,14 @@ export const PROVINCIAL_DATA: Record<string, ProvincialRule> = {
     dailyOtThreshold: 8,
     weeklyOtThreshold: 44,
     otRate: 1.5,
-    basicPersonalAmount: 22769, // 2026 Alberta BPA
+    basicPersonalAmount: 23225, // 2027 Alberta BPA (T4127 124th ed. Table 8.2)
     spouseAmount: 'bpa', // TD1AB (26) line 5: line 1 minus spouse's net income
     brackets: [
-      { threshold: 61200,  rate: 0.08 },  // 8% bracket (introduced 2025)
-      { threshold: 154259, rate: 0.10 },
-      { threshold: 185111, rate: 0.12 },
-      { threshold: 246813, rate: 0.13 },
-      { threshold: 370220, rate: 0.14 },
+      { threshold: 62424,  rate: 0.08 },  // 2027, T4127 124th ed. Table 8.1
+      { threshold: 157344, rate: 0.10 },
+      { threshold: 188813, rate: 0.12 },
+      { threshold: 251750, rate: 0.13 },
+      { threshold: 377625, rate: 0.14 },
       { threshold: Infinity, rate: 0.15 }
     ]
   },
@@ -187,7 +189,7 @@ export const PROVINCIAL_DATA: Record<string, ProvincialRule> = {
     weeklyOtThreshold: 40,
     otRate: 1.5,
     doubleTimeThreshold: 12,
-    basicPersonalAmount: 13216, // 2026 BC BPA
+    basicPersonalAmount: 13216, // 2027 BC BPA — indexation paused 2027–2030 (BC Budget 2026), same as 2026
     spouseAmount: { max: 11317, zeroAt: 12449 }, // TD1BC (26) line 6
     brackets: [
       // 5.60%, up from 5.06%, per BC's February 17 2026 budget, retroactive to
@@ -208,16 +210,16 @@ export const PROVINCIAL_DATA: Record<string, ProvincialRule> = {
     dailyOtThreshold: null,
     weeklyOtThreshold: 44,
     otRate: 1.5,
-    basicPersonalAmount: 12989, // 2026 Ontario BPA
+    basicPersonalAmount: 13261, // 2027 Ontario BPA
     spouseAmount: { max: 11029, zeroAt: 12132 }, // TD1ON (26) line 5
     // Ontario surtax (2026): 20% on ON tax > $5,818; +36% on ON tax > $7,446
-    surtaxThreshold1: 5818,
+    surtaxThreshold1: 5940, // 2027
     surtaxRate1: 0.20,
-    surtaxThreshold2: 7446,
+    surtaxThreshold2: 7603, // 2027
     surtaxRate2: 0.36,
     brackets: [
-      { threshold: 53891,   rate: 0.0505 },
-      { threshold: 107785,  rate: 0.0915 },
+      { threshold: 55023,   rate: 0.0505 }, // 2027
+      { threshold: 110049,  rate: 0.0915 },
       { threshold: 150000,  rate: 0.1116 },
       { threshold: 220000,  rate: 0.1216 },
       { threshold: Infinity, rate: 0.1316 }
@@ -244,7 +246,7 @@ export const PROVINCIAL_DATA: Record<string, ProvincialRule> = {
     dailyOtThreshold: 8,
     weeklyOtThreshold: 40,
     otRate: 1.5,
-    basicPersonalAmount: 15780, // 2026 Manitoba BPA
+    basicPersonalAmount: 15780, // 2027 Manitoba BPAMB max (not indexed; same as 2026)
     spouseAmount: { max: 9134, zeroAt: 9134 }, // TD1MB (26) line 6: $9,134 minus spouse's net income
     brackets: [
       { threshold: 47000,   rate: 0.108  },
@@ -258,11 +260,11 @@ export const PROVINCIAL_DATA: Record<string, ProvincialRule> = {
     dailyOtThreshold: 8,
     weeklyOtThreshold: 40,
     otRate: 1.5,
-    basicPersonalAmount: 20381, // 2026 Saskatchewan BPA
+    basicPersonalAmount: 21411, // 2027 Saskatchewan BPA (indexing + $500, Affordability Act)
     spouseAmount: { max: 20381, zeroAt: 22419 }, // TD1SK (26) line 6
     brackets: [
-      { threshold: 54532,  rate: 0.105 },
-      { threshold: 155805, rate: 0.125 },
+      { threshold: 55950,  rate: 0.105 }, // 2027
+      { threshold: 159856, rate: 0.125 },
       { threshold: Infinity, rate: 0.145 }
     ]
   },
@@ -272,16 +274,16 @@ export const PROVINCIAL_DATA: Record<string, ProvincialRule> = {
     dailyOtThreshold: null,
     weeklyOtThreshold: 48,
     otRate: 1.5,
-    basicPersonalAmount: 11932, // 2026 Nova Scotia BPA — a single flat amount. The former $3,000
+    basicPersonalAmount: 12350, // 2027 Nova Scotia BPA — a single flat amount. The former $3,000
     spouseAmount: { max: 11932, zeroAt: 12820 }, // TD1NS (26) line 6
     // income-tested supplement was ELIMINATED by the NS 2025 Budget (folded into a higher
     // indexed BPA). Verified against CRA form TD1NS (26) line 1 and TaxTips NS 2026.
     // An earlier comment here claimed an unmodelled top-up; that described pre-2025 rules.
     brackets: [
-      { threshold: 30995,  rate: 0.0879 },
-      { threshold: 61991,  rate: 0.1495 },
-      { threshold: 97417,  rate: 0.1667 },
-      { threshold: 157124, rate: 0.175  },
+      { threshold: 32080,  rate: 0.0879 }, // 2027
+      { threshold: 64160,  rate: 0.1495 },
+      { threshold: 100827, rate: 0.1667 },
+      { threshold: 162624, rate: 0.175  },
       { threshold: Infinity, rate: 0.21 }
     ]
   },
@@ -291,12 +293,12 @@ export const PROVINCIAL_DATA: Record<string, ProvincialRule> = {
     dailyOtThreshold: null,
     weeklyOtThreshold: 44,
     otRate: 1.5,
-    basicPersonalAmount: 13664, // 2026 New Brunswick BPA
+    basicPersonalAmount: 14019, // 2027 New Brunswick BPA
     spouseAmount: { max: 10709, zeroAt: 11781 }, // TD1NB (26) line 6
     brackets: [
-      { threshold: 52333,  rate: 0.094 },
-      { threshold: 104666, rate: 0.14  },
-      { threshold: 193861, rate: 0.16  },
+      { threshold: 53693,  rate: 0.094 }, // 2027
+      { threshold: 107388, rate: 0.14  },
+      { threshold: 198902, rate: 0.16  },
       { threshold: Infinity, rate: 0.195 }
     ]
   },
@@ -306,7 +308,7 @@ export const PROVINCIAL_DATA: Record<string, ProvincialRule> = {
     dailyOtThreshold: null,
     weeklyOtThreshold: 48,
     otRate: 1.5,
-    basicPersonalAmount: 15000, // 2026 PEI BPA
+    basicPersonalAmount: 15000, // 2027 PEI BPA (not indexed; same as 2026)
     spouseAmount: { max: 12740, zeroAt: 14014 }, // TD1PE (26) line 6
     brackets: [
       { threshold: 33928,  rate: 0.095  },
@@ -323,16 +325,16 @@ export const PROVINCIAL_DATA: Record<string, ProvincialRule> = {
     dailyOtThreshold: null,
     weeklyOtThreshold: 40,
     otRate: 1.5,
-    basicPersonalAmount: 13094, // 2026 Newfoundland & Labrador BPA
+    basicPersonalAmount: 15495, // 2027 NL BPA: $15,000 plus indexation (T4127 124th ed., What's new)
     spouseAmount: { max: 9142, zeroAt: 10057 }, // TD1NL (26) line 6
     brackets: [
-      { threshold: 44678,    rate: 0.087  },
-      { threshold: 89354,    rate: 0.145  },
-      { threshold: 159528,   rate: 0.158  },
-      { threshold: 223340,   rate: 0.178  },
-      { threshold: 285319,   rate: 0.198  },
-      { threshold: 570638,   rate: 0.208  },
-      { threshold: 1141275,  rate: 0.213  },
+      { threshold: 46152,    rate: 0.087  }, // 2027
+      { threshold: 92303,    rate: 0.145  },
+      { threshold: 164792,   rate: 0.158  },
+      { threshold: 230710,   rate: 0.178  },
+      { threshold: 294734,   rate: 0.198  },
+      { threshold: 589469,   rate: 0.208  },
+      { threshold: 1178938,  rate: 0.213  },
       { threshold: Infinity, rate: 0.218 }
     ]
   },
@@ -342,12 +344,12 @@ export const PROVINCIAL_DATA: Record<string, ProvincialRule> = {
     dailyOtThreshold: 8,
     weeklyOtThreshold: 40,
     otRate: 1.5,
-    basicPersonalAmount: 16452, // 2026 Yukon BPA (tracks federal max)
+    basicPersonalAmount: 16879, // 2027 Yukon BPAYT max (mirrors BPAF)
     spouseAmount: 'bpa', // TD1YT (26) line 7: line 1 minus spouse's net income
     brackets: [
-      { threshold: 58523,   rate: 0.064 },
-      { threshold: 117045,  rate: 0.09  },
-      { threshold: 181440,  rate: 0.109 },
+      { threshold: 60044,   rate: 0.064 }, // 2027
+      { threshold: 120088,  rate: 0.09  },
+      { threshold: 186157,  rate: 0.109 },
       { threshold: 500000,  rate: 0.128 },
       { threshold: Infinity, rate: 0.15 }
     ]
@@ -358,12 +360,12 @@ export const PROVINCIAL_DATA: Record<string, ProvincialRule> = {
     dailyOtThreshold: 8,
     weeklyOtThreshold: 40,
     otRate: 1.5,
-    basicPersonalAmount: 18198, // 2026 NWT BPA
+    basicPersonalAmount: 18672, // 2027 NWT BPA
     spouseAmount: 'bpa', // TD1NT (26) line 6: line 1 minus spouse's net income
     brackets: [
-      { threshold: 53003,  rate: 0.059  },
-      { threshold: 106009, rate: 0.086  },
-      { threshold: 172346, rate: 0.122  },
+      { threshold: 54381,  rate: 0.059  }, // 2027
+      { threshold: 108765, rate: 0.086  },
+      { threshold: 176827, rate: 0.122  },
       { threshold: Infinity, rate: 0.1405 }
     ]
   },
@@ -373,12 +375,12 @@ export const PROVINCIAL_DATA: Record<string, ProvincialRule> = {
     dailyOtThreshold: 8,
     weeklyOtThreshold: 40,
     otRate: 1.5,
-    basicPersonalAmount: 19659, // 2026 Nunavut BPA
+    basicPersonalAmount: 20170, // 2027 Nunavut BPA
     spouseAmount: 'bpa', // TD1NU (26) line 6: line 1 minus spouse's net income
     brackets: [
-      { threshold: 55801,  rate: 0.04  },
-      { threshold: 111602, rate: 0.07  },
-      { threshold: 181439, rate: 0.09  },
+      { threshold: 57252,  rate: 0.04  }, // 2027
+      { threshold: 114503, rate: 0.07  },
+      { threshold: 186156, rate: 0.09  },
       { threshold: Infinity, rate: 0.115 }
     ]
   },
@@ -391,4 +393,4 @@ export const DAYS_OF_WEEK = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 // 0.602%, max $620.06 (rqap.gouv.qc.ca, 2026 rates, checked 2026-10-26).
 export const EI_EMPLOYER_MULTIPLIER = 1.4;
 export const QPIP_EMPLOYER_RATE = 0.00602;
-export const QPIP_EMPLOYER_MAX_CONTRIBUTION = 620.06;
+export const QPIP_EMPLOYER_MAX_CONTRIBUTION = 638.12; // 2027
