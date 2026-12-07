@@ -5114,4 +5114,149 @@ This is a single, deliberately plain scenario — one income, no RRSP contributi
 Every figure above comes from CanPay Insights' own 2026 tax engine — the same engine whose output is checked, row by row, against the CRA's T4032 payroll deduction tables (claim code 1, bi-weekly) for all 13 jurisdictions, plus the CRA's CPP/EI tables and Revenu Québec's source deduction tables, before any release. Figures are rounded to the nearest dollar. To see your own numbers with your actual salary, deductions, and pay frequency, use the [free take-home pay calculator](/), or jump straight to your own province: [Ontario](/ontario-paycheck-calculator), [British Columbia](/bc-paycheck-calculator), [Alberta](/alberta-paycheck-calculator), [Quebec](/quebec-paycheck-calculator), [Manitoba](/manitoba-paycheck-calculator), [Saskatchewan](/saskatchewan-paycheck-calculator), [Nova Scotia](/nova-scotia-paycheck-calculator), [New Brunswick](/new-brunswick-paycheck-calculator), [Newfoundland and Labrador](/newfoundland-paycheck-calculator), [Prince Edward Island](/pei-paycheck-calculator), [Yukon](/yukon-paycheck-calculator), [Northwest Territories](/northwest-territories-paycheck-calculator), or [Nunavut](/nunavut-paycheck-calculator). For the same comparison at other salaries, see the [$55,000 salary breakdown](/blog/take-home-pay-55000-by-province-2026) and the [$65,000 salary breakdown](/blog/take-home-pay-65000-by-province-2026) by province. For a breakdown of CPP and EI specifically, see the [CPP/EI calculator](/cpp-ei-calculator) and [EI Premium Rate for 2027](/blog/ei-premium-rate-2027). This is general information, not financial advice.
 `,
   },
+  {
+    id: 'study-46',
+    slug: 'wage-growth-november-2026',
+    title: "Wages Jump to 2.4% as 24,000 Jobs Return and Unemployment Falls to 6.4%",
+    subtitle:
+      "Statistics Canada's November Labour Force Survey shows the labour market stabilizing after three rough months, with wage growth hitting its fastest pace since August and unemployment easing for the first time since July. We ran the new average wage through the CanPay Insights tax engine to see what it is worth after tax.",
+    excerpt:
+      'Average hourly wages rose 2.4% year-over-year in November 2026, up from 2.2% in October, as employment rose by 24,000 and the unemployment rate fell to 6.4%. Against the most recent 3.1% inflation reading, the after-tax real-wage gap narrowed to roughly $569 to $615 a year for a full-time worker on the national average wage, the smallest shortfall since July.',
+    metaTitle: 'Wages Up 2.4% in November, Unemployment Falls to 6.4%',
+    metaDescription:
+      "Canada added 24,000 jobs in November 2026 and wages rose 2.4% to $37.88/hr. See the after-tax real-wage gap for every province, from our tax engine.",
+    keywords: [
+      'canada wage growth november 2026',
+      'statistics canada labour force survey november 2026',
+      'canada jobs report november 2026',
+      'canada unemployment rate 6.4 percent',
+      'real wage growth canada 2026',
+      'is my raise keeping up with inflation canada',
+    ],
+    category: 'news',
+    tags: ['Wage Growth', 'Jobs Report', 'Inflation', '2026', 'Data Study', 'All Provinces'],
+    publishedAt: '2026-12-07',
+    readTime: 7,
+    imageUrl: '/blog/covers/wage-growth-november-2026.png',
+    directAnswer:
+      "Canadian wages grew 2.4% year-over-year in November 2026 — up from 2.2% in October — while the economy added 24,000 jobs and the unemployment rate fell 0.3 points to 6.4%, its first improvement since July. Against the most recent inflation reading of 3.1% (October 2026, the latest available since November's CPI isn't due until mid-December), that gap works out to roughly $569 to $615 a year in lost after-tax purchasing power for a full-time worker on the national average wage, the narrowest shortfall in this series since July 2026.",
+    faq: [
+      {
+        question: 'How much did Canadian wages grow in November 2026?',
+        answer:
+          "Average hourly wages rose 2.4% year-over-year in November 2026, to $37.88 (up $0.88), according to Statistics Canada's Labour Force Survey released December 4, 2026. That is the fastest pace since June's 3.3%, up from 2.2% growth in October and 2.3% in September.",
+      },
+      {
+        question: 'What happened to jobs and unemployment in November 2026?',
+        answer:
+          'Employment rose by 24,000 (+0.1%) to 21,124,000, with full-time work up 47,000 (+0.3%) while part-time fell 23,000 (-0.6%). The unemployment rate fell 0.3 points to 6.4% — its first decline since a two-year low of 6.4% in July and August — down from October\'s 6.7%. The employment rate held at 60.5% and the participation rate slipped to 64.7%, as private-sector employment rebounded (+70,000, or +0.5%) after October\'s 53,000-job decline, while the public sector lost 27,000 jobs.',
+      },
+      {
+        question: 'Which industries and provinces gained or lost jobs in November 2026?',
+        answer:
+          'Finance, insurance and real estate led industry gains (+24,000, +1.6%), followed by construction (+17,000, +1.0%) and utilities (+9,800, +6.4%); information, culture and recreation fell the most (-18,000, -2.1%), with manufacturing down 15,000 (-0.8%). Among provinces with a clear monthly change, Quebec added 16,000 jobs (+0.3%), British Columbia added 14,000 (+0.5%), Prince Edward Island added 1,600 (+1.7%), and New Brunswick added 3,100 (+0.8%); the rest were little changed. Unemployment by province ranged from 4.6% in Manitoba to 9.1% in Newfoundland and Labrador.',
+      },
+      {
+        question: 'How does November wage growth compare to inflation?',
+        answer:
+          "Statistics Canada's most recent inflation reading, the October 2026 Consumer Price Index, put headline inflation at 3.1% year-over-year; the November CPI is not due until mid-December 2026. If prices kept rising near that 3.1% pace through November, wages growing at 2.4% would leave a real (inflation-adjusted) gap of about 0.7 percentage points, worth roughly $569 to $615 a year in after-tax purchasing power for a full-time worker on the national average wage, depending on province — narrower than October's roughly $641-to-$680 gap because wage growth accelerated while the comparison inflation rate held steady.",
+      },
+      {
+        question: 'Is 6.4% unemployment a sign the labour market has turned around?',
+        answer:
+          "It's the first monthly improvement since July, but the broader picture is mixed. Long-term unemployment (27 weeks or more without work) made up 23.5% of all unemployed people in November, well above the pre-pandemic (2017-2019) average of 17.2%. Youth unemployment (ages 15-24) sat at 13.4%, little changed from October, with youth employment down 91,000 (-3.3%) year-over-year. Core-aged men (25-54) saw unemployment fall 0.4 points to 5.4%, while core-aged women held steady at 5.2%.",
+      },
+      {
+        question: 'Where do these figures come from?',
+        answer:
+          "Wage and employment figures are from Statistics Canada's Labour Force Survey, November 2026, released December 4, 2026. The 3.1% inflation figure is from Statistics Canada's Consumer Price Index, October 2026 (the most recently available reading as of publication), released November 16, 2026. Take-home pay figures are calculated with the CanPay Insights tax engine using 2026 federal and provincial tax brackets, CPP/CPP2 (QPP/QPP2 and QPIP for Quebec), and EI premiums, for a single full-time worker (2,080 hours/year) with basic personal amounts only.",
+      },
+    ],
+    content: `
+## A rebound, not just a raise
+
+Statistics Canada's [Labour Force Survey for November 2026](https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm), released December 4, 2026, is the first report in months where the headline numbers all point the same direction: more jobs, faster wage growth, and lower unemployment.
+
+### Key facts
+
+- **Average hourly wages rose 2.4% year-over-year** in November, to **$37.88** (up $0.88) — the fastest pace since June's 3.3%, and up from October's 2.2% and September's 2.3%.
+- **Employment rose by 24,000 (+0.1%)** to 21,124,000, with full-time work up **47,000 (+0.3%)** while part-time fell **23,000 (-0.6%)**.
+- **The unemployment rate fell 0.3 points to 6.4%**, down from October's 6.7% and matching the two-year low first hit in July and August. It's the first monthly decline since July.
+- **The employment rate held at 60.5%**, and the **participation rate slipped to 64.7%** (down 0.1 points).
+- **Private-sector employment rebounded, up 70,000 (+0.5%)**, after shedding 53,000 jobs in October. The **public sector lost 27,000 jobs (-0.6%)**.
+- **Long-term unemployment** (27+ weeks without work) made up **23.5%** of all unemployed people — well above the 2017-2019 average of 17.2%, a reminder that the headline improvement hasn't erased the backlog built up over 2026's rougher months.
+
+### Where the jobs were gained and lost
+
+| Industry | Change, November 2026 |
+| --- | --- |
+| Finance, insurance, real estate | **+24,000 (+1.6%)** |
+| Construction | **+17,000 (+1.0%)** |
+| Utilities | **+9,800 (+6.4%)** |
+| Manufacturing | -15,000 (-0.8%) |
+| Information, culture and recreation | -18,000 (-2.1%) |
+
+Among provinces with a clearly reported monthly change, Quebec added 16,000 jobs (+0.3%), British Columbia added 14,000 (+0.5%), New Brunswick added 3,100 (+0.8%), and Prince Edward Island added 1,600 (+1.7%); the rest of the country was little changed on the month. Joblessness by province told a wider story:
+
+| Province | Unemployment, November 2026 | Monthly change |
+| --- | --- | --- |
+| Manitoba | 4.6% | -0.4 pts |
+| Quebec | 5.3% | -0.4 pts |
+| Nova Scotia | 5.9% | -0.3 pts |
+| Saskatchewan | 5.9% | 0.0 pts |
+| British Columbia | 5.9% | -0.4 pts |
+| New Brunswick | 6.7% | -0.7 pts |
+| Alberta | 6.9% | -0.4 pts |
+| Ontario | 7.2% | -0.1 pts |
+| Prince Edward Island | 7.3% | -0.1 pts |
+| Newfoundland and Labrador | 9.1% | +0.4 pts |
+
+Underneath the provincial and industry numbers, the improvement wasn't shared evenly by age or sex. Youth unemployment (ages 15-24) held at **13.4%**, little changed from October, with youth employment down **91,000 (-3.3%)** year-over-year and the youth employment rate down 1.1 points. Core-aged men (25-54) saw their unemployment rate fall 0.4 points to **5.4%**, with employment up 20,000; core-aged women's unemployment rate was little changed at **5.2%**. Workers 55 and older saw unemployment ease 0.2 points to 5.3%, though their participation rate kept drifting down, off 0.7 points year-over-year.
+
+## What the faster raise is worth after tax
+
+November's Consumer Price Index isn't due until mid-December 2026, so the most recent available inflation reading is October's **3.1%** year-over-year — unchanged from September. Using that as a stand-in for November, we ran the national average hourly wage (November 2025: $37.00; November 2026: $37.88) through the CanPay Insights tax engine for a full-time worker (2,080 hours/year) in every province, using 2026 federal and provincial tax rates, CPP/CPP2, and EI throughout, to isolate the wage effect from any tax-rate change.
+
+| Province | Take-home Nov 2025 | Take-home Nov 2026 | Nominal after-tax gain | Needed to match 3.1% inflation | Real (after-inflation) gap |
+| --- | --- | --- | --- | --- | --- |
+| Nunavut | $60,183 | $61,457 | +$1,274 | $62,049 | -$592 |
+| Northwest Territories | $59,097 | $60,343 | +$1,246 | $60,929 | -$586 |
+| British Columbia | $59,062 | $60,323 | +$1,262 | $60,892 | -$569 |
+| Yukon | $58,982 | $60,220 | +$1,239 | $60,810 | -$590 |
+| Alberta | $58,669 | $59,890 | +$1,221 | $60,488 | -$598 |
+| Ontario | $58,250 | $59,486 | +$1,236 | $60,055 | -$570 |
+| Saskatchewan | $57,067 | $58,244 | +$1,177 | $58,836 | -$592 |
+| New Brunswick | $56,334 | $57,485 | +$1,151 | $58,081 | -$595 |
+| Manitoba | $56,280 | $57,453 | +$1,173 | $58,025 | -$572 |
+| Newfoundland and Labrador | $55,960 | $57,102 | +$1,142 | $57,694 | -$593 |
+| Prince Edward Island | $55,499 | $56,605 | +$1,105 | $57,220 | -$615 |
+| Quebec | $55,160 | $56,275 | +$1,116 | $56,869 | -$594 |
+| Nova Scotia | $54,605 | $55,709 | +$1,104 | $56,298 | -$589 |
+
+*The real gap narrowed from October's roughly $641–$680 shortfall (national average wage) to about $569–$615 in November, because wage growth sped up from 2.2% to 2.4% while the comparison inflation rate held at 3.1%. This is illustrative: it assumes a full year's household budget inflates at the headline CPI rate, which will not match every worker's actual spending, and November's actual CPI print (due mid-December 2026) could land above or below 3.1%.*
+
+## How November fits into 2026's wage-vs-inflation story
+
+| Month | Wage growth (YoY) | Inflation (YoY) | Gap (points) | After-tax cost, national-average full-time worker |
+| --- | --- | --- | --- | --- |
+| June | 3.3% | 2.8% | +0.5 | Wages outpaced inflation |
+| July | 2.8% | 3.0% | -0.2 | ~$290-370 |
+| August | 2.0% | 3.0% | -1.0 | ~$700-750 |
+| September | 2.3% | 3.1% | -0.8 | ~$587-632 |
+| October | 2.2% | 3.1% | -0.9 | ~$641-680 |
+| November | 2.4% | 3.1%* | -0.7 | ~$569-615 |
+
+*\\*November's wage figure is compared against the most recently available inflation reading (October's 3.1%) at the time of publication; November's own CPI is due in mid-December 2026.*
+
+Wage growth hit its slowest pace since 2017 in August, recovered through September and October, and jumped again in November to its fastest clip since June — while the comparison inflation rate has now held at 3.1% for three straight readings. If that holds, November marks the narrowest after-tax real-wage gap since July, and the first month since the spring where both wages and jobs improved together.
+
+## What it means for your own paycheque
+
+The 2.4% figure is a national average across every wage level, industry, and province — it is not any one person's raise, and a slowly rebuilding job market can still make it harder to negotiate for more, especially for younger workers, whose unemployment rate remains well above the national figure. If you are weighing a raise, a new offer, or a return to work, run the real numbers through the free [CanPay Insights salary calculator](/salary-after-tax-canada) to see what it is actually worth after federal tax, provincial tax, CPP, and EI, or use [compare provinces](/compare-provinces) to see how the same salary lands somewhere else. If a layoff is still a risk, the temporary EI relief measures were [extended into 2027](/blog/ei-temporary-measures-extended-2027). CPP and EI deduction rates for 2026 are covered in [how much CPP you'll pay in 2026](/blog/how-much-cpp-will-i-pay-2026) and [how much EI you'll pay in 2026](/blog/how-much-ei-will-i-pay-2026). The October 2026 edition of this real-wage series, with that month's province-by-province figures, is available [here](/blog/real-wage-gap-october-2026).
+
+## Sources & disclaimer
+
+Wage and employment figures, including the provincial, industry, and age-group breakdowns, are from Statistics Canada's [Labour Force Survey, November 2026](https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm), released December 4, 2026. The 3.1% inflation figure is from Statistics Canada's Consumer Price Index, October 2026, released November 16, 2026 — the most recent CPI reading available as of publication, since the November 2026 CPI is not due until mid-December 2026. Take-home pay figures are calculated with the CanPay Insights tax engine using 2026 federal and provincial tax brackets, CPP/CPP2 (QPP/QPP2 and QPIP for Quebec), and EI premiums, for a single full-time worker (2,080 hours/year) with basic personal amounts only — real paycheques vary with credits, benefits, RRSP contributions, and actual hours worked. This is general information, not financial or tax advice.
+`,
+  },
 ];
