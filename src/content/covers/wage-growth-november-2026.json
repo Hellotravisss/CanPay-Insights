@@ -1,0 +1,35 @@
+{
+ "head": [
+  [
+   "Wages up ",
+   "2.4%",
+   " —"
+  ],
+  [
+   "Canada added ",
+   "24,000 jobs",
+   "."
+  ]
+ ],
+ "sub": "November 2026 Labour Force Survey, released December 4, 2026.",
+ "pill": "Unemployment falls to 6.4% — first drop since July",
+ "label": "NOVEMBER 2026 LFS · AFTER-TAX FIGURES · CANPAY INSIGHTS TAX ENGINE",
+ "tiles": [
+  [
+   "$37.88/hr average wage",
+   "Up $0.88, or 2.4%, year-over-year"
+  ],
+  [
+   "24,000 jobs added",
+   "Full-time +47,000, part-time -23,000"
+  ],
+  [
+   "6.4% unemployment",
+   "Down from October's 6.7%, a two-year low"
+  ],
+  [
+   "$569–$615 real gap",
+   "After-tax, vs. 3.1% inflation (Oct. CPI)"
+  ]
+ ]
+}
