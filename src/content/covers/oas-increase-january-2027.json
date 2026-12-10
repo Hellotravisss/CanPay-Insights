@@ -1,0 +1,35 @@
+{
+ "head": [
+  [
+   "OAS rises ",
+   "0.4%",
+   " —"
+  ],
+  [
+   "the smallest jump in a ",
+   "year",
+   "."
+  ]
+ ],
+ "sub": "Confirmed for the January-March 2027 quarter, paid January 27, 2027.",
+ "pill": "Up 3.1% over the past 12 months — Canada.ca",
+ "label": "JANUARY 2027 QUARTER · OAS/GIS/ALLOWANCE · SOURCE: CANADA.CA",
+ "tiles": [
+  [
+   "$765.55/mo OAS (65-74)",
+   "Up from $762.50, ages 65 to 74"
+  ],
+  [
+   "$842.10/mo OAS (75+)",
+   "Up from $838.75, ages 75 and over"
+  ],
+  [
+   "$1,143.46 max GIS",
+   "Single senior, no other income"
+  ],
+  [
+   "Jan 27, 2027 payment",
+   "Same date as the CPP deposit"
+  ]
+ ]
+}

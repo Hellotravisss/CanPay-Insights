@@ -5259,4 +5259,112 @@ The 2.4% figure is a national average across every wage level, industry, and pro
 Wage and employment figures, including the provincial, industry, and age-group breakdowns, are from Statistics Canada's [Labour Force Survey, November 2026](https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm), released December 4, 2026. The 3.1% inflation figure is from Statistics Canada's Consumer Price Index, October 2026, released November 16, 2026 — the most recent CPI reading available as of publication, since the November 2026 CPI is not due until mid-December 2026. Take-home pay figures are calculated with the CanPay Insights tax engine using 2026 federal and provincial tax brackets, CPP/CPP2 (QPP/QPP2 and QPIP for Quebec), and EI premiums, for a single full-time worker (2,080 hours/year) with basic personal amounts only — real paycheques vary with credits, benefits, RRSP contributions, and actual hours worked. This is general information, not financial or tax advice.
 `,
   },
+  {
+    id: 'study-47',
+    slug: 'oas-increase-january-2027',
+    title: 'OAS Rises 0.4% for January 2027 — New Payment Amounts for OAS, GIS and the Allowance',
+    subtitle:
+      "Old Age Security is confirmed to go up 0.4% for the January–March 2027 quarter, the smallest increase of the past year but still the fifth straight quarter without a cut. Here is what changes for OAS, the Guaranteed Income Supplement, and the Allowance, using Canada.ca's own confirmed rate and figures.",
+    excerpt:
+      'OAS payments rise 0.4% for the January–March 2027 quarter, arriving with the January 27 deposit — pushing the maximum monthly pension to roughly $765.55 for ages 65–74 and $842.10 for 75-and-over. GIS and the Allowance rise by the same 0.4%, confirmed on Canada.ca.',
+    metaTitle: 'OAS Rises 0.4% in January 2027: New Payment Amounts',
+    metaDescription:
+      'OAS increases 0.4% for Jan-Mar 2027, paid Jan 27 — about $765.55 (ages 65-74) and $842.10 (75+). New GIS and Allowance amounts, from Canada.ca.',
+    keywords: [
+      'oas increase january 2027',
+      'oas payment dates 2027',
+      'old age security increase 2027',
+      'gis payment increase 2027',
+      'when is the next oas payment 2027',
+      'cpp oas payment january 27 2027',
+    ],
+    category: 'news',
+    tags: ['OAS', 'Seniors', 'Government Benefits', '2027', 'Payment Dates'],
+    publishedAt: '2026-12-10',
+    readTime: 6,
+    imageUrl: '/blog/covers/oas-increase-january-2027.png',
+    directAnswer:
+      'Old Age Security payments increase 0.4% for the January–March 2027 quarter, effective with the January 27, 2027 payment — the smallest quarterly bump of the past year, for a combined 3.1% increase over the 12 months from January 2026 to January 2027, per Canada.ca. Applying that confirmed 0.4% rate to the confirmed October–December 2026 maximums works out to roughly $765.55 a month for ages 65–74 (up from $762.50) and $842.10 for ages 75-and-over (up from $838.75). The Guaranteed Income Supplement and the Allowance rise by the same 0.4%.',
+    faq: [
+      {
+        question: 'How much is the OAS increase for January 2027?',
+        answer:
+          "Canada.ca confirms OAS benefits rise 0.4% for the January–March 2027 quarter, for an increase of 3.1% over the past year (January 2026 to January 2027). It is the smallest quarterly bump of the past twelve months, well below October 2026's 1.4% and July 2026's 1.2%, as inflation has cooled slightly from the peaks seen earlier in 2026.",
+      },
+      {
+        question: 'When does the new OAS amount arrive?',
+        answer:
+          'January 27, 2027, per the official Government of Canada benefits payment calendar — the same day CPP is deposited. Direct deposit typically lands that day; mailed cheques can take 5 to 10 business days longer.',
+      },
+      {
+        question: 'What is the new maximum OAS payment?',
+        answer:
+          'Applying the confirmed 0.4% rate to the confirmed October–December 2026 maximums of $762.50 (ages 65–74) and $838.75 (ages 75+) works out to roughly $765.55 and $842.10 a month. Service Canada had not yet posted the rounded official January–March 2027 dollar figures on its quarterly rate card as of this writing — treat these as a close estimate, not the confirmed deposit amount.',
+      },
+      {
+        question: 'Does the Guaranteed Income Supplement (GIS) go up too?',
+        answer:
+          'Yes. GIS, the Allowance, and the Allowance for the Survivor are indexed to the same quarterly CPI measure as the OAS pension, so they rise by the same 0.4%. The current (October–December 2026) maximum GIS for a single senior with no other income is $1,138.90 a month; at the same rate that would rise to roughly $1,143.46. The Allowance (ages 60–64) goes from $1,448.06 to roughly $1,453.85, and the Allowance for the Survivor goes from $1,726.18 to roughly $1,733.08.',
+      },
+      {
+        question: 'Why is this increase so much smaller than October 2026?',
+        answer:
+          "OAS is reviewed four times a year — January, April, July, and October — against the Consumer Price Index, so each quarter's increase reflects how much prices moved since the last review. October 2026's 1.4% followed a stretch where inflation ran closer to 3%; the smaller 0.4% for January 2027 reflects a calmer few months of price growth heading into year-end. The Old Age Security Act guarantees benefits never fall: in a quarter where the CPI drops, OAS simply holds at the prior amount instead of decreasing.",
+      },
+      {
+        question: 'Is OAS taxable, and does it affect my paycheque?',
+        answer:
+          "OAS does not touch payroll deductions on employment income — it is a separate deposit, not a paycheque. But it is taxable and reported on a T4A(OAS) slip, so if you are still working past 65, both incomes are taxed together on the same return. Use the free CanPay Insights [salary calculator](/salary-after-tax-canada) or [CPP/EI calculator](/cpp-ei-calculator) to see what a part-time or full-time paycheque actually nets out to alongside your pension.",
+      },
+    ],
+    content: `
+## A smaller increase, but still an increase
+
+Old Age Security has now been indexed upward for five straight quarters without a single decrease, and Canada.ca has confirmed the rate for January, February, and March 2027: **0.4%**, arriving with the January 27, 2027 payment. It is the smallest quarterly increase of the past year, but it still adds up to a confirmed **3.1%** rise over the 12 months from January 2026 to January 2027.
+
+### Key facts
+
+- **0.4% increase, effective January 27, 2027** — Canada.ca's official OAS payment page confirms the rate for the January–March quarter.
+- **3.1% over the past 12 months** — from January 2026 to January 2027, per the same source.
+- **The smallest quarterly bump in the past year**: July 2026 added 1.2%, October 2026 added 1.4%, and January 2027 adds just 0.4%.
+- **GIS and the Allowance rise by the same 0.4%** — they are indexed to the same CPI measure as the OAS pension.
+
+### What the January payment actually adds
+
+Service Canada had not yet published the rounded January–March 2027 dollar figures on its quarterly rate card as of this writing — only the 0.4% rate itself is confirmed on Canada.ca. Applying that confirmed rate to the confirmed October–December 2026 maximums gives a close estimate of what lands on January 27:
+
+| Benefit | Oct–Dec 2026 (confirmed) | Jan–Mar 2027 (at +0.4%) | Monthly increase |
+| --- | --- | --- | --- |
+| OAS pension, ages 65–74 | $762.50 | ~$765.55 | +$3.05 |
+| OAS pension, ages 75+ | $838.75 | ~$842.10 | +$3.35 |
+| GIS, single senior, no other income | $1,138.90 | ~$1,143.46 | +$4.56 |
+| GIS, with spouse receiving full OAS | $685.56 | ~$688.30 | +$2.74 |
+| Allowance, ages 60–64 | $1,448.06 | ~$1,453.85 | +$5.79 |
+| Allowance for the Survivor | $1,726.18 | ~$1,733.08 | +$6.90 |
+
+*Jan–Mar figures are CanPay Insights' own calculation: the confirmed 0.4% indexation rate applied to the confirmed October–December 2026 maximums. Service Canada rounds its own published figures to the cent on the official quarterly rate card, which was not yet posted at the time of writing — treat these as a close estimate, not the final deposit amount.*
+
+### A year of indexation, quarter by quarter
+
+Unlike CPP, which is adjusted once a year every January, OAS is reviewed four times a year against the Consumer Price Index, so it tracks inflation quarter by quarter instead of waiting twelve months:
+
+- **July 2026: +1.2%** (2.3% year-over-year)
+- **October 2026: +1.4%** (3.0% year-over-year)
+- **January 2027: +0.4%** (3.1% year-over-year)
+
+No quarter in this stretch has ever reduced the payment. The Old Age Security Act guarantees benefits never fall even if the CPI drops — in a deflationary quarter, OAS simply holds at the prior amount instead of decreasing.
+
+### Does this affect your paycheque?
+
+OAS is not payroll income and does not touch anyone's employer deductions — it lands as its own deposit. But a lot of recipients are still working, part-time, consulting, or seasonal, and both incomes land on the same tax return. OAS is taxable and reported on a T4A(OAS) slip alongside any T4 from a job. If you are weighing how a part-time paycheque adds up next to your pension, the free [CanPay Insights salary calculator](/salary-after-tax-canada) and [CPP/EI calculator](/cpp-ei-calculator) use the same 2026 rates behind every number on this page to show what actually lands, after tax, CPP, and EI.
+
+### When it arrives
+
+January 27, 2027 is the first of twelve scheduled 2027 payment dates for both CPP and OAS — they are deposited the same day. Direct deposit typically lands that day; mailed cheques can take 5 to 10 business days longer, per Service Canada.
+
+## Sources & disclaimer
+
+OAS, GIS, and Allowance payment amounts and the confirmed January–March 2027 indexation rate are from the Government of Canada's [Old Age Security payment amounts](https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/payments.html) page, the [GIS payment amounts](https://www.canada.ca/en/services/benefits/publicpensions/cpp/old-age-security/guaranteed-income-supplement/benefit-amount.html) page, the [Allowance payment amounts](https://www.canada.ca/en/services/benefits/publicpensions/cpp/old-age-security/guaranteed-income-supplement/allowance/benefit-amount.html) page, and the [Allowance for the Survivor payment amounts](https://www.canada.ca/en/services/benefits/publicpensions/cpp/old-age-security/guaranteed-income-supplement/allowance-survivor/benefit-amount.html) page, all last updated between October and December 2026. The 2027 CPP/OAS payment calendar, including the January 27, 2027 date, is from the [Government of Canada benefits payment calendar](https://www.canada.ca/en/services/benefits/calendar.html). January–March 2027 dollar figures in the table above are CanPay Insights' own calculation (confirmed rate × confirmed prior amount) pending Service Canada's official published rate card, and may differ by a cent or two from the final rounded figures. For the October 2026 increase, see [OAS Rises 1.4% on October 28, 2026](/blog/oas-increase-october-2026). This is general information, not financial or tax advice.
+`,
+  },
 ];

@@ -79,6 +79,7 @@ CanPay Insights is an independent project based in Vancouver, Canada. All figure
 - [Canada's average paycheque hits $1,357.92/week, up 3.3% — the after-tax number by province, September 2026](https://canpayinsights.ca/blog/average-weekly-earnings-september-2026)
 - [$60,000 salary: take-home pay by province, 2026 — Nunavut $48,773 vs. Nova Scotia $44,726](https://canpayinsights.ca/blog/take-home-pay-60000-by-province-2026)
 - [Wages jump to 2.4% as 24,000 jobs return — unemployment falls to 6.4%, November 2026](https://canpayinsights.ca/blog/wage-growth-november-2026)
+- [OAS rises 0.4% for January 2027 — new payment amounts for OAS, GIS and the Allowance](https://canpayinsights.ca/blog/oas-increase-january-2027)
 
 ## Key 2026 facts
 - The federal lowest income-tax bracket is cut from 15% to 14% in 2026.
