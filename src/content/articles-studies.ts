@@ -5367,4 +5367,144 @@ January 27, 2027 is the first of twelve scheduled 2027 payment dates for both CP
 OAS, GIS, and Allowance payment amounts and the confirmed January–March 2027 indexation rate are from the Government of Canada's [Old Age Security payment amounts](https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/payments.html) page, the [GIS payment amounts](https://www.canada.ca/en/services/benefits/publicpensions/cpp/old-age-security/guaranteed-income-supplement/benefit-amount.html) page, the [Allowance payment amounts](https://www.canada.ca/en/services/benefits/publicpensions/cpp/old-age-security/guaranteed-income-supplement/allowance/benefit-amount.html) page, and the [Allowance for the Survivor payment amounts](https://www.canada.ca/en/services/benefits/publicpensions/cpp/old-age-security/guaranteed-income-supplement/allowance-survivor/benefit-amount.html) page, all last updated between October and December 2026. The 2027 CPP/OAS payment calendar, including the January 27, 2027 date, is from the [Government of Canada benefits payment calendar](https://www.canada.ca/en/services/benefits/calendar.html). January–March 2027 dollar figures in the table above are CanPay Insights' own calculation (confirmed rate × confirmed prior amount) pending Service Canada's official published rate card, and may differ by a cent or two from the final rounded figures. For the October 2026 increase, see [OAS Rises 1.4% on October 28, 2026](/blog/oas-increase-october-2026). This is general information, not financial or tax advice.
 `,
   },
+  {
+    id: 'study-48',
+    slug: 'canada-inflation-november-2026',
+    title: "Canada's Inflation Cools to 2.4% in November — Matching Wage Growth for the First Time Since June",
+    subtitle:
+      "Statistics Canada's November Consumer Price Index shows headline inflation falling a full percentage point from October, almost entirely because gasoline prices posted their steepest monthly drop since April 2020. With wage growth also at 2.4% the same month, the after-tax real-wage gap has nearly closed — its smallest point of 2026.",
+    excerpt:
+      "Canada's inflation rate fell to 2.4% in November 2026, down from 3.1% in October, as gasoline prices dropped 13.6% month over month — their steepest monthly fall since April 2020. Wages grew 2.4% the same month, so the after-tax real-wage gap has narrowed to roughly $156 to $226 a year, the smallest shortfall of 2026.",
+    metaTitle: "Canada's Inflation Falls to 2.4% in November 2026",
+    metaDescription:
+      "Canada's CPI cooled to 2.4% in November 2026 from 3.1%, as gas prices fell 13.6%. Wage growth also hit 2.4% — see the after-tax real-wage gap by province.",
+    keywords: [
+      'canada inflation november 2026',
+      'cpi november 2026 canada',
+      'canada inflation rate today',
+      'gas prices inflation canada 2026',
+      'real wage growth canada 2026',
+      'is my raise keeping up with inflation canada',
+    ],
+    category: 'news',
+    tags: ['Inflation', 'CPI', 'Real Wages', '2026', 'Data Study', 'All Provinces'],
+    publishedAt: '2026-12-14',
+    readTime: 7,
+    imageUrl: '/blog/covers/canada-inflation-november-2026.png',
+    directAnswer:
+      "Canada's Consumer Price Index rose 2.4% year over year in November 2026, Statistics Canada reported on December 14, 2026 — down a full percentage point from October's 3.1%, and driven almost entirely by gasoline prices, which fell 13.6% month over month, their steepest monthly drop since April 2020. Statistics Canada's Labour Force Survey had already put November wage growth at 2.4% year over year, so for the first time since June 2026, wages and headline inflation landed on the same rounded rate. Running both official figures through the CanPay Insights tax engine, the after-tax real-wage gap for a full-time worker on the national average wage narrows to roughly $156 to $226 a year depending on province — down from $569 to $615 in the prior estimate and the smallest shortfall of 2026.",
+    faq: [
+      {
+        question: "What is Canada's inflation rate for November 2026?",
+        answer:
+          "Canada's headline Consumer Price Index rose 2.4% year over year in November 2026, Statistics Canada reported on December 14, 2026 — down from 3.1% in October. Prices fell 0.6% month over month (not seasonally adjusted), the largest monthly decline since December 2022, or 0.3% on a seasonally adjusted basis.",
+      },
+      {
+        question: 'Why did inflation fall so much in November?',
+        answer:
+          "Gasoline, almost entirely. Pump prices fell 13.6% month over month — the steepest monthly drop since April 2020 — pulling the year-over-year gasoline increase down to 11.1%, from 30.9% in October. Excluding gasoline, CPI eased only slightly, to 2.0% from 2.2%, and food purchased from stores slowed to 1.5% growth, from 2.0%. Shelter costs rose 1.4% year over year.",
+      },
+      {
+        question: 'Does this mean wages are finally keeping up with inflation?',
+        answer:
+          "Almost. Statistics Canada's Labour Force Survey for November 2026 (released December 4, 2026) put wage growth at 2.4% year over year — the same rounded figure as November's CPI. It is the first month since June 2026 that wage growth has matched or beaten inflation on StatCan's own headline numbers, after lagging by 0.7 to 1.0 percentage points every month from July through October.",
+      },
+      {
+        question: "How much is November's gap still costing my paycheque?",
+        answer:
+          "Running the national average hourly wage (November 2025: $37.00; November 2026: $37.88) through the CanPay Insights tax engine for a full-time worker (2,080 hours/year), using 2.4% as the inflation benchmark instead of October's 3.1%, the after-tax shortfall narrows to roughly $156 a year in British Columbia to $226 a year in Prince Edward Island — far smaller than the $569-to-$615 range CanPay Insights estimated on December 7 using October's CPI as a placeholder, because the real November print came in much cooler than wage growth, rather than well ahead of it.",
+      },
+      {
+        question: 'Is 2.4% inflation back inside the Bank of Canada’s target range?',
+        answer:
+          "Yes. The Bank of Canada targets 2% inflation within a 1%-to-3% control range, and 2.4% sits inside that band, down from October's 3.1%, which was close to the top of it. Statistics Canada's release does not comment on monetary policy, and this article does not forecast what the Bank of Canada will do with the data; the agency also discontinued its CPI-common core measure effective this release, continuing to publish CPI-trim and CPI-median instead.",
+      },
+      {
+        question: 'Where do these figures come from, and when is the next report?',
+        answer:
+          "Inflation figures are from Statistics Canada's Consumer Price Index, November 2026, released December 14, 2026. Wage and employment figures are from Statistics Canada's Labour Force Survey, November 2026, released December 4, 2026. Take-home pay figures are calculated with the CanPay Insights tax engine using 2026 federal and provincial tax brackets, CPP/CPP2 (QPP/QPP2 and QPIP for Quebec), and EI premiums, for a single full-time worker (2,080 hours/year) with basic personal amounts only. The next CPI report, covering December 2026, is scheduled for January 18, 2027.",
+      },
+    ],
+    content: `
+## Gas prices did almost all of the work
+
+Statistics Canada's [Consumer Price Index for November 2026](https://www150.statcan.gc.ca/n1/daily-quotidien/261214/dq261214a-eng.htm), released December 14, 2026, puts headline inflation at **2.4% year over year** — down a full percentage point from October's 3.1%, and the lowest reading since well before this year's run-up in gas prices. Prices fell 0.6% month over month (not seasonally adjusted), the largest monthly decline since December 2022, or 0.3% on a seasonally adjusted basis.
+
+### Key facts
+
+- **Headline CPI fell to 2.4% year over year**, down from 3.1% in October — a full percentage point of deceleration in a single month.
+- **Gasoline fell 13.6% month over month**, the steepest monthly drop since April 2020, pulling the year-over-year gasoline increase down to **11.1%**, from 30.9% in October.
+- **Excluding gasoline, CPI eased only slightly, to 2.0%** from 2.2% in October — underlying price pressure cooled, but nowhere near as sharply as the headline number.
+- **Food purchased from stores slowed to 1.5%** growth, from 2.0% in October.
+- **Shelter costs rose 1.4%** year over year.
+- **Statistics Canada discontinued its CPI-common core measure** with this release; CPI-trim and CPI-median continue to be published.
+
+### What cooled, and by how much
+
+| Category | November 2026 (YoY) | October 2026 (YoY) |
+| --- | --- | --- |
+| Headline CPI | **2.4%** | 3.1% |
+| CPI excluding gasoline | 2.0% | 2.2% |
+| Gasoline | **+11.1%** | +30.9% |
+| Food purchased from stores | 1.5% | 2.0% |
+| Shelter | 1.4% | — |
+
+The gap between the headline number and "CPI excluding gasoline" nearly disappeared this month. In October, gas added roughly a full point to headline inflation on its own; in November, with pump prices falling 13.6% in a single month, that effect reversed sharply. Underlying inflation barely moved — it just stopped being masked by the price of filling up.
+
+## For the first time since June, wages and inflation line up
+
+Statistics Canada's [Labour Force Survey for November 2026](https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm), released December 4, 2026, had already put wage growth at **2.4% year over year** — the fastest pace since June. At the time, CanPay Insights compared that figure against October's 3.1% CPI reading, the only inflation data available, and estimated an after-tax shortfall of roughly $569 to $615 a year. Now that November's actual CPI is out, both figures round to the same number: **2.4%**.
+
+It is the first month since June 2026 (when wages outpaced inflation by 0.5 points) that wage growth has matched or beaten the headline inflation rate. Every month from July through October, wages ran 0.7 to 1.0 percentage points behind prices.
+
+### What the (nearly closed) gap is worth after tax
+
+Wages and inflation rounding to the same headline figure does not mean the gap is exactly zero in dollar terms — the comparison is between a full year of CPI-based cost growth and the measured rise in the national average hourly wage, and small decimal differences inside each rounded number still show up once converted into after-tax dollars. Using the national average hourly wage (November 2025: $37.00; November 2026: $37.88) through the CanPay Insights tax engine for a full-time worker (2,080 hours/year) in every province, holding 2026 federal and provincial tax rates, CPP/CPP2, and EI constant so only the wage and inflation figures change:
+
+| Province | Take-home Nov 2025 | Take-home Nov 2026 | Nominal after-tax gain | Needed to match 2.4% inflation | Real (after-inflation) gap |
+| --- | --- | --- | --- | --- | --- |
+| Nunavut | $60,183 | $61,457 | +$1,274 | $61,627 | -$170 |
+| Northwest Territories | $59,097 | $60,343 | +$1,246 | $60,515 | -$172 |
+| British Columbia | $59,062 | $60,323 | +$1,261 | $60,479 | **-$156** |
+| Yukon | $58,982 | $60,220 | +$1,238 | $60,398 | -$178 |
+| Alberta | $58,669 | $59,890 | +$1,221 | $60,077 | -$187 |
+| Ontario | $58,250 | $59,486 | +$1,236 | $59,648 | -$162 |
+| Saskatchewan | $57,067 | $58,244 | +$1,177 | $58,437 | -$193 |
+| New Brunswick | $56,334 | $57,485 | +$1,151 | $57,686 | -$201 |
+| Manitoba | $56,280 | $57,453 | +$1,173 | $57,631 | -$178 |
+| Newfoundland and Labrador | $55,960 | $57,102 | +$1,142 | $57,303 | -$201 |
+| Prince Edward Island | $55,499 | $56,605 | +$1,105 | $56,831 | **-$226** |
+| Quebec | $55,160 | $56,275 | +$1,116 | $56,484 | -$209 |
+| Nova Scotia | $54,605 | $55,709 | +$1,104 | $55,916 | -$207 |
+
+*The "needed" column is each province's November 2025 take-home pay multiplied by 1.024, the actual November 2026 CPI reading; the gap is the actual November 2026 take-home pay minus that figure. This is illustrative: it assumes a full year's household budget inflates at the headline CPI rate, which will not match every worker's actual spending.*
+
+The shortfall now runs from **-$156 in British Columbia to -$226 in Prince Edward Island** — far smaller than the **-$569 to -$615** range CanPay Insights published on December 7 using October's 3.1% CPI as a stand-in, and the smallest gap anywhere in this year's series.
+
+### How November stacks up against the rest of 2026
+
+| Month | Wage growth (YoY) | Inflation (YoY) | Gap (points) | After-tax cost, national-average full-time worker |
+| --- | --- | --- | --- | --- |
+| June | 3.3% | 2.8% | +0.5 | Wages outpaced inflation |
+| July | 2.8% | 3.0% | -0.2 | ~$290-370 |
+| August | 2.0% | 3.0% | -1.0 | ~$700-750 |
+| September | 2.3% | 3.1% | -0.8 | ~$587-632 |
+| October | 2.2% | 3.1% | -0.9 | ~$641-680 |
+| November | 2.4% | 2.4% | ~0.0 | ~$156-226 |
+
+A year that opened with wages comfortably ahead of prices, then fell behind for four straight months, ends on something close to a truce — not because paycheques suddenly jumped, but because gasoline's grip on the headline inflation number finally let go.
+
+## Inside the target range, outside any rate forecast
+
+At 2.4%, headline inflation sits comfortably inside the Bank of Canada's 1%-to-3% control range around its 2% target, down from October's reading near the top of that band. Statistics Canada's release does not comment on monetary policy, and this article reports the inflation data and what it costs take-home pay — it is not a forecast of what the Bank of Canada will do with it. The next CPI report, covering December 2026, is scheduled for January 18, 2027.
+
+## What it means for your own paycheque
+
+The 2.4% figures are national averages — your own raise, spending mix, and province will move these numbers in either direction, and anyone who drives often still felt October's high gas prices more than November's relief erases. If a raise or new offer is in front of you, run the real numbers through the free [CanPay Insights salary calculator](/salary-after-tax-canada) to see what it is actually worth after federal tax, provincial tax, CPP, and EI, or use [compare provinces](/compare-provinces) to see how the same salary lands somewhere else. For the jobs and wage data behind this comparison, see [wages jumped to 2.4% in November 2026](/blog/wage-growth-november-2026); for the prior month's wider gap, see [October's real-wage gap](/blog/real-wage-gap-october-2026). CPP and EI deduction rates for 2026 are covered in [how much CPP you'll pay in 2026](/blog/how-much-cpp-will-i-pay-2026) and [how much EI you'll pay in 2026](/blog/how-much-ei-will-i-pay-2026).
+
+## Sources & disclaimer
+
+Inflation figures are from Statistics Canada's [Consumer Price Index, November 2026](https://www150.statcan.gc.ca/n1/daily-quotidien/261214/dq261214a-eng.htm), released December 14, 2026. Wage and employment figures are from Statistics Canada's [Labour Force Survey, November 2026](https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm), released December 4, 2026. Take-home pay figures are calculated with the CanPay Insights tax engine using 2026 federal and provincial tax brackets, CPP/CPP2 (QPP/QPP2 and QPIP for Quebec), and EI premiums, for a single full-time worker (2,080 hours/year) with basic personal amounts only — real paycheques vary with credits, benefits, RRSP contributions, and actual hours worked. This is general information, not financial or tax advice.
+`,
+  },
 ];
