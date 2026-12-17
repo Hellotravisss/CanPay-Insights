@@ -9,7 +9,7 @@
   "sample": "People who chose to use the CanPay Insights calculator on the web, not a random sample of Canadians. It leans Ontario, Alberta and BC, and toward people who are checking a job offer, a raise or a paycheque. Read every board as \"among visitors\", never as \"Canadians\".",
   "rules": {
     "visit": "One visit (one page load) counts once, whatever number of calculations it made. Inputs are read from its last calculation, time from its first.",
-    "minimums": "A row needs 20 visits or more; a percentage needs 50 or more. Rows below that are left out, not rounded up.",
+    "minimums": "A row needs 20 visits or more; a percentage needs 50 or more; the pay comparison needs 100 typed incomes in a province, otherwise it uses all provinces together. Rows below that are left out, not rounded up.",
     "location": "Location is the approximate city of the network connection, resolved at the edge and never stored as an address. Toronto includes Willowdale, North York, Scarborough, Etobicoke, East York and York. A city is left out when 75% or more of its visits fall inside any 14 days: that is the pattern of an internet provider whose addresses resolve to one point, not of local interest. Left out this time: Lloydminster (AB, 49 of 52 visits); Rivière-Rouge (QC, 29 of 35 visits).",
     "income": "Income boards use only visits that typed a wage or switched to annual salary. Untouched default values are not counted as anyone's pay.",
     "defaults": "The province menu starts on Ontario, so behaviour by province uses only visits located in that province and calculating it, and Ontario is never counted as a move destination. Shift start time, days per week and hours per day start on common defaults and are not ranked.",
@@ -29,6 +29,183 @@
       "inBurst": 29
     }
   ],
+  "incomeCompare": {
+    "all": {
+      "n": 2622,
+      "above": [
+        {
+          "bracket": "under-30k",
+          "abovePct": 91.7
+        },
+        {
+          "bracket": "30-50k",
+          "abovePct": 76.3
+        },
+        {
+          "bracket": "50-70k",
+          "abovePct": 56
+        },
+        {
+          "bracket": "70-90k",
+          "abovePct": 37.7
+        },
+        {
+          "bracket": "90-120k",
+          "abovePct": 22
+        },
+        {
+          "bracket": "120-160k",
+          "abovePct": 10.1
+        },
+        {
+          "bracket": "160k-plus",
+          "abovePct": 0
+        }
+      ]
+    },
+    "provinces": [
+      {
+        "code": "QC",
+        "name": "Quebec",
+        "n": 130,
+        "above": [
+          {
+            "bracket": "under-30k",
+            "abovePct": 90
+          },
+          {
+            "bracket": "30-50k",
+            "abovePct": 79.2
+          },
+          {
+            "bracket": "50-70k",
+            "abovePct": 56.9
+          },
+          {
+            "bracket": "70-90k",
+            "abovePct": 40
+          },
+          {
+            "bracket": "90-120k",
+            "abovePct": 26.9
+          },
+          {
+            "bracket": "120-160k",
+            "abovePct": 10.8
+          },
+          {
+            "bracket": "160k-plus",
+            "abovePct": 0
+          }
+        ]
+      },
+      {
+        "code": "ON",
+        "name": "Ontario",
+        "n": 1288,
+        "above": [
+          {
+            "bracket": "under-30k",
+            "abovePct": 92.9
+          },
+          {
+            "bracket": "30-50k",
+            "abovePct": 77.3
+          },
+          {
+            "bracket": "50-70k",
+            "abovePct": 56.1
+          },
+          {
+            "bracket": "70-90k",
+            "abovePct": 37.3
+          },
+          {
+            "bracket": "90-120k",
+            "abovePct": 22.7
+          },
+          {
+            "bracket": "120-160k",
+            "abovePct": 11
+          },
+          {
+            "bracket": "160k-plus",
+            "abovePct": 0
+          }
+        ]
+      },
+      {
+        "code": "AB",
+        "name": "Alberta",
+        "n": 503,
+        "above": [
+          {
+            "bracket": "under-30k",
+            "abovePct": 91.3
+          },
+          {
+            "bracket": "30-50k",
+            "abovePct": 73.4
+          },
+          {
+            "bracket": "50-70k",
+            "abovePct": 51.9
+          },
+          {
+            "bracket": "70-90k",
+            "abovePct": 33.6
+          },
+          {
+            "bracket": "90-120k",
+            "abovePct": 19.1
+          },
+          {
+            "bracket": "120-160k",
+            "abovePct": 8.2
+          },
+          {
+            "bracket": "160k-plus",
+            "abovePct": 0
+          }
+        ]
+      },
+      {
+        "code": "BC",
+        "name": "British Columbia",
+        "n": 285,
+        "above": [
+          {
+            "bracket": "under-30k",
+            "abovePct": 86
+          },
+          {
+            "bracket": "30-50k",
+            "abovePct": 72.3
+          },
+          {
+            "bracket": "50-70k",
+            "abovePct": 56.1
+          },
+          {
+            "bracket": "70-90k",
+            "abovePct": 40
+          },
+          {
+            "bracket": "90-120k",
+            "abovePct": 20
+          },
+          {
+            "bracket": "120-160k",
+            "abovePct": 6.7
+          },
+          {
+            "bracket": "160k-plus",
+            "abovePct": 0
+          }
+        ]
+      }
+    ]
+  },
   "boards": {
     "provincesPerMillion": [
       {

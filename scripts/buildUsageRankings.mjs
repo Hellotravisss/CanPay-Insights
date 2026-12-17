@@ -40,6 +40,8 @@ import { homedir } from 'node:os';
 
 const MIN_ROW = 20;
 const MIN_SHARE = 50;
+// The "where does my pay sit" comparison splits a group seven ways, so it needs a bigger group.
+const MIN_COMPARE = 100;
 const FROM = '2026-08-07';
 const arg = process.argv.indexOf('--to');
 const vancouver = (d) => d.toLocaleDateString('en-CA', { timeZone: 'America/Vancouver' });
@@ -144,6 +146,18 @@ const moves = rank([...count(visits.filter((v) => !home(v) && CODE[v.province] &
   .filter(([, n]) => n >= MIN_ROW)
   .map(([k, n]) => { const [from, to] = k.split('>'); return { from, to, label: `${NAME[from]} → ${NAME[to]}`, n }; }), 'n');
 
+// For each bracket, the share of typed incomes strictly above it: what a reader who picks
+// that bracket is shown. Only cumulative shares are published, never a bracket's own count.
+const above = (vs) => BRACKETS.map((b, i) => ({ bracket: b, abovePct: pct(vs.filter((v) => BRACKETS.indexOf(v.income_bracket) > i).length, vs.length) }));
+const typedAll = visits.filter(typedIncome);
+const incomeCompare = {
+  all: { n: typedAll.length, above: above(typedAll) },
+  provinces: Object.keys(POP).map((code) => {
+    const vs = typedAll.filter((v) => v.region === code && home(v));
+    return vs.length >= MIN_COMPARE ? { code, name: NAME[code], n: vs.length, above: above(vs) } : null;
+  }).filter(Boolean),
+};
+
 const timed = visits.filter((v) => v.startDow !== null && v.startHour !== null);
 const days = rank(DAYS.map((day, i) => { const n = timed.filter((v) => v.startDow === i).length; return { day, n, share: pct(n, timed.length) }; }), 'share');
 const hours = Array.from({ length: 24 }, (_, h) => ({ hour: h, n: timed.filter((v) => v.startHour === h).length }));
@@ -157,13 +171,14 @@ const out = {
   sample: 'People who chose to use the CanPay Insights calculator on the web, not a random sample of Canadians. It leans Ontario, Alberta and BC, and toward people who are checking a job offer, a raise or a paycheque. Read every board as "among visitors", never as "Canadians".',
   rules: {
     visit: 'One visit (one page load) counts once, whatever number of calculations it made. Inputs are read from its last calculation, time from its first.',
-    minimums: `A row needs ${MIN_ROW} visits or more; a percentage needs ${MIN_SHARE} or more. Rows below that are left out, not rounded up.`,
+    minimums: `A row needs ${MIN_ROW} visits or more; a percentage needs ${MIN_SHARE} or more; the pay comparison needs ${MIN_COMPARE} typed incomes in a province, otherwise it uses all provinces together. Rows below that are left out, not rounded up.`,
     location: `Location is the approximate city of the network connection, resolved at the edge and never stored as an address. Toronto includes Willowdale, North York, Scarborough, Etobicoke, East York and York. A city is left out when ${BURST_SHARE * 100}% or more of its visits fall inside any ${BURST_DAYS} days: that is the pattern of an internet provider whose addresses resolve to one point, not of local interest. Left out this time: ${dropped.map((d) => `${d.city} (${d.code}, ${d.inBurst} of ${d.n} visits)`).join('; ') || 'none'}.`,
     income: 'Income boards use only visits that typed a wage or switched to annual salary. Untouched default values are not counted as anyone\'s pay.',
     defaults: 'The province menu starts on Ontario, so behaviour by province uses only visits located in that province and calculating it, and Ontario is never counted as a move destination. Shift start time, days per week and hours per day start on common defaults and are not ranked.',
     population: POP_SOURCE,
   },
   droppedPlaces: dropped,
+  incomeCompare,
   boards: { provincesPerMillion, citiesByVisits, cityHighIncome, citySalaried, provinceOvertime, provinceWeekend, moves, days, peakHour: peak.hour, hours },
 };
 writeFileSync('public/data/rankings/canada-usage-2026.json', JSON.stringify(out, null, 2) + '\n');
