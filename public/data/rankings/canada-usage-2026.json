@@ -1,0 +1,591 @@
+{
+  "updated": "2026-12-17",
+  "window": {
+    "from": "2026-08-07",
+    "to": "2026-12-16"
+  },
+  "visits": 4323,
+  "calculations": 13759,
+  "sample": "People who chose to use the CanPay Insights calculator on the web, not a random sample of Canadians. It leans Ontario, Alberta and BC, and toward people who are checking a job offer, a raise or a paycheque. Read every board as \"among visitors\", never as \"Canadians\".",
+  "rules": {
+    "visit": "One visit (one page load) counts once, whatever number of calculations it made. Inputs are read from its last calculation, time from its first.",
+    "minimums": "A row needs 20 visits or more; a percentage needs 50 or more. Rows below that are left out, not rounded up.",
+    "location": "Location is the approximate city of the network connection, resolved at the edge and never stored as an address. Toronto includes Willowdale, North York, Scarborough, Etobicoke, East York and York. A city is left out when 75% or more of its visits fall inside any 14 days: that is the pattern of an internet provider whose addresses resolve to one point, not of local interest. Left out this time: Lloydminster (AB, 49 of 52 visits); Rivière-Rouge (QC, 29 of 35 visits).",
+    "income": "Income boards use only visits that typed a wage or switched to annual salary. Untouched default values are not counted as anyone's pay.",
+    "defaults": "The province menu starts on Ontario, so behaviour by province uses only visits located in that province and calculating it, and Ontario is never counted as a move destination. Shift start time, days per week and hours per day start on common defaults and are not ranked.",
+    "population": "Statistics Canada, Table 17-10-0009-01, population on October 1, 2026"
+  },
+  "droppedPlaces": [
+    {
+      "city": "Lloydminster",
+      "code": "AB",
+      "n": 52,
+      "inBurst": 49
+    },
+    {
+      "city": "Rivière-Rouge",
+      "code": "QC",
+      "n": 35,
+      "inBurst": 29
+    }
+  ],
+  "boards": {
+    "provincesPerMillion": [
+      {
+        "rank": 1,
+        "code": "AB",
+        "name": "Alberta",
+        "n": 837,
+        "perMillion": 163.5
+      },
+      {
+        "rank": 2,
+        "code": "ON",
+        "name": "Ontario",
+        "n": 2322,
+        "perMillion": 142.6
+      },
+      {
+        "rank": 3,
+        "code": "PE",
+        "name": "Prince Edward Island",
+        "n": 26,
+        "perMillion": 141.6
+      },
+      {
+        "rank": 4,
+        "code": "BC",
+        "name": "British Columbia",
+        "n": 604,
+        "perMillion": 105.6
+      },
+      {
+        "rank": 5,
+        "code": "MB",
+        "name": "Manitoba",
+        "n": 86,
+        "perMillion": 56.6
+      },
+      {
+        "rank": 6,
+        "code": "NS",
+        "name": "Nova Scotia",
+        "n": 58,
+        "perMillion": 52.5
+      },
+      {
+        "rank": 7,
+        "code": "SK",
+        "name": "Saskatchewan",
+        "n": 63,
+        "perMillion": 49.2
+      },
+      {
+        "rank": 8,
+        "code": "QC",
+        "name": "Quebec",
+        "n": 294,
+        "perMillion": 32.4
+      }
+    ],
+    "citiesByVisits": [
+      {
+        "rank": 1,
+        "city": "Toronto",
+        "code": "ON",
+        "label": "Toronto, ON",
+        "n": 965
+      },
+      {
+        "rank": 2,
+        "city": "Calgary",
+        "code": "AB",
+        "label": "Calgary, AB",
+        "n": 438
+      },
+      {
+        "rank": 3,
+        "city": "Vancouver",
+        "code": "BC",
+        "label": "Vancouver, BC",
+        "n": 240
+      },
+      {
+        "rank": 4,
+        "city": "Edmonton",
+        "code": "AB",
+        "label": "Edmonton, AB",
+        "n": 225
+      },
+      {
+        "rank": 5,
+        "city": "Montréal",
+        "code": "QC",
+        "label": "Montréal, QC",
+        "n": 176
+      },
+      {
+        "rank": 6,
+        "city": "Mississauga",
+        "code": "ON",
+        "label": "Mississauga, ON",
+        "n": 128
+      },
+      {
+        "rank": 7,
+        "city": "Brampton",
+        "code": "ON",
+        "label": "Brampton, ON",
+        "n": 111
+      },
+      {
+        "rank": 8,
+        "city": "Markham",
+        "code": "ON",
+        "label": "Markham, ON",
+        "n": 99
+      },
+      {
+        "rank": 9,
+        "city": "Hamilton",
+        "code": "ON",
+        "label": "Hamilton, ON",
+        "n": 88
+      },
+      {
+        "rank": 10,
+        "city": "London",
+        "code": "ON",
+        "label": "London, ON",
+        "n": 76
+      },
+      {
+        "rank": 11,
+        "city": "Winnipeg",
+        "code": "MB",
+        "label": "Winnipeg, MB",
+        "n": 67
+      },
+      {
+        "rank": 12,
+        "city": "Surrey",
+        "code": "BC",
+        "label": "Surrey, BC",
+        "n": 62
+      },
+      {
+        "rank": 13,
+        "city": "Richmond",
+        "code": "BC",
+        "label": "Richmond, BC",
+        "n": 59
+      },
+      {
+        "rank": 14,
+        "city": "Vaughan",
+        "code": "ON",
+        "label": "Vaughan, ON",
+        "n": 46
+      },
+      {
+        "rank": 15,
+        "city": "Ottawa",
+        "code": "ON",
+        "label": "Ottawa, ON",
+        "n": 45
+      }
+    ],
+    "cityHighIncome": [
+      {
+        "rank": 1,
+        "label": "Vancouver, BC",
+        "code": "BC",
+        "n": 155,
+        "share": 45.8,
+        "median": "70-90k"
+      },
+      {
+        "rank": 2,
+        "label": "Toronto, ON",
+        "code": "ON",
+        "n": 586,
+        "share": 41.5,
+        "median": "70-90k"
+      },
+      {
+        "rank": 3,
+        "label": "Mississauga, ON",
+        "code": "ON",
+        "n": 72,
+        "share": 40.3,
+        "median": "70-90k"
+      },
+      {
+        "rank": 4,
+        "label": "Brampton, ON",
+        "code": "ON",
+        "n": 62,
+        "share": 40.3,
+        "median": "70-90k"
+      },
+      {
+        "rank": 5,
+        "label": "Calgary, AB",
+        "code": "AB",
+        "n": 291,
+        "share": 37.8,
+        "median": "70-90k"
+      },
+      {
+        "rank": 6,
+        "label": "Montréal, QC",
+        "code": "QC",
+        "n": 119,
+        "share": 37,
+        "median": "70-90k"
+      },
+      {
+        "rank": 7,
+        "label": "Edmonton, AB",
+        "code": "AB",
+        "n": 151,
+        "share": 32.5,
+        "median": "70-90k"
+      },
+      {
+        "rank": 8,
+        "label": "Hamilton, ON",
+        "code": "ON",
+        "n": 56,
+        "share": 25,
+        "median": "50-70k"
+      }
+    ],
+    "citySalaried": [
+      {
+        "rank": 1,
+        "label": "Toronto, ON",
+        "code": "ON",
+        "n": 965,
+        "share": 44
+      },
+      {
+        "rank": 2,
+        "label": "Vancouver, BC",
+        "code": "BC",
+        "n": 240,
+        "share": 43.3
+      },
+      {
+        "rank": 3,
+        "label": "Mississauga, ON",
+        "code": "ON",
+        "n": 128,
+        "share": 43
+      },
+      {
+        "rank": 4,
+        "label": "Montréal, QC",
+        "code": "QC",
+        "n": 176,
+        "share": 40.9
+      },
+      {
+        "rank": 5,
+        "label": "Calgary, AB",
+        "code": "AB",
+        "n": 438,
+        "share": 39.5
+      },
+      {
+        "rank": 6,
+        "label": "Richmond, BC",
+        "code": "BC",
+        "n": 59,
+        "share": 37.3
+      },
+      {
+        "rank": 7,
+        "label": "Surrey, BC",
+        "code": "BC",
+        "n": 62,
+        "share": 37.1
+      },
+      {
+        "rank": 8,
+        "label": "Edmonton, AB",
+        "code": "AB",
+        "n": 225,
+        "share": 36
+      },
+      {
+        "rank": 9,
+        "label": "Hamilton, ON",
+        "code": "ON",
+        "n": 88,
+        "share": 34.1
+      },
+      {
+        "rank": 10,
+        "label": "Brampton, ON",
+        "code": "ON",
+        "n": 111,
+        "share": 30.6
+      },
+      {
+        "rank": 11,
+        "label": "London, ON",
+        "code": "ON",
+        "n": 76,
+        "share": 30.3
+      },
+      {
+        "rank": 12,
+        "label": "Winnipeg, MB",
+        "code": "MB",
+        "n": 67,
+        "share": 28.4
+      },
+      {
+        "rank": 13,
+        "label": "Markham, ON",
+        "code": "ON",
+        "n": 99,
+        "share": 28.3
+      }
+    ],
+    "provinceOvertime": [
+      {
+        "rank": 1,
+        "code": "AB",
+        "name": "Alberta",
+        "n": 415,
+        "share": 24.8
+      },
+      {
+        "rank": 2,
+        "code": "MB",
+        "name": "Manitoba",
+        "n": 59,
+        "share": 16.9
+      },
+      {
+        "rank": 3,
+        "code": "BC",
+        "name": "British Columbia",
+        "n": 272,
+        "share": 15.1
+      },
+      {
+        "rank": 4,
+        "code": "ON",
+        "name": "Ontario",
+        "n": 1536,
+        "share": 10.7
+      },
+      {
+        "rank": 5,
+        "code": "QC",
+        "name": "Quebec",
+        "n": 124,
+        "share": 4.8
+      }
+    ],
+    "provinceWeekend": [
+      {
+        "rank": 1,
+        "code": "BC",
+        "name": "British Columbia",
+        "n": 187,
+        "share": 24.6
+      },
+      {
+        "rank": 2,
+        "code": "AB",
+        "name": "Alberta",
+        "n": 313,
+        "share": 23.3
+      },
+      {
+        "rank": 3,
+        "code": "ON",
+        "name": "Ontario",
+        "n": 1015,
+        "share": 20.8
+      },
+      {
+        "rank": 4,
+        "code": "QC",
+        "name": "Quebec",
+        "n": 79,
+        "share": 6.3
+      }
+    ],
+    "moves": [
+      {
+        "rank": 1,
+        "from": "BC",
+        "to": "AB",
+        "label": "British Columbia → Alberta",
+        "n": 68
+      },
+      {
+        "rank": 2,
+        "from": "ON",
+        "to": "AB",
+        "label": "Ontario → Alberta",
+        "n": 28
+      },
+      {
+        "rank": 3,
+        "from": "ON",
+        "to": "QC",
+        "label": "Ontario → Quebec",
+        "n": 23
+      }
+    ],
+    "days": [
+      {
+        "rank": 1,
+        "day": "Tuesday",
+        "n": 736,
+        "share": 17
+      },
+      {
+        "rank": 2,
+        "day": "Monday",
+        "n": 724,
+        "share": 16.7
+      },
+      {
+        "rank": 3,
+        "day": "Thursday",
+        "n": 674,
+        "share": 15.6
+      },
+      {
+        "rank": 4,
+        "day": "Wednesday",
+        "n": 634,
+        "share": 14.7
+      },
+      {
+        "rank": 5,
+        "day": "Friday",
+        "n": 630,
+        "share": 14.6
+      },
+      {
+        "rank": 6,
+        "day": "Sunday",
+        "n": 471,
+        "share": 10.9
+      },
+      {
+        "rank": 7,
+        "day": "Saturday",
+        "n": 454,
+        "share": 10.5
+      }
+    ],
+    "peakHour": 16,
+    "hours": [
+      {
+        "hour": 0,
+        "n": 139
+      },
+      {
+        "hour": 1,
+        "n": 70
+      },
+      {
+        "hour": 2,
+        "n": 53
+      },
+      {
+        "hour": 3,
+        "n": 41
+      },
+      {
+        "hour": 4,
+        "n": 34
+      },
+      {
+        "hour": 5,
+        "n": 53
+      },
+      {
+        "hour": 6,
+        "n": 86
+      },
+      {
+        "hour": 7,
+        "n": 125
+      },
+      {
+        "hour": 8,
+        "n": 155
+      },
+      {
+        "hour": 9,
+        "n": 175
+      },
+      {
+        "hour": 10,
+        "n": 237
+      },
+      {
+        "hour": 11,
+        "n": 263
+      },
+      {
+        "hour": 12,
+        "n": 253
+      },
+      {
+        "hour": 13,
+        "n": 255
+      },
+      {
+        "hour": 14,
+        "n": 244
+      },
+      {
+        "hour": 15,
+        "n": 278
+      },
+      {
+        "hour": 16,
+        "n": 288
+      },
+      {
+        "hour": 17,
+        "n": 248
+      },
+      {
+        "hour": 18,
+        "n": 240
+      },
+      {
+        "hour": 19,
+        "n": 231
+      },
+      {
+        "hour": 20,
+        "n": 246
+      },
+      {
+        "hour": 21,
+        "n": 203
+      },
+      {
+        "hour": 22,
+        "n": 223
+      },
+      {
+        "hour": 23,
+        "n": 183
+      }
+    ]
+  }
+}

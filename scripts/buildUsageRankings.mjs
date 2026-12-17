@@ -1,0 +1,171 @@
+#!/usr/bin/env node
+/**
+ * Builds public/data/rankings/canada-usage-2026.json: the year-end leaderboards
+ * drawn from how people used the calculator. Aggregates only; nothing in the
+ * output can be traced to a visit.
+ *
+ *   node scripts/buildUsageRankings.mjs [--to YYYY-MM-DD]
+ *
+ * Reads production D1 through wrangler (needs ~/.canpay-secrets/cf-api-token).
+ * The output is a dated snapshot: the page renders the file, never the database,
+ * so a number a journalist quotes on Monday is still there on Friday.
+ *
+ * Rules, each one learnt from a default value that once posed as a choice:
+ *  - One VISIT counts once (its last calculation holds its inputs, its first
+ *    holds the time it started). Counting calculations lets one person who
+ *    clicks forty times move a city.
+ *  - Province defaults to Ontario in the form. A visitor in BC "calculating
+ *    Ontario" is mostly someone who never touched the menu, so every
+ *    per-province behaviour is measured on visits that are IN the province and
+ *    calculating THAT province, and the move board never counts Ontario as a
+ *    destination.
+ *  - Shift start (9), days (5), hours (7.5) and RRSP (none) are form defaults
+ *    and are not ranked. Overtime and weekend days default to zero/none, so a
+ *    non-zero value is something the visitor entered: those two are ranked.
+ *  - Income is only read from visits that typed a wage or used annual salary
+ *    mode; the untouched hourly default would otherwise be the most common
+ *    "income" in the country.
+ *  - Location comes from the network connection (city level, approximate).
+ *    A city whose visits are crowded into a burst (BURST_SHARE of them inside
+ *    any BURST_DAYS window) is dropped and named on the page. Rivière-Rouge QC
+ *    (Nov 29 on) and Lloydminster AB (Dec 9 on) were the first two: the
+ *    signature of an internet provider whose addresses resolve to one point,
+ *    not of a town discovering payroll in a week.
+ *  - A row is published only if it rests on MIN_ROW visits or more; a share
+ *    only if it rests on MIN_SHARE.
+ */
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+
+const MIN_ROW = 20;
+const MIN_SHARE = 50;
+const FROM = '2026-08-07';
+const arg = process.argv.indexOf('--to');
+const vancouver = (d) => d.toLocaleDateString('en-CA', { timeZone: 'America/Vancouver' });
+const TO = arg > 0 ? process.argv[arg + 1] : vancouver(new Date(Date.now() - 864e5));
+
+// Statistics Canada, Table 17-10-0009-01, population estimates on 1 October 2026.
+const POP_SOURCE = 'Statistics Canada, Table 17-10-0009-01, population on October 1, 2026';
+const POP = { NL: 553156, PE: 183586, NS: 1105798, NB: 886694, QC: 9071046, ON: 16283081, MB: 1519968, SK: 1281014, AB: 5117816, BC: 5717969, YT: 50602, NT: 45973, NU: 43233 };
+const NAME = { NL: 'Newfoundland and Labrador', PE: 'Prince Edward Island', NS: 'Nova Scotia', NB: 'New Brunswick', QC: 'Quebec', ON: 'Ontario', MB: 'Manitoba', SK: 'Saskatchewan', AB: 'Alberta', BC: 'British Columbia', YT: 'Yukon', NT: 'Northwest Territories', NU: 'Nunavut' };
+const CODE = Object.fromEntries(Object.entries(NAME).map(([c, n]) => [n, c]));
+// Former municipalities of Toronto that the network database names on their own.
+const TORONTO = new Set(['Willowdale', 'North York', 'Scarborough', 'Etobicoke', 'East York', 'York']);
+const BURST_DAYS = 14;
+const BURST_SHARE = 0.75;
+const BRACKETS = ['under-30k', '30-50k', '50-70k', '70-90k', '90-120k', '120-160k', '160k-plus'];
+const HIGH = new Set(['90-120k', '120-160k', '160k-plus']);
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+// ── read ────────────────────────────────────────────────────────────────────
+const env = { ...process.env, CLOUDFLARE_API_TOKEN: readFileSync(`${homedir()}/.canpay-secrets/cf-api-token`, 'utf8').trim(), CLOUDFLARE_ACCOUNT_ID: '57c07cd8dc7cb3f2feb1cbafb4c351b8' };
+const d1 = (sql) => {
+  const out = JSON.parse(execFileSync('npx', ['wrangler', 'd1', 'execute', 'canpay', '--remote', '--json', '--command', sql], { env, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] }));
+  if (!Array.isArray(out)) throw new Error(JSON.stringify(out).slice(0, 500));
+  return out[0].results;
+};
+const COLS = 'id,created_at,session_id,mode,province,income_bracket,region,city,local_hour,local_dow,wage_edited,ot_hours_bucket,works_weekend';
+// created_at is UTC; the window is Vancouver dates, so pad and filter after.
+const rows = [];
+for (let last = 0; ;) {
+  const page = d1(`SELECT ${COLS} FROM events WHERE excluded IS NOT 1 AND product_interest IS NULL AND source='web' AND country='CA' AND session_id IS NOT NULL AND created_at >= '${FROM}' AND id > ${last} ORDER BY id LIMIT 5000`);
+  if (!page.length) break;
+  rows.push(...page); last = page.at(-1).id;
+}
+const inWindow = rows.filter((r) => { const d = vancouver(new Date(r.created_at)); return d >= FROM && d <= TO; });
+
+// ── visits ──────────────────────────────────────────────────────────────────
+const byVisit = new Map();
+for (const r of inWindow) {
+  const v = byVisit.get(r.session_id);
+  if (!v) byVisit.set(r.session_id, { first: r, last: r });
+  else v.last = r; // rows arrive in id order
+}
+const place = (r) => (r.region === 'ON' && TORONTO.has(r.city) ? 'Toronto' : r.city);
+// Burst check, per city: the most visits any BURST_DAYS window holds, against the city's total.
+const dayNo = (iso) => Math.floor(new Date(`${vancouver(new Date(iso))}T00:00:00Z`).getTime() / 864e5);
+const cityDays = new Map();
+for (const { first } of byVisit.values()) {
+  if (!first.city || !(first.region in POP)) continue;
+  const k = `${place(first)}|${first.region}`;
+  (cityDays.get(k) ?? cityDays.set(k, []).get(k)).push(dayNo(first.created_at));
+}
+const dropped = [];
+for (const [k, ds] of cityDays) {
+  if (ds.length < MIN_ROW) continue;
+  ds.sort((a, b) => a - b);
+  let best = 0;
+  for (let i = 0, j = 0; j < ds.length; j++) { while (ds[j] - ds[i] >= BURST_DAYS) i++; best = Math.max(best, j - i + 1); }
+  if (best / ds.length >= BURST_SHARE) { const [city, code] = k.split('|'); dropped.push({ city, code, n: ds.length, inBurst: best }); }
+}
+const isDropped = (r) => dropped.some((d) => d.city === place(r) && d.code === r.region);
+const visits = [...byVisit.values()]
+  .filter(({ last }) => last.region in POP && !isDropped(last))
+  .map(({ first, last }) => ({ ...last, city: place(last), startHour: first.local_hour, startDow: first.local_dow }));
+const typedIncome = (v) => v.mode === 'annual' || v.wage_edited === 1;
+const home = (v) => CODE[v.province] === v.region;
+
+const pct = (a, b) => Math.round((1000 * a) / b) / 10;
+const count = (xs, key) => xs.reduce((m, x) => m.set(key(x), (m.get(key(x)) ?? 0) + 1), new Map());
+const median = (vs) => {
+  const c = count(vs, (v) => v.income_bracket);
+  let acc = 0;
+  for (const b of BRACKETS) { acc += c.get(b) ?? 0; if (acc >= vs.length / 2) return b; }
+  return null;
+};
+const rank = (rs, key) => rs.sort((a, b) => b[key] - a[key] || b.n - a.n).map((r, i) => ({ rank: i + 1, ...r }));
+const cityLabel = (c, p) => `${c}, ${p}`;
+
+// ── boards ──────────────────────────────────────────────────────────────────
+const byProvince = count(visits, (v) => v.region);
+const provincesPerMillion = rank([...byProvince].filter(([, n]) => n >= MIN_ROW)
+  .map(([code, n]) => ({ code, name: NAME[code], n, perMillion: Math.round((10 * n * 1e6) / POP[code]) / 10 })), 'perMillion');
+
+const byCity = count(visits.filter((v) => v.city), (v) => `${v.city}|${v.region}`);
+const cityRows = [...byCity].map(([k, n]) => { const [city, code] = k.split('|'); return { city, code, label: cityLabel(city, code), n }; });
+const citiesByVisits = rank(cityRows.filter((r) => r.n >= MIN_ROW), 'n').slice(0, 15);
+
+const cityBoard = (filter, measure) => rank(cityRows.map((c) => {
+  const vs = visits.filter((v) => v.city === c.city && v.region === c.code && filter(v));
+  return vs.length >= MIN_SHARE ? { label: c.label, code: c.code, n: vs.length, ...measure(vs) } : null;
+}).filter(Boolean), 'share');
+const cityHighIncome = cityBoard(typedIncome, (vs) => ({ share: pct(vs.filter((v) => HIGH.has(v.income_bracket)).length, vs.length), median: median(vs) }));
+const citySalaried = cityBoard(() => true, (vs) => ({ share: pct(vs.filter((v) => v.mode === 'annual').length, vs.length) }));
+
+const provinceBoard = (field, isYes) => rank(Object.keys(POP).map((code) => {
+  const vs = visits.filter((v) => v.region === code && home(v) && v[field] !== null && v[field] !== undefined);
+  return vs.length >= MIN_SHARE ? { code, name: NAME[code], n: vs.length, share: pct(vs.filter(isYes).length, vs.length) } : null;
+}).filter(Boolean), 'share');
+const provinceOvertime = provinceBoard('ot_hours_bucket', (v) => v.ot_hours_bucket !== '0');
+const provinceWeekend = provinceBoard('works_weekend', (v) => v.works_weekend === 1);
+
+const moves = rank([...count(visits.filter((v) => !home(v) && CODE[v.province] && CODE[v.province] !== 'ON'), (v) => `${v.region}>${CODE[v.province]}`)]
+  .filter(([, n]) => n >= MIN_ROW)
+  .map(([k, n]) => { const [from, to] = k.split('>'); return { from, to, label: `${NAME[from]} → ${NAME[to]}`, n }; }), 'n');
+
+const timed = visits.filter((v) => v.startDow !== null && v.startHour !== null);
+const days = rank(DAYS.map((day, i) => { const n = timed.filter((v) => v.startDow === i).length; return { day, n, share: pct(n, timed.length) }; }), 'share');
+const hours = Array.from({ length: 24 }, (_, h) => ({ hour: h, n: timed.filter((v) => v.startHour === h).length }));
+const peak = hours.reduce((a, b) => (b.n > a.n ? b : a));
+
+const out = {
+  updated: vancouver(new Date()),
+  window: { from: FROM, to: TO },
+  visits: visits.length,
+  calculations: inWindow.filter((r) => byVisit.has(r.session_id) && r.region in POP).length,
+  sample: 'People who chose to use the CanPay Insights calculator on the web, not a random sample of Canadians. It leans Ontario, Alberta and BC, and toward people who are checking a job offer, a raise or a paycheque. Read every board as "among visitors", never as "Canadians".',
+  rules: {
+    visit: 'One visit (one page load) counts once, whatever number of calculations it made. Inputs are read from its last calculation, time from its first.',
+    minimums: `A row needs ${MIN_ROW} visits or more; a percentage needs ${MIN_SHARE} or more. Rows below that are left out, not rounded up.`,
+    location: `Location is the approximate city of the network connection, resolved at the edge and never stored as an address. Toronto includes Willowdale, North York, Scarborough, Etobicoke, East York and York. A city is left out when ${BURST_SHARE * 100}% or more of its visits fall inside any ${BURST_DAYS} days: that is the pattern of an internet provider whose addresses resolve to one point, not of local interest. Left out this time: ${dropped.map((d) => `${d.city} (${d.code}, ${d.inBurst} of ${d.n} visits)`).join('; ') || 'none'}.`,
+    income: 'Income boards use only visits that typed a wage or switched to annual salary. Untouched default values are not counted as anyone\'s pay.',
+    defaults: 'The province menu starts on Ontario, so behaviour by province uses only visits located in that province and calculating it, and Ontario is never counted as a move destination. Shift start time, days per week and hours per day start on common defaults and are not ranked.',
+    population: POP_SOURCE,
+  },
+  droppedPlaces: dropped,
+  boards: { provincesPerMillion, citiesByVisits, cityHighIncome, citySalaried, provinceOvertime, provinceWeekend, moves, days, peakHour: peak.hour, hours },
+};
+writeFileSync('public/data/rankings/canada-usage-2026.json', JSON.stringify(out, null, 2) + '\n');
+console.log(`visits ${out.visits} · calculations ${out.calculations} · ${FROM}..${TO}`);
+for (const [k, b] of Object.entries(out.boards)) if (Array.isArray(b)) console.log(k.padEnd(20), b.length, 'rows ·', JSON.stringify(b[0]));
