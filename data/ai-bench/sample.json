@@ -1,0 +1,88 @@
+{
+  "sample": true,
+  "round": 1,
+  "rulesYear": 2026,
+  "publishedOn": "2026-12-07",
+  "answerKey": { "source": "CanPay Insights engine (sample: keys below are made up)", "engineAudit": { "rows": 10260, "passedOn": "2026-12-07" } },
+  "prompt": "Sample prompt. The real prompt is published here, verbatim, with round 1.",
+  "runsPerQuestion": 3,
+  "questions": [
+    { "id": 1, "province": "Alberta", "annualSalary": 38000, "kind": "plain", "text": "Sample question 1 (made up).", "key": 31500 },
+    { "id": 2, "province": "Ontario", "annualSalary": 62000, "kind": "rrsp5", "text": "Sample question 2 (made up).", "key": 44800 },
+    { "id": 3, "province": "Newfoundland and Labrador", "annualSalary": 85000, "kind": "plain", "text": "Sample question 3 (made up).", "key": 61200 },
+    { "id": 4, "province": "Quebec", "annualSalary": 72000, "kind": "spouse0", "text": "Sample question 4 (made up).", "key": 53900 },
+    { "id": 5, "province": "British Columbia", "annualSalary": 120000, "kind": "plain", "text": "Sample question 5 (made up).", "key": 83400 },
+    { "id": 6, "province": "Nova Scotia", "annualSalary": 210000, "kind": "rrsp5", "text": "Sample question 6 (made up).", "key": 128700 }
+  ],
+  "entries": [
+    {
+      "assistant": "Assistant A",
+      "model": "sample-model-a-strong",
+      "mode": "strong",
+      "access": "Sample data, not a real run",
+      "testedOn": "2026-12-07",
+      "answers": {
+        "1": [31500, 31500, 31500],
+        "2": [44805, 44800, 44800],
+        "3": [61950, 61950, 61950],
+        "4": [53900, 53895, 53900],
+        "5": [83400, 83400, 83410],
+        "6": [128700, 128700, 128700]
+      }
+    },
+    {
+      "assistant": "Assistant A",
+      "model": "sample-model-a-fast",
+      "mode": "default",
+      "access": "Sample data, not a real run",
+      "testedOn": "2026-12-07",
+      "answers": {
+        "1": [31200, 31900, 31650],
+        "2": [44100, 44100, 44500],
+        "3": [62300, 61950, 62300],
+        "4": [53950, 53950, 54000],
+        "5": [83400, 83420, 83400],
+        "6": [127100, 129900, 128000]
+      }
+    },
+    {
+      "assistant": "Assistant B",
+      "model": "sample-model-b-strong",
+      "mode": "strong",
+      "access": "Sample data, not a real run",
+      "testedOn": "2026-12-07",
+      "answers": {
+        "1": [31500, 31500, null],
+        "2": [44800, 44800, 44800],
+        "3": [61950, 61200, 61200],
+        "4": [53900, 53900, 53900],
+        "5": [83395, 83395, 83400],
+        "6": [128900, 128900, 128900]
+      }
+    },
+    {
+      "assistant": "Assistant B",
+      "model": "sample-model-b-fast",
+      "mode": "default",
+      "access": "Sample data, not a real run",
+      "testedOn": "2026-12-07",
+      "answers": {
+        "1": [31480, 31480, 31480],
+        "3": [61950, 61950, 61950],
+        "4": [null, null, null],
+        "5": [83000, 83000, 83000],
+        "6": [128700, 128710, 128700]
+      }
+    }
+  ],
+  "systematicMisses": [
+    {
+      "title": "Sample: last year's basic personal amount",
+      "detail": "Made-up example of how a systematic miss is written up. The answer used the previous year's provincial basic personal amount for Newfoundland and Labrador, so every answer for that province was too high by about the same amount.",
+      "source": { "label": "CRA T4127", "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas.html" }
+    }
+  ],
+  "notes": [
+    { "date": "2026-12-07", "text": "Sample file created so the page can be built before round 1 runs. Every figure in it is made up." }
+  ]
+}
