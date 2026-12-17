@@ -5507,4 +5507,135 @@ The 2.4% figures are national averages — your own raise, spending mix, and pro
 Inflation figures are from Statistics Canada's [Consumer Price Index, November 2026](https://www150.statcan.gc.ca/n1/daily-quotidien/261214/dq261214a-eng.htm), released December 14, 2026. Wage and employment figures are from Statistics Canada's [Labour Force Survey, November 2026](https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm), released December 4, 2026. Take-home pay figures are calculated with the CanPay Insights tax engine using 2026 federal and provincial tax brackets, CPP/CPP2 (QPP/QPP2 and QPIP for Quebec), and EI premiums, for a single full-time worker (2,080 hours/year) with basic personal amounts only — real paycheques vary with credits, benefits, RRSP contributions, and actual hours worked. This is general information, not financial or tax advice.
 `,
   },
+  {
+    id: 'study-49',
+    slug: 'canada-child-benefit-increase-2027',
+    title: '2027 Canada Child Benefit Confirmed: $8,369 Per Child, Plus a Bigger Groceries Benefit',
+    subtitle:
+      "The same 2.6% indexation that moved next year's tax brackets also resets the Canada Child Benefit, Child Disability Benefit, and Canada Groceries and Essentials Benefit — all landing with the new benefit year that starts July 2027.",
+    excerpt:
+      "The CRA's confirmed 2.6% indexation for 2027 lifts the Canada Child Benefit to $8,369 per child under 6 and $7,062 for ages 6-17, the Child Disability Benefit to $3,570, and the Canada Groceries and Essentials Benefit to $697 for a single adult and $1,394 for a couple with two children. None of it needs an application, and none of it is taxed.",
+    metaTitle: '2027 Canada Child Benefit Hits $8,369 Per Child',
+    metaDescription:
+      "CRA confirms 2.6% indexation lifts the 2027 Canada Child Benefit to $8,369/child, Groceries Benefit to $697-$1,394, Disability Benefit to $3,570.",
+    keywords: [
+      'canada child benefit 2027',
+      'ccb 2027 amount',
+      'canada groceries and essentials benefit 2027',
+      'child disability benefit 2027',
+      'canada workers benefit 2027 amount',
+      'cra benefit increase 2027',
+    ],
+    category: 'news',
+    tags: ['CRA', 'benefits', 'CCB', 'families', '2027'],
+    publishedAt: '2026-12-17',
+    readTime: 6,
+    imageUrl: '/blog/covers/canada-child-benefit-increase-2027.png',
+    directAnswer:
+      "The CRA's confirmed 2.6% indexation for 2027 raises the Canada Child Benefit to a maximum of $8,369 per year for each child under 6 and $7,062 for each child aged 6 to 17, up from $8,157 and $6,883. The Child Disability Benefit rises to $3,570 per eligible child, and the Canada Groceries and Essentials Benefit rises to $697 for a single adult with no children and $1,394 for a couple with two children. All of these increases are tax-free and automatic, landing with the new benefit year that starts in July 2027; the income thresholds at which each benefit starts phasing out also rise, to $39,231 for the CCB and $47,639 for the Groceries and Essentials Benefit.",
+    faq: [
+      {
+        question: 'How much is the Canada Child Benefit in 2027?',
+        answer:
+          'For the benefit year starting July 2027, the maximum rises to $8,369 per year ($697.42/month) for each child under 6 and $7,062 per year ($588.50/month) for each child aged 6 to 17 — up from $8,157 and $6,883 in the current 2026-27 benefit year. A family with one child under 6 and one aged 6-17 at or below the income threshold gets $15,431 combined, up $391 from $15,040 today.',
+      },
+      {
+        question: 'When do the new 2027 CCB and Groceries Benefit amounts start?',
+        answer:
+          "With the benefit year that begins July 2027 — the same reset that happens every July. The CRA has not yet posted the exact July 2027 payment date on its benefit calendar; past years' payments have landed around the 20th of the month.",
+      },
+      {
+        question: 'What is the new Canada Groceries and Essentials Benefit amount for 2027?',
+        answer:
+          "The 2027 maximum (adult amount plus the single supplement or per-child amount, as applicable) rises to $697 for a single adult with no children, $914 for a couple with no children, and $1,394 for a couple with two children — increases of $18, $24, and $36 respectively over the current 2026-27 amounts. The family net income threshold where the credit starts to phase out rises to $47,639, from $46,432.",
+      },
+      {
+        question: "What about the Canada Workers Benefit — is that going up in 2027 too?",
+        answer:
+          "Under the indexation confirmed so far, the CWB maximum rises to $1,709 for a single individual with no children and $2,943 for a family, from $1,665 and $2,869. But Budget 2026 proposes replacing the CWB with a larger, renamed Build Canada Workers Benefit — $1,859 for singles and $3,143 for families, with lower phase-out thresholds — starting the 2027 tax year. That change is not law yet; see our dedicated coverage of [Budget 2026's Workers Benefit changes](/blog/budget-2026-workers-benefit-caregiver-credit) for what it would mean if passed.",
+      },
+      {
+        question: 'What income do I need to get the full 2027 amounts?',
+        answer:
+          "For the CCB, your adjusted family net income (from your 2026 tax return) needs to stay under $39,231 to get the full amount for each child; above that, it phases down gradually. For the Groceries and Essentials Benefit, the family net income threshold where the credit begins to phase out rises to $47,639. Both thresholds are themselves part of this year's 2.6% indexation.",
+      },
+      {
+        question: 'Do I need to apply for any of these increases?',
+        answer:
+          'No. Every figure here is calculated automatically from your tax return — there is no form to fill out for the increase itself. The only thing that keeps the money flowing is filing a tax return every year, even with zero income; both spouses must file for a household to keep receiving the CCB and the Groceries and Essentials Benefit.',
+      },
+    ],
+    content: `
+## One indexation number, three benefits moving at once
+
+Every year, the CRA applies a single indexation rate to a long list of federal tax and benefit figures. For 2027, that rate is **2.6%** — confirmed on the CRA's [indexation adjustment page](https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html), the same figure that moved next year's [federal tax brackets](/blog/cra-2027-tax-brackets-confirmed). That page also confirms the new 2027 amounts for the **Canada Child Benefit (CCB)**, the **Child Disability Benefit (CDB)**, and the **Canada Groceries and Essentials Benefit (CGEB)** — all of which reset with the benefit year that starts **July 2027**, rather than on January 1 like the tax brackets.
+
+We pulled the confirmed figures and ran the before-and-after math, the same way we did for [last year's CCB increase](/blog/canada-child-benefit-increase-2026) and the [Groceries and Essentials Benefit launch](/blog/canada-groceries-essentials-benefit-2026).
+
+### Canada Child Benefit: new maximums for July 2027
+
+| Child | 2026-27 (current) | 2027-28 (confirmed) | Increase |
+| --- | --- | --- | --- |
+| Under 6 | $8,157/yr ($679.75/mo) | **$8,369/yr ($697.42/mo)** | +$212/yr |
+| Aged 6-17 | $6,883/yr ($573.58/mo) | **$7,062/yr ($588.50/mo)** | +$179/yr |
+
+A family with **one child under 6 and one aged 6-17**, both at the full amount, goes from **$15,040 a year to $15,431** — a combined increase of **$391**, tax-free.
+
+The income test moves too: the **adjusted family net income (AFNI)** threshold below which a family gets the full CCB rises to **$39,231** for 2027, from $38,237. That threshold is based on the *prior* tax year's return (your 2026 return, filed in spring 2027), the same lag as every year.
+
+### Child Disability Benefit
+
+The **Child Disability Benefit**, paid on top of the CCB for an eligible child, rises to **$3,570 per child** for 2027, up **$90** from $3,480.
+
+### Canada Groceries and Essentials Benefit: new maximums for July 2027
+
+The CGEB (the renamed, 25%-larger GST/HST credit) is built from an adult amount, a per-child amount, and a single supplement — the CRA's indexation page confirms each component separately:
+
+| CGEB component | 2026 | 2027 | Increase |
+| --- | --- | --- | --- |
+| Adult amount | $445 | $457 | +$12 |
+| Per-child amount | $234 | $240 | +$6 |
+| Single supplement | $234 | $240 | +$6 |
+
+Added up by household type, the same way the CRA calculates your actual payment:
+
+| Household | 2026-27 (current) | 2027-28 (confirmed) | Increase |
+| --- | --- | --- | --- |
+| Single, no children | $679 | **$697** | +$18 |
+| Couple, no children | $890 | **$914** | +$24 |
+| Couple with two children | $1,358 | **$1,394** | +$36 |
+
+The family net income threshold where the credit starts phasing out rises to **$47,639** for 2027, from $46,432.
+
+### Put together, a two-child family's tax-free total
+
+Stacking the CCB and the CGEB for a couple with one child under 6 and one aged 6-17, both at the full amount:
+
+| | 2026-27 | 2027-28 | Increase |
+| --- | --- | --- | --- |
+| CCB (both children) | $15,040 | $15,431 | +$391 |
+| CGEB (couple, 2 children) | $1,358 | $1,394 | +$36 |
+| **Combined, tax-free** | **$16,398** | **$16,825** | **+$427** |
+
+That $427 lands on top of whatever the family earns at work — it is not a payroll change and does not touch a paycheque.
+
+### The Canada Workers Benefit: indexed now, possibly bigger later
+
+The CRA's indexation page also confirms the **Canada Workers Benefit (CWB)** rises under current law: the maximum for a single individual with no children goes to **$1,709** (from $1,665), and the family maximum to **$2,943** (from $2,869). The income level at which the benefit starts to phase out rises to $28,104 (single) and $32,064 (family).
+
+But those are the indexed amounts under the *existing* CWB rules. Budget 2026 proposes replacing the CWB entirely with a larger, renamed **Build Canada Workers Benefit** — $1,859 for singles and $3,143 for families — starting the 2027 tax year, with lower (more generous) phase-out thresholds. That change needs Royal Assent before it becomes law. We cover the mechanics and the caregiver-credit change that came with it in [Budget 2026: Workers Benefit jumps to $1,859](/blog/budget-2026-workers-benefit-caregiver-credit).
+
+### Nothing here is new money from an application
+
+As with every year's indexation, none of this requires you to apply. The CRA recalculates your CCB, CDB, and CGEB automatically from your tax return — the one thing that keeps the payments coming is **filing a return every year**, even with no income, for both spouses in a household. The new amounts arrive with the first payment of the July 2027 benefit year; CanPay Insights will confirm the exact payment date once the CRA posts its updated benefit calendar.
+
+## What it means for your budget
+
+These benefits sit **on top of** your paycheque — they are tax-free and do not change what your employer withholds. To see what you actually keep from work before any benefit is added, use the free [CanPay Insights take-home pay calculator](/) for your province, or [compare your salary after tax across provinces](/salary-after-tax-canada). For the federal tax-bracket side of the 2027 indexation (also 2.6%), see [2027 tax brackets confirmed](/blog/cra-2027-tax-brackets-confirmed). For this year's Canada Workers Benefit payment schedule, see [Canada Workers Benefit payments 2026](/blog/canada-workers-benefit-payments-2026).
+
+## Sources & disclaimer
+
+All 2026 and 2027 figures — the Canada Child Benefit, Child Disability Benefit, Canada Groceries and Essentials Benefit components and thresholds, and the indexed Canada Workers Benefit amounts — are taken directly from the Canada Revenue Agency's [indexation adjustment for personal income tax and benefit amounts](https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html) page, which carries a page-modified date of November 26, 2026. The proposed Build Canada Workers Benefit figures are from the Department of Finance's Budget 2026 materials and are not yet law. Household and family totals for the CGEB and the combined CCB/CGEB figure are CanPay Insights' own calculations, summing the CRA's published components — your actual payment depends on your income, marital status, number and ages of children, and custody arrangements. This is general information, not tax or financial advice; confirm your own amounts in CRA My Account or with the [Canada Revenue Agency](https://www.canada.ca/en/revenue-agency.html).
+`,
+  },
 ];
