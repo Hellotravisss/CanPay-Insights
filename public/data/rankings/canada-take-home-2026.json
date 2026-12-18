@@ -1,0 +1,679 @@
+{
+ "taxYear": 2026,
+ "source": "CanPay Insights tax engine",
+ "licence": "CC BY 4.0",
+ "tables": {
+  "under-30k": {
+   "salary": 25000,
+   "rows": [
+    {
+     "rank": 1,
+     "code": "BC",
+     "name": "British Columbia",
+     "net": 22563,
+     "keptPct": 90.3
+    },
+    {
+     "rank": 2,
+     "code": "AB",
+     "name": "Alberta",
+     "net": 22519,
+     "keptPct": 90.1
+    },
+    {
+     "rank": 3,
+     "code": "NU",
+     "name": "Nunavut",
+     "net": 22417,
+     "keptPct": 89.7
+    },
+    {
+     "rank": 4,
+     "code": "NT",
+     "name": "Northwest Territories",
+     "net": 22261,
+     "keptPct": 89
+    },
+    {
+     "rank": 5,
+     "code": "SK",
+     "name": "Saskatchewan",
+     "net": 22255,
+     "keptPct": 89
+    },
+    {
+     "rank": 6,
+     "code": "YT",
+     "name": "Yukon",
+     "net": 22220,
+     "keptPct": 88.9
+    },
+    {
+     "rank": 7,
+     "code": "QC",
+     "name": "Quebec",
+     "net": 21984,
+     "keptPct": 87.9
+    },
+    {
+     "rank": 8,
+     "code": "ON",
+     "name": "Ontario",
+     "net": 21833,
+     "keptPct": 87.3
+    },
+    {
+     "rank": 9,
+     "code": "PE",
+     "name": "Prince Edward Island",
+     "net": 21773,
+     "keptPct": 87.1
+    },
+    {
+     "rank": 10,
+     "code": "MB",
+     "name": "Manitoba",
+     "net": 21749,
+     "keptPct": 87
+    },
+    {
+     "rank": 11,
+     "code": "NL",
+     "name": "Newfoundland and Labrador",
+     "net": 21674,
+     "keptPct": 86.7
+    },
+    {
+     "rank": 12,
+     "code": "NB",
+     "name": "New Brunswick",
+     "net": 21656,
+     "keptPct": 86.6
+    },
+    {
+     "rank": 13,
+     "code": "NS",
+     "name": "Nova Scotia",
+     "net": 21562,
+     "keptPct": 86.2
+    }
+   ]
+  },
+  "30-50k": {
+   "salary": 40000,
+   "rows": [
+    {
+     "rank": 1,
+     "code": "NU",
+     "name": "Nunavut",
+     "net": 33784,
+     "keptPct": 84.5
+    },
+    {
+     "rank": 2,
+     "code": "NT",
+     "name": "Northwest Territories",
+     "net": 33365,
+     "keptPct": 83.4
+    },
+    {
+     "rank": 3,
+     "code": "BC",
+     "name": "British Columbia",
+     "net": 33333,
+     "keptPct": 83.3
+    },
+    {
+     "rank": 4,
+     "code": "AB",
+     "name": "Alberta",
+     "net": 33332,
+     "keptPct": 83.3
+    },
+    {
+     "rank": 5,
+     "code": "YT",
+     "name": "Yukon",
+     "net": 33255,
+     "keptPct": 83.1
+    },
+    {
+     "rank": 6,
+     "code": "ON",
+     "name": "Ontario",
+     "net": 32814,
+     "keptPct": 82
+    },
+    {
+     "rank": 7,
+     "code": "SK",
+     "name": "Saskatchewan",
+     "net": 32721,
+     "keptPct": 81.8
+    },
+    {
+     "rank": 8,
+     "code": "NL",
+     "name": "Newfoundland and Labrador",
+     "net": 32390,
+     "keptPct": 81
+    },
+    {
+     "rank": 9,
+     "code": "NB",
+     "name": "New Brunswick",
+     "net": 32275,
+     "keptPct": 80.7
+    },
+    {
+     "rank": 10,
+     "code": "MB",
+     "name": "Manitoba",
+     "net": 32174,
+     "keptPct": 80.4
+    },
+    {
+     "rank": 11,
+     "code": "PE",
+     "name": "Prince Edward Island",
+     "net": 32152,
+     "keptPct": 80.4
+    },
+    {
+     "rank": 12,
+     "code": "QC",
+     "name": "Quebec",
+     "net": 32088,
+     "keptPct": 80.2
+    },
+    {
+     "rank": 13,
+     "code": "NS",
+     "name": "Nova Scotia",
+     "net": 31734,
+     "keptPct": 79.3
+    }
+   ]
+  },
+  "50-70k": {
+   "salary": 60000,
+   "rows": [
+    {
+     "rank": 1,
+     "code": "NU",
+     "name": "Nunavut",
+     "net": 48773,
+     "keptPct": 81.3
+    },
+    {
+     "rank": 2,
+     "code": "NT",
+     "name": "Northwest Territories",
+     "net": 47938,
+     "keptPct": 79.9
+    },
+    {
+     "rank": 3,
+     "code": "YT",
+     "name": "Yukon",
+     "net": 47885,
+     "keptPct": 79.8
+    },
+    {
+     "rank": 4,
+     "code": "BC",
+     "name": "British Columbia",
+     "net": 47755,
+     "keptPct": 79.6
+    },
+    {
+     "rank": 5,
+     "code": "AB",
+     "name": "Alberta",
+     "net": 47691,
+     "keptPct": 79.5
+    },
+    {
+     "rank": 6,
+     "code": "ON",
+     "name": "Ontario",
+     "net": 47340,
+     "keptPct": 78.9
+    },
+    {
+     "rank": 7,
+     "code": "SK",
+     "name": "Saskatchewan",
+     "net": 46520,
+     "keptPct": 77.5
+    },
+    {
+     "rank": 8,
+     "code": "NB",
+     "name": "New Brunswick",
+     "net": 46048,
+     "keptPct": 76.7
+    },
+    {
+     "rank": 9,
+     "code": "MB",
+     "name": "Manitoba",
+     "net": 45772,
+     "keptPct": 76.3
+    },
+    {
+     "rank": 10,
+     "code": "NL",
+     "name": "Newfoundland and Labrador",
+     "net": 45763,
+     "keptPct": 76.3
+    },
+    {
+     "rank": 11,
+     "code": "PE",
+     "name": "Prince Edward Island",
+     "net": 45447,
+     "keptPct": 75.7
+    },
+    {
+     "rank": 12,
+     "code": "QC",
+     "name": "Quebec",
+     "net": 45329,
+     "keptPct": 75.5
+    },
+    {
+     "rank": 13,
+     "code": "NS",
+     "name": "Nova Scotia",
+     "net": 44726,
+     "keptPct": 74.5
+    }
+   ]
+  },
+  "70-90k": {
+   "salary": 80000,
+   "rows": [
+    {
+     "rank": 1,
+     "code": "NU",
+     "name": "Nunavut",
+     "net": 62299,
+     "keptPct": 77.9
+    },
+    {
+     "rank": 2,
+     "code": "NT",
+     "name": "Northwest Territories",
+     "net": 61166,
+     "keptPct": 76.5
+    },
+    {
+     "rank": 3,
+     "code": "BC",
+     "name": "British Columbia",
+     "net": 61157,
+     "keptPct": 76.4
+    },
+    {
+     "rank": 4,
+     "code": "YT",
+     "name": "Yukon",
+     "net": 61039,
+     "keptPct": 76.3
+    },
+    {
+     "rank": 5,
+     "code": "AB",
+     "name": "Alberta",
+     "net": 60698,
+     "keptPct": 75.9
+    },
+    {
+     "rank": 6,
+     "code": "ON",
+     "name": "Ontario",
+     "net": 60303,
+     "keptPct": 75.4
+    },
+    {
+     "rank": 7,
+     "code": "SK",
+     "name": "Saskatchewan",
+     "net": 59022,
+     "keptPct": 73.8
+    },
+    {
+     "rank": 8,
+     "code": "NB",
+     "name": "New Brunswick",
+     "net": 58246,
+     "keptPct": 72.8
+    },
+    {
+     "rank": 9,
+     "code": "MB",
+     "name": "Manitoba",
+     "net": 58228,
+     "keptPct": 72.8
+    },
+    {
+     "rank": 10,
+     "code": "NL",
+     "name": "Newfoundland and Labrador",
+     "net": 57857,
+     "keptPct": 72.3
+    },
+    {
+     "rank": 11,
+     "code": "PE",
+     "name": "Prince Edward Island",
+     "net": 57335,
+     "keptPct": 71.7
+    },
+    {
+     "rank": 12,
+     "code": "QC",
+     "name": "Quebec",
+     "net": 57012,
+     "keptPct": 71.3
+    },
+    {
+     "rank": 13,
+     "code": "NS",
+     "name": "Nova Scotia",
+     "net": 56439,
+     "keptPct": 70.5
+    }
+   ]
+  },
+  "90-120k": {
+   "salary": 100000,
+   "rows": [
+    {
+     "rank": 1,
+     "code": "NU",
+     "name": "Nunavut",
+     "net": 76654,
+     "keptPct": 76.7
+    },
+    {
+     "rank": 2,
+     "code": "BC",
+     "name": "British Columbia",
+     "net": 75373,
+     "keptPct": 75.4
+    },
+    {
+     "rank": 3,
+     "code": "NT",
+     "name": "Northwest Territories",
+     "net": 75204,
+     "keptPct": 75.2
+    },
+    {
+     "rank": 4,
+     "code": "YT",
+     "name": "Yukon",
+     "net": 74998,
+     "keptPct": 75
+    },
+    {
+     "rank": 5,
+     "code": "AB",
+     "name": "Alberta",
+     "net": 74459,
+     "keptPct": 74.5
+    },
+    {
+     "rank": 6,
+     "code": "ON",
+     "name": "Ontario",
+     "net": 74206,
+     "keptPct": 74.2
+    },
+    {
+     "rank": 7,
+     "code": "SK",
+     "name": "Saskatchewan",
+     "net": 72288,
+     "keptPct": 72.3
+    },
+    {
+     "rank": 8,
+     "code": "MB",
+     "name": "Manitoba",
+     "net": 71445,
+     "keptPct": 71.4
+    },
+    {
+     "rank": 9,
+     "code": "NB",
+     "name": "New Brunswick",
+     "net": 71215,
+     "keptPct": 71.2
+    },
+    {
+     "rank": 10,
+     "code": "NL",
+     "name": "Newfoundland and Labrador",
+     "net": 70603,
+     "keptPct": 70.6
+    },
+    {
+     "rank": 11,
+     "code": "PE",
+     "name": "Prince Edward Island",
+     "net": 69789,
+     "keptPct": 69.8
+    },
+    {
+     "rank": 12,
+     "code": "QC",
+     "name": "Quebec",
+     "net": 69585,
+     "keptPct": 69.6
+    },
+    {
+     "rank": 13,
+     "code": "NS",
+     "name": "Nova Scotia",
+     "net": 68867,
+     "keptPct": 68.9
+    }
+   ]
+  },
+  "120-160k": {
+   "salary": 140000,
+   "rows": [
+    {
+     "rank": 1,
+     "code": "NU",
+     "name": "Nunavut",
+     "net": 103908,
+     "keptPct": 74.2
+    },
+    {
+     "rank": 2,
+     "code": "YT",
+     "name": "Yukon",
+     "net": 101583,
+     "keptPct": 72.6
+    },
+    {
+     "rank": 3,
+     "code": "BC",
+     "name": "British Columbia",
+     "net": 101409,
+     "keptPct": 72.4
+    },
+    {
+     "rank": 4,
+     "code": "NT",
+     "name": "Northwest Territories",
+     "net": 101181,
+     "keptPct": 72.3
+    },
+    {
+     "rank": 5,
+     "code": "AB",
+     "name": "Alberta",
+     "net": 101058,
+     "keptPct": 72.2
+    },
+    {
+     "rank": 6,
+     "code": "ON",
+     "name": "Ontario",
+     "net": 98661,
+     "keptPct": 70.5
+    },
+    {
+     "rank": 7,
+     "code": "SK",
+     "name": "Saskatchewan",
+     "net": 97887,
+     "keptPct": 69.9
+    },
+    {
+     "rank": 8,
+     "code": "NB",
+     "name": "New Brunswick",
+     "net": 95530,
+     "keptPct": 68.2
+    },
+    {
+     "rank": 9,
+     "code": "MB",
+     "name": "Manitoba",
+     "net": 95137,
+     "keptPct": 68
+    },
+    {
+     "rank": 10,
+     "code": "NL",
+     "name": "Newfoundland and Labrador",
+     "net": 94882,
+     "keptPct": 67.8
+    },
+    {
+     "rank": 11,
+     "code": "PE",
+     "name": "Prince Edward Island",
+     "net": 93422,
+     "keptPct": 66.7
+    },
+    {
+     "rank": 12,
+     "code": "QC",
+     "name": "Quebec",
+     "net": 92596,
+     "keptPct": 66.1
+    },
+    {
+     "rank": 13,
+     "code": "NS",
+     "name": "Nova Scotia",
+     "net": 92467,
+     "keptPct": 66
+    }
+   ]
+  },
+  "160k-plus": {
+   "salary": 200000,
+   "rows": [
+    {
+     "rank": 1,
+     "code": "NU",
+     "name": "Nunavut",
+     "net": 141898,
+     "keptPct": 70.9
+    },
+    {
+     "rank": 2,
+     "code": "YT",
+     "name": "Yukon",
+     "net": 138514,
+     "keptPct": 69.3
+    },
+    {
+     "rank": 3,
+     "code": "AB",
+     "name": "Alberta",
+     "net": 137854,
+     "keptPct": 68.9
+    },
+    {
+     "rank": 4,
+     "code": "NT",
+     "name": "Northwest Territories",
+     "net": 137196,
+     "keptPct": 68.6
+    },
+    {
+     "rank": 5,
+     "code": "BC",
+     "name": "British Columbia",
+     "net": 136274,
+     "keptPct": 68.1
+    },
+    {
+     "rank": 6,
+     "code": "SK",
+     "name": "Saskatchewan",
+     "net": 133352,
+     "keptPct": 66.7
+    },
+    {
+     "rank": 7,
+     "code": "ON",
+     "name": "Ontario",
+     "net": 131278,
+     "keptPct": 65.6
+    },
+    {
+     "rank": 8,
+     "code": "NB",
+     "name": "New Brunswick",
+     "net": 129580,
+     "keptPct": 64.8
+    },
+    {
+     "rank": 9,
+     "code": "MB",
+     "name": "Manitoba",
+     "net": 128522,
+     "keptPct": 64.3
+    },
+    {
+     "rank": 10,
+     "code": "NL",
+     "name": "Newfoundland and Labrador",
+     "net": 128441,
+     "keptPct": 64.2
+    },
+    {
+     "rank": 11,
+     "code": "PE",
+     "name": "Prince Edward Island",
+     "net": 125898,
+     "keptPct": 62.9
+    },
+    {
+     "rank": 12,
+     "code": "NS",
+     "name": "Nova Scotia",
+     "net": 124331,
+     "keptPct": 62.2
+    },
+    {
+     "rank": 13,
+     "code": "QC",
+     "name": "Quebec",
+     "net": 123641,
+     "keptPct": 61.8
+    }
+   ]
+  }
+ }
+}
