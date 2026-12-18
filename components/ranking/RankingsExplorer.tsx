@@ -3,22 +3,28 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import UsageBoard from './UsageBoard';
 import {
-  BRACKETS, CALCULATOR_SLUG, PROVINCES,
-  buildBoards, cityOptions, findCity, formatBracket, formatHour, formatInt, formatPct,
-  isBracket, isProvinceCode, provinceName,
-  type BoardDef, type Bracket, type HourRow, type ProvinceCode, type Usage,
+  BRACKETS, CALCULATOR_SLUG, DEFAULT_BRACKET, PROVINCES,
+  buildBoards, cityOptions, findCity, findingSentence, leadFinding, formatBracket, formatHour, formatInt, formatMoney, formatPct,
+  isBracket, isProvinceCode, placeFindings, placeFor, provinceName, takeHomeBoard, takeHomeSentence,
+  type BoardDef, type Bracket, type HourRow, type ProvinceCode, type TakeHomeTables, type Usage,
 } from '../../lib/usageRanking';
 
 /**
- * Picker, "where your place ranks", pay comparison, in-page nav and all boards.
- * The first render has no selection so it matches the server HTML; the URL
- * query or the approximate location is applied after mount. The selection is
- * only written to this page's address, never sent anywhere.
+ * First card (picks, the answer, money line, other findings, share), in-page
+ * nav and all boards. The first render uses only initialPlace so it matches
+ * the server HTML; the URL query or the approximate location is applied after
+ * mount. Place picks go in the address; the pay range never does, and it is
+ * never sent, stored or shared.
  */
 
+const MAIN_PATH = '/rankings/canada-2026';
+const SITE = 'https://canpayinsights.ca';
+
 const SELECT_CLASS =
-  'mt-1 block w-full rounded-xl border border-line bg-white px-3 py-2.5 text-base text-ink sm:text-sm';
-const LABEL_CLASS = 'block text-sm font-semibold text-ink';
+  'mt-1 block w-full min-w-0 truncate rounded-xl border border-line bg-white px-1.5 py-2 text-base text-ink sm:text-sm';
+const LABEL_CLASS = 'block text-xs font-semibold text-ink';
+const BUTTON_CLASS =
+  'inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-white px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink-5';
 
 function HourStrip({ hours, peakHour }: { hours: HourRow[]; peakHour: number }) {
   const max = hours.reduce((m, h) => Math.max(m, h.n), 0);
@@ -66,34 +72,50 @@ function WhenExtra({ usage }: { usage: Usage }) {
   );
 }
 
-type SummaryLine = { id: string; short: string; results: string[]; muted: boolean };
-
-export default function RankingsExplorer({ usage }: { usage: Usage }) {
-  const boards = useMemo(() => buildBoards(usage), [usage]);
+export default function RankingsExplorer({
+  usage, takeHome, initialPlace,
+}: {
+  usage: Usage;
+  takeHome: TakeHomeTables;
+  initialPlace?: { code: ProvinceCode; cityLabel?: string };
+}) {
+  const baseBoards = useMemo(() => buildBoards(usage), [usage]);
   const cities = useMemo(() => cityOptions(usage), [usage]);
 
-  const [province, setProvince] = useState<ProvinceCode | ''>('');
-  const [cityLabel, setCityLabel] = useState('');
+  const [province, setProvince] = useState<ProvinceCode | ''>(initialPlace?.code ?? '');
+  const [cityLabel, setCityLabel] = useState(initialPlace?.cityLabel ?? '');
   const [pay, setPay] = useState<Bracket | ''>('');
   const [fromGeo, setFromGeo] = useState(false);
+  const [copied, setCopied] = useState(false);
   const touched = useRef(false);
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hasInitial = !!initialPlace;
+
+  const bracket: Bracket = pay || DEFAULT_BRACKET;
+  const table = takeHome[bracket];
+  const boards = useMemo(() => [takeHomeBoard(table), ...baseBoards], [table, baseBoards]);
 
   const city = cities.find((c) => c.label === cityLabel);
   const visibleCities = province ? cities.filter((c) => c.code === province) : cities;
   const pName = province ? provinceName(province) : '';
+  const place = province ? placeFor(province, city?.label) : undefined;
+  const findings = useMemo(() => (place ? placeFindings(baseBoards, place) : []), [baseBoards, place]);
+  const top = leadFinding(findings);
+  const headline = place
+    ? top ? findingSentence(top) : takeHomeSentence(table, place.code)
+    : '';
 
-  // Initial state: URL query first, else approximate location, else nothing.
+  // Initial state: URL query first, else (main page only) approximate location, else nothing.
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search);
     const qp = (sp.get('p') ?? '').toUpperCase();
-    const qPay = sp.get('pay') ?? '';
-    if (isBracket(qPay)) setPay(qPay);
     if (isProvinceCode(qp)) {
       setProvince(qp);
       const c = findCity(cities, qp, sp.get('c'));
-      if (c) setCityLabel(c.label);
+      setCityLabel(c ? c.label : '');
       return;
     }
+    if (hasInitial) return;
 
     const ctrl = new AbortController();
     fetch('/api/geo', { signal: ctrl.signal })
@@ -104,6 +126,19 @@ export default function RankingsExplorer({ usage }: { usage: Usage }) {
         if (country !== 'CA' || typeof region !== 'string') return;
         const code = region.toUpperCase();
         if (!isProvinceCode(code)) return;
+        let tz = '';
+        try {
+          tz = Intl.DateTimeFormat().resolvedOptions().timeZone ?? '';
+        } catch {
+          tz = '';
+        }
+        // Some providers place Albertans in Vancouver: trust the Alberta clock.
+        if (code === 'BC' && tz === 'America/Edmonton') {
+          setProvince('AB');
+          setCityLabel('');
+          setFromGeo(true);
+          return;
+        }
         setProvince(code);
         const c = typeof geoCity === 'string' ? findCity(cities, code, geoCity) : undefined;
         setCityLabel(c ? c.label : '');
@@ -113,20 +148,22 @@ export default function RankingsExplorer({ usage }: { usage: Usage }) {
         /* no location: leave nothing selected */
       });
     return () => ctrl.abort();
-  }, [cities]);
+  }, [cities, hasInitial]);
 
-  function writeQuery(p: ProvinceCode | '', cLabel: string, b: Bracket | '') {
+  useEffect(() => () => {
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+  }, []);
+
+  function writeQuery(p: ProvinceCode | '', cLabel: string) {
     const url = new URL(window.location.href);
     const sp = url.searchParams;
     sp.delete('p');
     sp.delete('c');
-    sp.delete('pay');
     if (p) sp.set('p', p);
     const c = cities.find((o) => o.label === cLabel);
     if (c) sp.set('c', c.city);
-    if (b) sp.set('pay', b);
     const qs = sp.toString();
-    window.history.replaceState(window.history.state, '', `${url.pathname}${qs ? `?${qs}` : ''}${url.hash}`);
+    window.history.replaceState(window.history.state, '', `${MAIN_PATH}${qs ? `?${qs}` : ''}${url.hash}`);
   }
 
   function onProvince(v: string) {
@@ -136,7 +173,7 @@ export default function RankingsExplorer({ usage }: { usage: Usage }) {
     const keepCity = city && city.code === p ? city.label : '';
     setProvince(p);
     setCityLabel(keepCity);
-    writeQuery(p, keepCity, pay);
+    writeQuery(p, keepCity);
   }
 
   function onCity(v: string) {
@@ -146,18 +183,38 @@ export default function RankingsExplorer({ usage }: { usage: Usage }) {
     if (c && isProvinceCode(c.code)) {
       setProvince(c.code);
       setCityLabel(c.label);
-      writeQuery(c.code, c.label, pay);
+      writeQuery(c.code, c.label);
     } else {
       setCityLabel('');
-      writeQuery(province, '', pay);
+      writeQuery(province, '');
     }
   }
 
   function onPay(v: string) {
-    touched.current = true;
-    const b: Bracket | '' = isBracket(v) ? v : '';
-    setPay(b);
-    writeQuery(province, cityLabel, b);
+    setPay(isBracket(v) ? v : '');
+  }
+
+  async function onShare() {
+    if (!place) return;
+    // Always the default salary, so a chosen pay range never ends up in a share.
+    const title = top ? findingSentence(top) : takeHomeSentence(takeHome[DEFAULT_BRACKET], place.code);
+    const url = `${SITE}${MAIN_PATH}/${place.slug}`;
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title, url });
+        return;
+      } catch (e) {
+        if ((e as { name?: string } | null)?.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      if (copyTimer.current) clearTimeout(copyTimer.current);
+      copyTimer.current = setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* clipboard refused: nothing to do */
+    }
   }
 
   function highlightFor(def: BoardDef): Set<string> | undefined {
@@ -170,21 +227,10 @@ export default function RankingsExplorer({ usage }: { usage: Usage }) {
     ? { href: `/${CALCULATOR_SLUG[province]}`, label: `Calculate your take-home pay in ${pName}` }
     : { href: '/', label: 'Calculate your take-home pay' };
 
-  const summary: SummaryLine[] = province
-    ? boards
-        .filter((d) => d.scope !== 'days')
-        .map((d) => {
-          const of = d.rows.length;
-          if (d.scope === 'city' && !city) {
-            return { id: d.id, short: d.short, muted: true, results: ['Pick a city'] };
-          }
-          const key = d.scope === 'city' && city ? city.label : province;
-          const row = d.rows.find((r) => r.key === key);
-          return row
-            ? { id: d.id, short: d.short, muted: false, results: [`#${row.rank} of ${of} · ${row.display}`] }
-            : { id: d.id, short: d.short, muted: true, results: ['Not enough visits yet'] };
-        })
-    : [];
+  const salary = formatMoney(table.salary);
+  const firstTake = table.rows[0];
+  const myTake = province ? table.rows.find((r) => r.code === province) : undefined;
+  const diff = myTake && firstTake ? firstTake.net - myTake.net : 0;
 
   const compare = (() => {
     if (!pay) return null;
@@ -195,22 +241,25 @@ export default function RankingsExplorer({ usage }: { usage: Usage }) {
     return { local, n: group.n, abovePct: entry.abovePct, top: pay === BRACKETS[BRACKETS.length - 1] };
   })();
 
+  const shortFor = (id: string) => boards.find((d) => d.id === id)?.short ?? id;
+  const rest = findings.filter((f) => f !== top);
+
   return (
     <>
-      <section aria-labelledby="place-title" className="mt-6 rounded-2xl border border-line bg-white p-5 sm:p-6">
-        <h2 id="place-title" className="font-display text-xl font-semibold leading-tight text-ink">Find yourself on the boards</h2>
-        <p className="mt-1 text-sm leading-6 text-ink-2">Your picks stay in this page&apos;s address. They are not sent anywhere.</p>
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div>
+      <section aria-labelledby="you-title" className="mt-4 rounded-2xl border border-line bg-white p-4 sm:p-6">
+        <h2 id="you-title" className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-mute">Where you rank</h2>
+
+        <div className="mt-3 grid grid-cols-[1.2fr_1fr] gap-3">
+          <div className="min-w-0">
             <label htmlFor="pick-province" className={LABEL_CLASS}>Province</label>
             <select id="pick-province" className={SELECT_CLASS} value={province} onChange={(e) => onProvince(e.target.value)}>
-              <option value="">Choose a province</option>
+              <option value="">Choose</option>
               {PROVINCES.map((p) => (
                 <option key={p.code} value={p.code}>{p.name}</option>
               ))}
             </select>
           </div>
-          <div>
+          <div className="min-w-0">
             <label htmlFor="pick-city" className={LABEL_CLASS}>City</label>
             <select id="pick-city" className={SELECT_CLASS} value={cityLabel} onChange={(e) => onCity(e.target.value)}>
               <option value="">Any city</option>
@@ -219,68 +268,98 @@ export default function RankingsExplorer({ usage }: { usage: Usage }) {
               ))}
             </select>
           </div>
-          <div>
-            <label htmlFor="pick-pay" className={LABEL_CLASS}>Your yearly pay</label>
-            <select id="pick-pay" className={SELECT_CLASS} value={pay} onChange={(e) => onPay(e.target.value)}>
-              <option value="">Prefer not to say</option>
+        </div>
+
+        <div className="mt-4 min-h-[7rem]">
+          {place ? (
+            <>
+              <p className="font-display text-2xl font-semibold leading-tight text-ink sm:text-3xl">{headline}.</p>
+              <p className="mt-2 text-sm tabular-nums text-mute">
+                {top ? `${top.display} · ${top.note}` : 'Take-home pay after income tax, CPP or QPP, and EI.'}
+              </p>
+            </>
+          ) : (
+            <p className="font-display text-2xl font-semibold leading-tight text-ink-2 sm:text-3xl">Pick your province to see where it ranks.</p>
+          )}
+        </div>
+
+        <div className="mt-4 border-t border-line pt-4">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <label htmlFor="pick-pay" className="text-sm font-semibold text-ink">Your yearly pay</label>
+            <select
+              id="pick-pay"
+              className="rounded-xl border border-line bg-white px-2.5 py-1.5 text-base text-ink sm:text-sm"
+              value={pay}
+              onChange={(e) => onPay(e.target.value)}
+            >
+              <option value="">Choose a range</option>
               {BRACKETS.map((b) => (
                 <option key={b} value={b}>{formatBracket(b)}</option>
               ))}
             </select>
           </div>
+          <p className="mt-2 text-sm leading-6 text-ink-2">
+            {myTake ? (
+              <>
+                {top && (
+                  <>On {salary} in {pName} you keep <span className="font-semibold tabular-nums text-ink">{formatMoney(myTake.net)}</span> a year, #{myTake.rank} of {table.rows.length}.{' '}</>
+                )}
+                {myTake.rank === 1
+                  ? 'No province or territory keeps more.'
+                  : diff >= 1 && firstTake
+                    ? `That is ${formatMoney(diff)} less than in ${firstTake.name}.`
+                    : null}
+              </>
+            ) : firstTake ? (
+              <>On {salary}, {firstTake.name} keeps the most: <span className="font-semibold tabular-nums text-ink">{formatMoney(firstTake.net)}</span> a year.</>
+            ) : null}
+          </p>
+          {compare && (
+            <p className="mt-2 text-sm leading-6 text-ink-2">
+              {compare.top
+                ? 'You are in the top range.'
+                : compare.local
+                  ? `Among visitors in ${compare.local.name} who typed their pay, ${formatPct(compare.abovePct)} typed more than you.`
+                  : `Among all visitors who typed their pay, ${formatPct(compare.abovePct)} typed more than you.`}
+              {' '}
+              <span className="text-xs tabular-nums text-mute">
+                {!compare.local && province ? `${pName} has fewer than 100 typed incomes, so this uses every province. ` : ''}
+                Based on {formatInt(compare.n)} typed incomes.
+              </span>
+            </p>
+          )}
         </div>
-        {fromGeo && <p className="mt-3 text-xs text-mute">Picked from your approximate location. Change it any time.</p>}
-      </section>
 
-      {province && (
-        <section aria-labelledby="where-title" className="mt-6 rounded-2xl border border-line bg-white p-5 sm:p-6">
-          <h2 id="where-title" className="font-display text-2xl font-semibold leading-tight text-ink">Where your place ranks</h2>
-          <p className="mt-1 text-sm text-ink-2">{city ? city.label : pName}, among visitors.</p>
-          <ul role="list" className="mt-4 list-none divide-y divide-line p-0">
-            {summary.map((l) => (
-              <li key={l.id}>
+        {rest.length > 0 && (
+          <ul role="list" className="mt-4 list-none divide-y divide-line border-t border-line p-0">
+            {rest.map((f) => (
+              <li key={f.id}>
                 <a
-                  href={`#${l.id}`}
-                  className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 py-2.5 text-sm no-underline"
+                  href={`#${f.id}`}
+                  className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 py-2 text-sm no-underline"
                 >
-                  <span className="text-ink underline decoration-line underline-offset-4">{l.short}</span>
-                  <span className={`min-w-0 text-right tabular-nums ${l.muted ? 'text-mute' : 'font-semibold text-ink'}`}>
-                    {l.results.map((t) => (
-                      <span key={t} className="block">{t}</span>
-                    ))}
-                  </span>
+                  <span className="text-ink underline decoration-line underline-offset-4">{shortFor(f.id)}{place && f.who !== place.name ? `, ${place.code}` : ''}</span>
+                  <span className="min-w-0 text-right font-semibold tabular-nums text-ink">#{f.rank} of {f.of} · {f.display}</span>
                 </a>
               </li>
             ))}
           </ul>
-        </section>
-      )}
+        )}
 
-      {compare && (
-        <section aria-labelledby="pay-title" className="mt-6 rounded-2xl border border-line bg-white p-5 sm:p-6">
-          <h2 id="pay-title" className="font-display text-2xl font-semibold leading-tight text-ink">How your pay compares</h2>
-          <p className="mt-1 text-sm text-ink-2">You picked {formatBracket(pay)} a year.</p>
-          {compare.top ? (
-            <>
-              <p className="mt-4 font-display text-[2.5rem] font-semibold leading-none text-ink">Top bracket</p>
-              <p className="mt-3 text-sm leading-6 text-ink-2">No visitor typed a higher bracket.</p>
-            </>
-          ) : (
-            <>
-              <p className="mt-4 font-display text-[2.5rem] font-semibold leading-none tabular-nums text-ink">{formatPct(compare.abovePct)}</p>
-              <p className="mt-3 text-sm leading-6 text-ink-2">
-                {compare.local
-                  ? `Among visitors in ${compare.local.name} who typed their pay, ${formatPct(compare.abovePct)} typed more than you.`
-                  : `Among all visitors who typed their pay, ${formatPct(compare.abovePct)} typed more than you.`}
-              </p>
-            </>
-          )}
-          {!compare.local && province && (
-            <p className="mt-2 text-xs leading-5 text-mute">{pName} has fewer than 100 typed incomes, so this uses every province.</p>
-          )}
-          <p className="mt-2 text-xs tabular-nums text-mute">Based on {formatInt(compare.n)} typed incomes.</p>
-        </section>
-      )}
+        {place && (
+          <div className="mt-4">
+            <button type="button" onClick={onShare} className={`${BUTTON_CLASS} w-full sm:w-auto`}>
+              {copied ? 'Link copied' : `Share ${place.name}`}
+            </button>
+            <span aria-live="polite" className="sr-only">{copied ? 'Link copied' : ''}</span>
+          </div>
+        )}
+
+        <p className="mt-4 text-xs text-mute">
+          Your pay range is not saved, sent or shared.
+          {fromGeo ? ' Place picked from your approximate location.' : ''}
+        </p>
+      </section>
 
       <nav aria-label="Boards on this page" className="mt-6">
         <ul className="flex list-none flex-wrap gap-x-4 gap-y-2 p-0 text-sm">
