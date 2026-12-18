@@ -5,7 +5,7 @@ import UsageBoard from './UsageBoard';
 import {
   BRACKETS, CALCULATOR_SLUG, PROVINCES,
   buildBoards, cityOptions, findCity, formatBracket, formatHour, formatInt, formatPct,
-  isBracket, isProvinceCode, moveTouches, provinceName,
+  isBracket, isProvinceCode, provinceName,
   type BoardDef, type Bracket, type HourRow, type ProvinceCode, type Usage,
 } from '../../lib/usageRanking';
 
@@ -163,10 +163,6 @@ export default function RankingsExplorer({ usage }: { usage: Usage }) {
   function highlightFor(def: BoardDef): Set<string> | undefined {
     if (def.scope === 'province') return province ? new Set([province]) : undefined;
     if (def.scope === 'city') return city ? new Set([city.label]) : undefined;
-    if (def.scope === 'moves') {
-      if (!province) return undefined;
-      return new Set(def.rows.filter((r) => moveTouches(r.key, province)).map((r) => r.key));
-    }
     return undefined;
   }
 
@@ -179,12 +175,6 @@ export default function RankingsExplorer({ usage }: { usage: Usage }) {
         .filter((d) => d.scope !== 'days')
         .map((d) => {
           const of = d.rows.length;
-          if (d.scope === 'moves') {
-            const hits = d.rows.filter((r) => moveTouches(r.key, province));
-            return hits.length
-              ? { id: d.id, short: d.short, muted: false, results: hits.map((r) => `#${r.rank} of ${of} · ${r.label}, ${r.display}`) }
-              : { id: d.id, short: d.short, muted: true, results: ['Not enough visits yet'] };
-          }
           if (d.scope === 'city' && !city) {
             return { id: d.id, short: d.short, muted: true, results: ['Pick a city'] };
           }

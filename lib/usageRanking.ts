@@ -16,7 +16,6 @@ export type CityVisitsRow = { rank: number; city: string; code: string; label: s
 export type CityIncomeRow = { rank: number; label: string; code: string; n: number; share: number; median: Bracket };
 export type CityShareRow = { rank: number; label: string; code: string; n: number; share: number };
 export type ProvinceShareRow = { rank: number; code: string; name: string; n: number; share: number };
-export type MoveRow = { rank: number; from: string; to: string; label: string; n: number };
 export type DayRow = { rank: number; day: string; n: number; share: number };
 export type HourRow = { hour: number; n: number };
 export type DroppedPlace = { city: string; code: string; n: number; inBurst: number };
@@ -53,7 +52,6 @@ export type Usage = {
     citySalaried: CityShareRow[];
     provinceOvertime: ProvinceShareRow[];
     provinceWeekend: ProvinceShareRow[];
-    moves: MoveRow[];
     days: DayRow[];
     peakHour: number;
     hours: HourRow[];
@@ -211,8 +209,8 @@ export type BoardRow = {
   sub?: string;
 };
 
-/** What a board's row keys refer to: province code, city label, "from>to", or day name. */
-export type BoardScope = 'province' | 'city' | 'moves' | 'days';
+/** What a board's row keys refer to: province code, city label, or day name. */
+export type BoardScope = 'province' | 'city' | 'days';
 
 export type BoardDef = {
   id: string;
@@ -225,11 +223,6 @@ export type BoardDef = {
   rows: BoardRow[];
   note: string;
 };
-
-export const moveKey = (from: string, to: string): string => `${from}>${to}`;
-
-/** True when a moves row key has the province as origin or destination. */
-export const moveTouches = (key: string, code: string): boolean => key.split('>').includes(code);
 
 export function buildBoards(u: Usage): BoardDef[] {
   const b = u.boards;
@@ -274,7 +267,7 @@ export function buildBoards(u: Usage): BoardDef[] {
     short: 'Incomes of $90,000+',
     scope: 'city',
     kicker: 'Where visitors typed the highest incomes',
-    headline: `${i1.label}: ${formatPct(i1.share)} of typed incomes at $90,000 or more`,
+    headline: `${formatPct(u.incomeCompare.all.above.find((a) => a.bracket === '70-90k')!.abovePct)} of typed incomes were $90,000 or more`,
     measure: 'Share of income entries that came to $90,000 a year or more, with the median bracket under each city.',
     rows: b.cityHighIncome.map((r) => ({
       key: r.label, rank: r.rank, label: r.label, value: r.share, display: formatPct(r.share),
@@ -287,11 +280,11 @@ export function buildBoards(u: Usage): BoardDef[] {
   if (s1) out.push({
     id: 'salary',
     nav: 'Salary or hourly',
-    short: 'Switched to salary',
+    short: 'Priced a salary',
     scope: 'city',
     kicker: 'Salary or hourly',
-    headline: `${s1.label}: ${formatPct(s1.share)} of visits switched to annual salary`,
-    measure: 'Share of visits that switched the calculator to annual salary; the rest priced an hourly wage.',
+    headline: `${s1.label}: ${formatPct(s1.share)} of visits priced an annual salary`,
+    measure: 'Share of visits that used annual salary; the rest worked from an hourly wage or a timesheet.',
     rows: b.citySalaried.map((r) => ({
       key: r.label, rank: r.rank, label: r.label, value: r.share, display: formatPct(r.share),
       sub: `${formatInt(r.n)} visits`,
@@ -303,16 +296,16 @@ export function buildBoards(u: Usage): BoardDef[] {
   if (o1) out.push({
     id: 'overtime',
     nav: 'Overtime',
-    short: 'Added overtime',
+    short: 'Hours with overtime',
     scope: 'province',
-    kicker: 'Who adds overtime',
-    headline: `${o1.name}: ${formatPct(o1.share)} of visits added overtime hours`,
-    measure: 'Share of visits that entered any overtime hours.',
+    kicker: 'Whose hours run into overtime',
+    headline: `${o1.name}: ${formatPct(o1.share)} of hourly visits included overtime`,
+    measure: 'Share of hourly visits whose schedule reached overtime.',
     rows: b.provinceOvertime.map((r) => ({
       key: r.code, rank: r.rank, label: r.name, value: r.share, display: formatPct(r.share),
       sub: `${formatInt(r.n)} visits`,
     })),
-    note: `${formatInt(sumN(b.provinceOvertime))} visits, each located in the province it calculated. Overtime starts at zero in the form, so any hours here were typed by the visitor.`,
+    note: `${formatInt(sumN(b.provinceOvertime))} visits, each located in the province it calculated. Overtime is worked out from the hours entered, by each province's own rule, so a province that counts it by the day shows more than one that counts only by the week.`,
   });
 
   const w1 = b.provinceWeekend[0];
@@ -329,21 +322,6 @@ export function buildBoards(u: Usage): BoardDef[] {
       sub: `${formatInt(r.n)} visits`,
     })),
     note: `${formatInt(sumN(b.provinceWeekend))} visits, each located in the province it calculated.`,
-  });
-
-  const m1 = b.moves[0];
-  if (m1) out.push({
-    id: 'moves',
-    nav: 'Moves',
-    short: 'Moves priced',
-    scope: 'moves',
-    kicker: 'Where visitors priced a move',
-    headline: `${m1.label}: ${formatInt(m1.n)} visits priced this move`,
-    measure: 'Visits located in one province that calculated pay for another.',
-    rows: b.moves.map((r) => ({
-      key: moveKey(r.from, r.to), rank: r.rank, label: r.label, value: r.n, display: `${formatInt(r.n)} visits`,
-    })),
-    note: `Ontario is never counted as a destination: the province menu starts on Ontario, so landing on it says nothing about a move. ${formatInt(sumN(b.moves))} visits across the ${b.moves.length} listed moves.`,
   });
 
   const d1 = b.days[0];

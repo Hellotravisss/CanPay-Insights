@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 
 const URL = 'https://canpayinsights.ca/rankings/canada-2026';
 const description =
-  'Year-end leaderboards from how visitors used the CanPay Insights calculator in 2026: provinces, cities, incomes, salary or hourly, overtime, weekends, moves and the hour people check their pay. Calculator visitors, not a sample of Canadians.';
+  'Year-end leaderboards from how visitors used the CanPay Insights calculator in 2026: provinces, cities, incomes, salary or hourly, overtime, weekends and the hour people check their pay. Calculator visitors, not a sample of Canadians.';
 
 // Not linked from anywhere yet, and kept out of the index until launch.
 export const metadata: Metadata = {
