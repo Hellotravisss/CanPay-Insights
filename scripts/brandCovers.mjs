@@ -4,7 +4,7 @@
  *   news    the article's own numbers: headline with red highlights, sub line, pill, label, 2×2 fact tiles
  *   title   brand gradient + banknote pattern + the title            (guides without a data card)
  *   figure  brand gradient + one big engine figure                    (province take-home guides)
- *   rank    place name + one very large red rank                      (year-end rankings, scripts/genRankingCovers.ts)
+ *   rank    place name + one large red rank on a guilloche medallion  (year-end rankings, scripts/genRankingCovers.ts)
  *
  * Text is set as paths from lib/brand/glyphs.json, so this runs anywhere Node + sharp run (the weekly
  * article routine is on Linux). The logo is public/logo.png composited at LOGO_BOX — scripts/auditLogo.mjs
@@ -169,6 +169,17 @@ function inkBox(str, font, size, tracking) {
  *   ranker   who holds the rank when it is not the place itself ("Ontario ranks", on a city cover)
  *   text     wrapped under the name; bold runs use the semibold face, "\n" before a word forces a new line
  */
+/** guilloche medallion behind the rank, drawn from the same ring as the rosette pattern */
+function medallion(cy) {
+  const ring = (R, a, ph) => 'M' + Array.from({ length: 181 }, (_, i) => {
+    const t = (i / 180) * 2 * Math.PI, r = R + a * Math.sin(18 * t + ph);
+    return `${f1(916 + r * Math.cos(t))} ${f1(cy + r * Math.sin(t))}`;
+  }).join('L') + 'Z';
+  const d = [];
+  for (const dir of [1, -1]) for (let k = 0; k < 30; k++) d.push(ring(70 + k * 9, 5, dir * k * 0.33));
+  return `<g fill="none" stroke="${INK}" stroke-opacity="0.11" stroke-width="1.1">${d.map((x) => `<path d="${x}"/>`).join('')}</g>`;
+}
+
 export async function rankCover(slug, { place, rank, ranker, caption, text: runs, foot, tag }) {
   const X = 72, colW = 584, CX = 916, colR = 452;
   // name: one line as large as it goes, else two lines
@@ -203,7 +214,7 @@ export async function rankCover(slug, { place, rank, ranker, caption, text: runs
 
   body += text(foot, 'text', fit([foot], 'text', [21, 20, 19], W - X - 64), X, 586, GREY).svg;
   body += text(tag, 'textBold', 21, W - 64 - measure(tag, 'textBold', 21), LOGO_BOX.y + 28, GREY).svg;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="${PEARL}"/>${lockup(false)}${body}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="${PEARL}"/>${medallion((top + bottom) / 2)}${lockup(false)}${body}</svg>`;
   await toPng(svg, new URL(`public/blog/covers/${slug}.png`, ROOT));
 }
 
