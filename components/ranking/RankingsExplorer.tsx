@@ -1,17 +1,18 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { HourDial, TakeHomeMap, WeekColumns } from './RankingVisuals';
 import UsageBoard from './UsageBoard';
 import {
   BRACKETS, CALCULATOR_SLUG, DEFAULT_BRACKET, PROVINCES,
-  buildBoards, cityOptions, findCity, findingSentence, leadFinding, formatBracket, formatHour, formatInt, formatMoney, formatPct,
-  isBracket, isProvinceCode, placeFindings, placeFor, provinceName, takeHomeBoard, takeHomeSentence,
-  type BoardDef, type Bracket, type HourRow, type ProvinceCode, type TakeHomeTables, type Usage,
+  buildBoards, cityOptions, findCity, findingParts, findingSentence, leadFinding, formatBracket, formatHour, formatInt, formatMoney, formatPct,
+  isBracket, isProvinceCode, placeFindings, placeFor, provinceName, takeHomeBoard, takeHomeParts, takeHomeSentence,
+  type BoardDef, type Bracket, type ProvinceCode, type TakeHomeTables, type Usage,
 } from '../../lib/usageRanking';
 
 /**
- * First card (picks, the answer, money line, other findings, share), in-page
- * nav and all boards. The first render uses only initialPlace so it matches
+ * First screen (title, picks, the rank as one very large red figure, money
+ * line), the other ranks, in-page nav and all boards. The first render uses only initialPlace so it matches
  * the server HTML; the URL query or the approximate location is applied after
  * mount. Place picks go in the address; the pay range never does, and it is
  * never sent, stored or shared.
@@ -21,53 +22,24 @@ const MAIN_PATH = '/rankings/canada-2026';
 const SITE = 'https://canpayinsights.ca';
 
 const SELECT_CLASS =
-  'mt-1 block w-full min-w-0 truncate rounded-xl border border-line bg-white px-1.5 py-2 text-base text-ink sm:text-sm';
+  'mt-1 block h-11 w-full min-w-0 truncate rounded-xl border border-ink-5 bg-white px-2 text-base text-ink';
 const LABEL_CLASS = 'block text-xs font-semibold text-ink';
 const BUTTON_CLASS =
   'inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-white px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink-5';
 
-function HourStrip({ hours, peakHour }: { hours: HourRow[]; peakHour: number }) {
-  const max = hours.reduce((m, h) => Math.max(m, h.n), 0);
-  const first = hours[0];
-  const last = hours[hours.length - 1];
-  return (
-    <figure className="mt-5">
-      <div aria-hidden="true" className="flex h-16 items-end gap-px">
-        {hours.map((h) => (
-          <div
-            key={h.hour}
-            className="flex-1 rounded-t-sm"
-            style={{
-              height: `${max > 0 ? Math.max(3, (h.n / max) * 100) : 0}%`,
-              backgroundColor: h.hour === peakHour ? '#C8161A' : '#B9BCC6',
-            }}
-          />
-        ))}
-      </div>
-      <div aria-hidden="true" className="mt-1 flex justify-between text-[11px] tabular-nums text-mute">
-        <span>{first ? formatHour(first.hour) : ''}</span>
-        <span>{last ? formatHour(last.hour) : ''}</span>
-      </div>
-      <figcaption className="mt-1 text-xs text-mute">Visits by start hour, local time.</figcaption>
-      <ul className="sr-only">
-        {hours.map((h) => (
-          <li key={h.hour}>{formatHour(h.hour)}: {formatInt(h.n)} visits</li>
-        ))}
-      </ul>
-    </figure>
-  );
-}
-
-function WhenExtra({ usage }: { usage: Usage }) {
+function WhenVisual({ usage }: { usage: Usage }) {
   const b = usage.boards;
   const peak = b.hours.find((h) => h.hour === b.peakHour);
   return (
     <>
-      <p className="mt-5 text-sm leading-6 text-ink-2">
+      <p className="-mt-2 text-sm leading-6 text-ink-2">
         Visits most often started at {formatHour(b.peakHour)} local time
         {peak ? <>, with <span className="tabular-nums">{formatInt(peak.n)}</span> visits in that hour</> : null}.
       </p>
-      {b.hours.length > 0 && <HourStrip hours={b.hours} peakHour={b.peakHour} />}
+      <div className="mt-4 grid items-center gap-7 md:grid-cols-2 md:gap-10">
+        <HourDial hours={b.hours} peakHour={b.peakHour} />
+        <div><WeekColumns days={b.days} labelledBy="when-title" /></div>
+      </div>
     </>
   );
 }
@@ -101,9 +73,11 @@ export default function RankingsExplorer({
   const place = province ? placeFor(province, city?.label) : undefined;
   const findings = useMemo(() => (place ? placeFindings(baseBoards, place) : []), [baseBoards, place]);
   const top = leadFinding(findings);
-  const headline = place
-    ? top ? findingSentence(top) : takeHomeSentence(table, place.code)
-    : '';
+  // Nothing picked yet: the province that keeps the most stands in.
+  const shown = top ? findingParts(top) : takeHomeParts(table, place?.code ?? table.rows[0].code);
+  // A place page keeps its own title until another place is picked.
+  const own = initialPlace && place && place.code === initialPlace.code && place.cityLabel === initialPlace.cityLabel;
+  const title = own ? `${place.name}: how pay stacks up in 2026` : 'How your pay stacks up in 2026';
 
   // Initial state: URL query first, else (main page only) approximate location, else nothing.
   useEffect(() => {
@@ -246,10 +220,10 @@ export default function RankingsExplorer({
 
   return (
     <>
-      <section aria-labelledby="you-title" className="mt-4 rounded-2xl border border-line bg-white p-4 sm:p-6">
-        <h2 id="you-title" className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-mute">Where you rank</h2>
+      <div className="grid gap-x-12 pt-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] md:grid-rows-[auto_auto_auto_1fr] md:pt-12">
+        <h1 className="font-display text-[1.75rem] font-semibold leading-[1.06] tracking-[-0.01em] text-ink [text-wrap:balance] md:text-[2.5rem] lg:text-[3.25rem]">{title}</h1>
 
-        <div className="mt-3 grid grid-cols-[1.2fr_1fr] gap-3">
+        <div className="mt-3 grid grid-cols-[1.25fr_1fr] gap-3 md:mt-7">
           <div className="min-w-0">
             <label htmlFor="pick-province" className={LABEL_CLASS}>Province</label>
             <select id="pick-province" className={SELECT_CLASS} value={province} onChange={(e) => onProvince(e.target.value)}>
@@ -270,25 +244,42 @@ export default function RankingsExplorer({
           </div>
         </div>
 
-        <div className="mt-4 min-h-[7rem]">
-          {place ? (
-            <>
-              <p className="font-display text-2xl font-semibold leading-tight text-ink sm:text-3xl">{headline}.</p>
-              <p className="mt-2 text-sm tabular-nums text-mute">
-                {top ? `${top.display} · ${top.note}` : 'Take-home pay after income tax, CPP or QPP, and EI.'}
+        <section
+          aria-labelledby="you-title"
+          className="mt-3.5 flex flex-col justify-center rounded-2xl border border-line bg-white px-4 pb-4 pt-3 text-center md:col-start-2 md:row-span-4 md:row-start-1 md:mt-0 md:self-start md:px-8 md:py-8"
+        >
+          <h2 id="you-title" className="sr-only">Where you rank</h2>
+          {shown && (
+            <div aria-live="polite" aria-atomic="true">
+              <div key={`${shown.who} ${shown.rank} ${shown.caption}`} className="pay-figure pm-swap">
+                <p className="text-[15px] font-semibold text-ink md:text-xl">{shown.who} ranks</p>
+                <p className="font-display text-[12rem] font-semibold leading-[10.25rem] tracking-[-0.05em] text-[#C8161A] md:text-[17rem] md:leading-[14.5rem] lg:text-[22rem] lg:leading-[19rem]">{shown.rank}</p>
+                <p className="text-[15px] font-semibold text-ink md:text-xl">{shown.caption}</p>
+              </div>
+              <p className="mt-2.5 border-t border-line pt-2.5 text-base leading-6 text-ink-2 [text-wrap:balance] md:mt-6 md:pt-5 md:text-lg">
+                {top ? '' : place ? 'You keep ' : 'You would keep '}
+                <span className="font-semibold tabular-nums text-ink">{shown.figure}</span> {shown.rest}.
               </p>
-            </>
-          ) : (
-            <p className="font-display text-2xl font-semibold leading-tight text-ink-2 sm:text-3xl">Pick your province to see where it ranks.</p>
+            </div>
           )}
-        </div>
+          {place ? (
+            <div className="mt-3 md:mt-5">
+              <button type="button" onClick={onShare} className={`${BUTTON_CLASS} w-full sm:w-auto`}>
+                {copied ? 'Link copied' : `Share ${place.name}`}
+              </button>
+              <span aria-live="polite" className="sr-only">{copied ? 'Link copied' : ''}</span>
+            </div>
+          ) : (
+            <p className="mt-3 text-sm text-mute">Pick your province to see where it ranks.</p>
+          )}
+        </section>
 
-        <div className="mt-4 border-t border-line pt-4">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <label htmlFor="pick-pay" className="text-sm font-semibold text-ink">Your yearly pay</label>
+        <div className="mt-4">
+          <div className="flex items-center gap-3">
+            <label htmlFor="pick-pay" className="shrink-0 text-sm font-semibold text-ink">Your yearly pay</label>
             <select
               id="pick-pay"
-              className="rounded-xl border border-line bg-white px-2.5 py-1.5 text-base text-ink sm:text-sm"
+              className="h-11 min-w-0 flex-1 rounded-xl border border-ink-5 bg-white px-2 text-base text-ink"
               value={pay}
               onChange={(e) => onPay(e.target.value)}
             >
@@ -298,22 +289,20 @@ export default function RankingsExplorer({
               ))}
             </select>
           </div>
-          <p className="mt-2 text-sm leading-6 text-ink-2">
-            {myTake ? (
-              <>
-                {top && (
-                  <>On {salary} in {pName} you keep <span className="font-semibold tabular-nums text-ink">{formatMoney(myTake.net)}</span> a year, #{myTake.rank} of {table.rows.length}.{' '}</>
-                )}
-                {myTake.rank === 1
-                  ? 'No province or territory keeps more.'
-                  : diff >= 1 && firstTake
+          {myTake && (
+            <p className="mt-2 text-sm leading-6 text-ink-2">
+              {top && (
+                <>On {salary} in {pName} you keep <span className="font-semibold tabular-nums text-ink">{formatMoney(myTake.net)}</span> a year, #{myTake.rank} of {table.rows.length}.{' '}</>
+              )}
+              {myTake.rank === 1
+                ? 'No province or territory keeps more.'
+                : diff >= 1 && firstTake
+                  ? top
                     ? `That is ${formatMoney(diff)} less than in ${firstTake.name}.`
-                    : null}
-              </>
-            ) : firstTake ? (
-              <>On {salary}, {firstTake.name} keeps the most: <span className="font-semibold tabular-nums text-ink">{formatMoney(firstTake.net)}</span> a year.</>
-            ) : null}
-          </p>
+                    : `On ${salary}, ${pName} keeps ${formatMoney(diff)} less than ${firstTake.name}.`
+                  : null}
+            </p>
+          )}
           {compare && (
             <p className="mt-2 text-sm leading-6 text-ink-2">
               {compare.top
@@ -328,38 +317,34 @@ export default function RankingsExplorer({
               </span>
             </p>
           )}
+          <p className="mt-2 text-xs text-mute">
+            Your pay range is not saved, sent or shared.
+            {fromGeo ? ' Place picked from your approximate location.' : ''}
+          </p>
         </div>
 
-        {rest.length > 0 && (
-          <ul role="list" className="mt-4 list-none divide-y divide-line border-t border-line p-0">
-            {rest.map((f) => (
-              <li key={f.id}>
-                <a
-                  href={`#${f.id}`}
-                  className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 py-2 text-sm no-underline"
-                >
-                  <span className="text-ink underline decoration-line underline-offset-4">{shortFor(f.id)}{place && f.who !== place.name ? `, ${place.code}` : ''}</span>
-                  <span className="min-w-0 text-right font-semibold tabular-nums text-ink">#{f.rank} of {f.of} · {f.display}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {place && (
-          <div className="mt-4">
-            <button type="button" onClick={onShare} className={`${BUTTON_CLASS} w-full sm:w-auto`}>
-              {copied ? 'Link copied' : `Share ${place.name}`}
-            </button>
-            <span aria-live="polite" className="sr-only">{copied ? 'Link copied' : ''}</span>
-          </div>
-        )}
-
-        <p className="mt-4 text-xs text-mute">
-          Your pay range is not saved, sent or shared.
-          {fromGeo ? ' Place picked from your approximate location.' : ''}
+        <p className="mt-4 text-sm leading-6 text-mute">
+          {formatInt(usage.visits)} visits to our pay calculator, sorted by province and city. These are calculator visitors, not all Canadians.{' '}
+          <a href="#method" className="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">How we counted</a>
         </p>
-      </section>
+      </div>
+
+      <div className="mx-auto max-w-4xl">
+      {rest.length > 0 && (
+        <ul role="list" aria-label="Other ranks" className="mt-8 list-none divide-y divide-line border-y border-line p-0">
+          {rest.map((f) => (
+            <li key={f.id}>
+              <a
+                href={`#${f.id}`}
+                className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 py-2.5 text-sm no-underline"
+              >
+                <span className="text-ink underline decoration-line underline-offset-4">{shortFor(f.id)}{place && f.who !== place.name ? `, ${place.code}` : ''}</span>
+                <span className="min-w-0 text-right font-semibold tabular-nums text-ink">#{f.rank} of {f.of} · {f.display}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
 
       <nav aria-label="Boards on this page" className="mt-6">
         <ul className="flex list-none flex-wrap gap-x-4 gap-y-2 p-0 text-sm">
@@ -384,10 +369,15 @@ export default function RankingsExplorer({
           note={s.note}
           highlightKeys={highlightFor(s)}
           cta={cta}
-        >
-          {s.scope === 'days' ? <WhenExtra usage={usage} /> : null}
-        </UsageBoard>
+          listed={s.scope === 'days'}
+          visual={
+            s.scope === 'days' ? <WhenVisual usage={usage} />
+              : s.id === 'take-home' ? <TakeHomeMap table={table} selected={province || undefined} />
+                : undefined
+          }
+        />
       ))}
+      </div>
     </>
   );
 }

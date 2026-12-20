@@ -381,12 +381,22 @@ export function takeHomeBoard(table: TakeHomeTable): BoardDef {
     headline: first
       ? `On ${s}, ${first.name} keeps the most: ${formatMoney(first.net)} a year`
       : `Take-home on ${s}`,
-    measure: 'A year of pay after income tax, CPP or QPP, EI, and QPIP in Quebec, for a single employee with no other deductions. 2026 rates.',
+    measure: 'A year of pay after income tax, CPP or QPP, EI, and QPIP in Quebec, for a single employee with no other deductions. 2026 rates. Darker tiles keep more.',
     rows: table.rows.map((r) => ({
       key: r.code, rank: r.rank, label: r.name, value: r.net, display: formatMoney(r.net),
       sub: `keeps ${formatPct(r.keptPct)}`,
     })),
     note: 'Calculated with our tax engine, so this board does not depend on who visited. Your own credits and deductions change the result.',
+  };
+}
+
+/** The take-home rank of one province, in the same parts as findingParts. */
+export function takeHomeParts(table: TakeHomeTable, code: ProvinceCode): RankParts | undefined {
+  const row = table.rows.find((r) => r.code === code);
+  if (!row) return undefined;
+  return {
+    who: row.name, rank: row.rank, caption: `of ${table.rows.length} in take-home pay`,
+    figure: formatMoney(row.net), rest: `of a ${formatMoney(table.salary)} salary`,
   };
 }
 
@@ -489,6 +499,29 @@ export function findingRank(f: Finding): string {
 
 export function findingSentence(f: Finding): string {
   return `${f.who} ranks ${findingRank(f)} ${f.unit} ${f.what}`;
+}
+
+/**
+ * The same finding set as a very large rank: "Alberta ranks" / 1 / "of 5 provinces for overtime",
+ * then one sentence on the figure. Used by the first card and the share images.
+ */
+const FINDING_PARTS: Record<string, { topic: string; rest: (who: string) => string }> = {
+  overtime: { topic: 'for overtime', rest: (w) => `of hourly visits in ${w} ran into overtime` },
+  weekends: { topic: 'for weekend work', rest: (w) => `of visits in ${w} scheduled a weekend day` },
+  provinces: { topic: 'for visits per resident', rest: (w) => `visits per million residents of ${w}` },
+  salary: { topic: 'for pricing a salary', rest: (w) => `of visits in ${w} priced an annual salary` },
+  incomes: { topic: 'for incomes of $90,000+', rest: (w) => `of incomes typed in ${w} were $90,000+` },
+};
+
+export type RankParts = { who: string; rank: number; caption: string; figure: string; rest: string };
+
+export function findingParts(f: Finding): RankParts {
+  const p = FINDING_PARTS[f.id];
+  if (!p) throw new Error(`no rank wording for board ${f.id}`);
+  return {
+    who: f.who, rank: f.rank, caption: `of ${f.of} ${f.unit} ${p.topic}`,
+    figure: f.display.replace(' per million', ''), rest: p.rest(f.who),
+  };
 }
 
 /** The lead finding as a sentence, or the take-home sentence when nothing stands out. */
