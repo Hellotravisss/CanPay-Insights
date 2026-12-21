@@ -10,6 +10,9 @@ import {
   type BoardDef, type Bracket, type ProvinceCode, type TakeHomeTables, type Usage,
 } from '../../lib/usageRanking';
 
+/** boards drawn as isometric columns; the other ranked boards keep the bars */
+const ISO_BOARDS = new Set(['overtime']);
+
 /**
  * First screen (title, picks, the rank as one very large red figure, money
  * line), the other ranks, in-page nav and all boards. The first render uses only initialPlace so it matches
@@ -370,6 +373,7 @@ export default function RankingsExplorer({
           highlightKeys={highlightFor(s)}
           cta={cta}
           listed={s.scope === 'days'}
+          iso={ISO_BOARDS.has(s.id)}
           visual={
             s.scope === 'days' ? <WhenVisual usage={usage} />
               : s.id === 'take-home' ? <TakeHomeMap table={table} selected={province || undefined} />

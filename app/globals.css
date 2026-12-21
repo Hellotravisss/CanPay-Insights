@@ -285,6 +285,12 @@ div:has(> input[type="datetime-local"]) {
   .switch::after { transition: left var(--pm-quick) var(--pm-ease); } .switch { transition: background-color var(--pm-quick) var(--pm-ease); }
 }
 
+/* rankings columns (components/ranking/IsoColumns.tsx): a solid column slides up through its own footprint */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .pc:not(.pm-in) .pm-lift { transform: translateY(var(--h)); }
+  .pc.pm-in .pm-lift { transition: transform var(--pm-slow) var(--pm-ease); transition-delay: calc(var(--i, 0) * var(--pm-stagger)); }
+}
+
 /* site header phone menu (components/site/SiteHeader.tsx) */
 .site-menu > summary::-webkit-details-marker { display: none; }
 .site-menu:not([open]) > div { display: none; }
