@@ -3,7 +3,7 @@ import SiteHeader from '../site/SiteHeader';
 import SiteFooter from '../site/SiteFooter';
 import { TAKE_HOME_SALARY, takeHomeTables } from '../../lib/takeHomeRanking';
 import {
-  BRACKETS, DATA_PATH, usage, formatBracket, formatMoney, longDate,
+  BRACKETS, DATA_PATH, buildBoards, usage, formatBracket, formatMoney, longDate,
   type Place, type UsageRules,
 } from '../../lib/usageRanking';
 
@@ -18,7 +18,7 @@ const RULE_LABELS: { key: keyof UsageRules; label: string }[] = [
   { key: 'population', label: 'Population' },
 ];
 
-const TAKE_HOME_METHOD = `Pay after federal and provincial income tax, CPP or QPP, EI, and QPIP in Quebec, from our 2026 tax engine for a single employee paid every two weeks, with no other credits or deductions. Each pay range uses one salary: ${BRACKETS.map((b) => `${formatBracket(b)} uses ${formatMoney(TAKE_HOME_SALARY[b])}`).join('; ')}. Provinces with the same rounded amount share a rank.`;
+const TAKE_HOME_METHOD = `Pay after federal and provincial income tax, CPP or QPP, EI, and QPIP in Quebec, from our 2026 tax engine for a single employee paid every two weeks, with no other credits or deductions. Each pay range uses one salary: ${BRACKETS.map((b) => `${formatBracket(b)} uses ${formatMoney(TAKE_HOME_SALARY[b])}`).join('; ')}. Provinces with the same rounded amount share a rank. Your own credits and deductions change the result.`;
 
 export default function CanadaRankingPage({ place }: { place?: Place }) {
   const { window: span, updated, sample, rules } = usage;
@@ -50,12 +50,21 @@ export default function CanadaRankingPage({ place }: { place?: Place }) {
                 <dt className="font-semibold text-ink">Take-home board</dt>
                 <dd>{TAKE_HOME_METHOD}</dd>
               </div>
+              {buildBoards(usage).map((b) => (
+                <div key={b.id} className="py-3 first:pt-0 last:pb-0">
+                  <dt className="font-semibold text-ink">{b.kicker}</dt>
+                  <dd>{b.measure} {b.note}</dd>
+                </div>
+              ))}
+              <div className="py-3 first:pt-0 last:pb-0">
+                <dt className="font-semibold text-ink">Dates and reuse</dt>
+                <dd>Visits from {longDate(span.from)} to {longDate(span.to)}. Updated {longDate(updated)}. Free to reuse with credit to CanPay Insights (CC BY 4.0).</dd>
+              </div>
             </dl>
           </details>
 
           <p className="mb-16 mt-8 text-sm text-mute">
             <a href={DATA_PATH} className="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">Download every row (JSON)</a>
-            {' '}· Visits from {longDate(span.from)} to {longDate(span.to)} · Free to reuse with credit to CanPay Insights (CC BY 4.0) · Updated {longDate(updated)}
           </p>
           </div>
         </article>

@@ -5,8 +5,8 @@ import type { BoardRow } from '../../lib/usageRanking';
  * The top rows of a board as isometric stacks of 11-sided glass coins, drawn live
  * so the red stack is the reader's own. Isometric is orthographic: every stack
  * stands on one baseline and equal values have equal heights anywhere in the row.
- * Height is value / max from zero; one coin is a fixed amount (written under the
- * chart) and the top coin is thinner by the fraction left over.
+ * Height is value / max from zero; one coin is a fixed amount
+ * per board and the top coin is thinner by the fraction left over.
  *
  * With `dot`, each stack is a clear tube holding one dot per `dot` visits, rounded.
  *
@@ -23,9 +23,12 @@ const INKS: Record<Tone, Ink> = {
   grey: { light: '#CBD0DC', mid: '#9EA6B8', deep: '#737B90', tint: '#E6E9F0' },
 };
 
+/** rows drawn on phones and from 640px */
+export const DRAWN = { phone: 5, wide: 8 };
+
 const SIZES = [
-  { key: 'narrow', count: 5, w: 50, wFew: 50, full: 170, show: 'sm:hidden', gap: '', value: 'text-sm', rank: 'text-lg', name: 'text-[11px] leading-[14px]' },
-  { key: 'wide', count: 8, w: 66, wFew: 96, full: 260, show: 'hidden sm:block', gap: 'gap-x-1', value: 'text-base lg:text-lg', rank: 'text-2xl', name: 'text-[11px] leading-[14px] lg:text-[13px] lg:leading-[17px]' },
+  { key: 'narrow', count: DRAWN.phone, w: 50, wFew: 50, full: 170, show: 'sm:hidden', gap: '', value: 'text-sm', rank: 'text-lg', name: 'text-[11px] leading-[14px]' },
+  { key: 'wide', count: DRAWN.wide, w: 66, wFew: 96, full: 260, show: 'hidden sm:block', gap: 'gap-x-1', value: 'text-base lg:text-lg', rank: 'text-2xl', name: 'text-[11px] leading-[14px] lg:text-[13px] lg:leading-[17px]' },
 ] as const;
 
 const SQUASH = Math.tan(Math.PI / 6); // a circle lying flat, seen isometrically
@@ -188,7 +191,6 @@ export default function CoinColumns({ id, rows, max, toneOf, dot }: {
   id: string; rows: BoardRow[]; max: number; toneOf: (r: BoardRow, i: number) => Tone; dot?: number;
 }) {
   const unit = coinUnit(max);
-  const measure = rows[0]?.display.endsWith('%') ? `percentage point${unit === 1 ? '' : 's'}` : 'visits per million';
   return (
     <div aria-hidden="true">
       {SIZES.map((s) => {
@@ -219,7 +221,7 @@ export default function CoinColumns({ id, rows, max, toneOf, dot }: {
           </div>
         );
       })}
-      <p className="mt-4 text-center text-xs text-mute">{dot ? `1 dot = ${dot} visits` : `1 coin = ${unit} ${measure}`}</p>
+      {dot && <p className="mt-4 text-center text-xs text-mute">1 dot = {dot} visits</p>}
     </div>
   );
 }

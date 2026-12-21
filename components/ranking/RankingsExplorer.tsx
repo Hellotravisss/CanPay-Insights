@@ -5,7 +5,7 @@ import { HourDial, TakeHomeMap, WeekColumns } from './RankingVisuals';
 import UsageBoard from './UsageBoard';
 import {
   BRACKETS, CALCULATOR_SLUG, DEFAULT_BRACKET, PROVINCES,
-  buildBoards, cityOptions, findCity, findingParts, findingSentence, leadFinding, formatBracket, formatHour, formatInt, formatMoney, formatPct,
+  buildBoards, cityOptions, findCity, findingParts, findingSentence, leadFinding, formatBracket, formatInt, formatMoney, formatPct,
   isBracket, isProvinceCode, placeFindings, placeFor, provinceName, takeHomeBoard, takeHomeParts, takeHomeSentence,
   type BoardDef, type Bracket, type ProvinceCode, type TakeHomeTables, type Usage,
 } from '../../lib/usageRanking';
@@ -29,18 +29,11 @@ const BUTTON_CLASS =
 
 function WhenVisual({ usage }: { usage: Usage }) {
   const b = usage.boards;
-  const peak = b.hours.find((h) => h.hour === b.peakHour);
   return (
-    <>
-      <p className="-mt-2 text-sm leading-6 text-ink-2">
-        Visits most often started at {formatHour(b.peakHour)} local time
-        {peak ? <>, with <span className="tabular-nums">{formatInt(peak.n)}</span> visits in that hour</> : null}.
-      </p>
-      <div className="mt-4 grid items-center gap-7 md:grid-cols-2 md:gap-10">
-        <HourDial hours={b.hours} peakHour={b.peakHour} />
-        <div><WeekColumns days={b.days} labelledBy="when-title" /></div>
-      </div>
-    </>
+    <div className="grid items-center gap-7 md:grid-cols-2 md:gap-10">
+      <HourDial hours={b.hours} peakHour={b.peakHour} />
+      <div><WeekColumns days={b.days} labelledBy="when-title" /></div>
+    </div>
   );
 }
 
@@ -202,9 +195,7 @@ export default function RankingsExplorer({
     : { href: '/', label: 'Calculate your take-home pay' };
 
   const salary = formatMoney(table.salary);
-  const firstTake = table.rows[0];
   const myTake = province ? table.rows.find((r) => r.code === province) : undefined;
-  const diff = myTake && firstTake ? firstTake.net - myTake.net : 0;
 
   const compare = (() => {
     if (!pay) return null;
@@ -212,7 +203,7 @@ export default function RankingsExplorer({
     const group = local ?? usage.incomeCompare.all;
     const entry = group.above.find((a) => a.bracket === pay);
     if (!entry) return null;
-    return { local, n: group.n, abovePct: entry.abovePct, top: pay === BRACKETS[BRACKETS.length - 1] };
+    return { local, abovePct: entry.abovePct, top: pay === BRACKETS[BRACKETS.length - 1] };
   })();
 
   const shortFor = (id: string) => boards.find((d) => d.id === id)?.short ?? id;
@@ -289,18 +280,9 @@ export default function RankingsExplorer({
               ))}
             </select>
           </div>
-          {myTake && (
+          {top && myTake && (
             <p className="mt-2 text-sm leading-6 text-ink-2">
-              {top && (
-                <>On {salary} in {pName} you keep <span className="font-semibold tabular-nums text-ink">{formatMoney(myTake.net)}</span> a year, #{myTake.rank} of {table.rows.length}.{' '}</>
-              )}
-              {myTake.rank === 1
-                ? 'No province or territory keeps more.'
-                : diff >= 1 && firstTake
-                  ? top
-                    ? `That is ${formatMoney(diff)} less than in ${firstTake.name}.`
-                    : `On ${salary}, ${pName} keeps ${formatMoney(diff)} less than ${firstTake.name}.`
-                  : null}
+              On {salary} in {pName} you keep <span className="font-semibold tabular-nums text-ink">{formatMoney(myTake.net)}</span> a year, #{myTake.rank} of {table.rows.length}.
             </p>
           )}
           {compare && (
@@ -310,11 +292,6 @@ export default function RankingsExplorer({
                 : compare.local
                   ? `Among visitors in ${compare.local.name} who typed their pay, ${formatPct(compare.abovePct)} typed more than you.`
                   : `Among all visitors who typed their pay, ${formatPct(compare.abovePct)} typed more than you.`}
-              {' '}
-              <span className="text-xs tabular-nums text-mute">
-                {!compare.local && province ? `${pName} has fewer than 100 typed incomes, so this uses every province. ` : ''}
-                Based on {formatInt(compare.n)} typed incomes.
-              </span>
             </p>
           )}
           <p className="mt-2 text-xs text-mute">
@@ -324,7 +301,7 @@ export default function RankingsExplorer({
         </div>
 
         <p className="mt-4 text-sm leading-6 text-mute">
-          {formatInt(usage.visits)} visits to our pay calculator, sorted by province and city. These are calculator visitors, not all Canadians.{' '}
+          {formatInt(usage.visits)} visits to our pay calculator. These are calculator visitors, not all Canadians.{' '}
           <a href="#method" className="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">How we counted</a>
         </p>
       </div>
@@ -346,6 +323,7 @@ export default function RankingsExplorer({
         </ul>
       )}
 
+      {rest.length === 0 && (
       <nav aria-label="Boards on this page" className="mt-6">
         <ul className="flex list-none flex-wrap gap-x-4 gap-y-2 p-0 text-sm">
           {boards.map((s) => (
@@ -357,16 +335,14 @@ export default function RankingsExplorer({
           ))}
         </ul>
       </nav>
+      )}
 
       {boards.map((s) => (
         <UsageBoard
           key={s.id}
           id={s.id}
-          kicker={s.kicker}
           headline={s.headline}
-          measure={s.measure}
           rows={s.rows}
-          note={s.note}
           highlightKeys={highlightFor(s)}
           cta={cta}
           listed={s.scope === 'days'}
