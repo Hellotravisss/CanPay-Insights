@@ -12,6 +12,9 @@ export type { BoardRow };
  * Highlight: rows whose key is in highlightKeys get the red bar, a pearl
  * background and a "You" tag; row #1 then turns dark grey so red stays the
  * one highlight. With no highlighted row, row #1 is red as before.
+ *
+ * visual replaces the bars: the rows become a plain list beside it, or are
+ * left out when the visual brings its own text list (listed).
  */
 
 const BAR_GREY = '#B9BCC6';
@@ -19,7 +22,7 @@ const BAR_DARK = '#535866';
 const BAR_RED = '#C8161A';
 
 export default function UsageBoard({
-  id, kicker, headline, measure, rows, note, highlightKeys, cta, children,
+  id, kicker, headline, measure, rows, note, highlightKeys, cta, visual, listed = false,
 }: {
   id: string;
   kicker: string;
@@ -29,22 +32,39 @@ export default function UsageBoard({
   note: ReactNode;
   highlightKeys?: Set<string>;
   cta: { href: string; label: string };
-  children?: ReactNode;
+  visual?: ReactNode;
+  listed?: boolean;
 }) {
   const max = rows.reduce((m, r) => Math.max(m, r.value), 0);
   const titleId = `${id}-title`;
   const anyHighlight = highlightKeys ? rows.some((r) => highlightKeys.has(r.key)) : false;
 
   return (
-    <section id={id} aria-labelledby={titleId} className="mt-6 scroll-mt-6 rounded-2xl border border-line bg-white p-5 sm:p-6">
+    <section id={id} aria-labelledby={titleId} className="mt-6 scroll-mt-20 rounded-2xl border border-line bg-white p-5 sm:p-6">
       <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-mute">{kicker}</p>
       <h2 id={titleId} className="mt-2 font-display text-2xl font-semibold leading-tight text-ink">{headline}</h2>
       <p className="mt-2 text-sm leading-6 text-ink-2">{measure}</p>
 
-      <ol role="list" aria-labelledby={titleId} className="mt-5 list-none space-y-1 p-0">
+      <div className={visual && !listed ? 'mt-5 grid items-center gap-6 md:grid-cols-[1.15fr_1fr] md:gap-10' : 'mt-5'}>
+      {visual}
+      {!listed && (
+      <ol role="list" aria-labelledby={titleId} className={`list-none p-0 ${visual ? '' : 'space-y-1'}`}>
         {rows.map((r, i) => {
           const pct = max > 0 ? Math.max(2, (r.value / max) * 100) : 0;
           const you = anyHighlight && !!highlightKeys?.has(r.key);
+          if (visual) {
+            return (
+              <li key={r.key} className={`-mx-2 flex items-baseline gap-3 rounded-lg px-2 py-1 text-sm text-ink ${you ? 'bg-pearl font-semibold' : ''}`}>
+                <span className="w-5 shrink-0 text-right tabular-nums text-mute">{r.rank}</span>
+                <span className="min-w-0 flex-1">
+                  {r.label}
+                  {you && <span className="sr-only">, your selection</span>}
+                </span>
+                {r.sub && <span className="sr-only lg:not-sr-only lg:text-xs lg:font-normal lg:tabular-nums lg:text-mute">{r.sub}</span>}
+                <span className="shrink-0 font-semibold tabular-nums">{r.display}</span>
+              </li>
+            );
+          }
           const bar = you ? BAR_RED : i === 0 ? (anyHighlight ? BAR_DARK : BAR_RED) : BAR_GREY;
           return (
             <li key={r.key} className={`-mx-2 flex gap-3 rounded-lg px-2 py-1.5 ${you ? 'bg-pearl' : ''}`}>
@@ -74,8 +94,8 @@ export default function UsageBoard({
           );
         })}
       </ol>
-
-      {children}
+      )}
+      </div>
 
       <p className="mt-5 border-t border-line pt-3 text-xs leading-5 text-mute">{note}</p>
 
