@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { ButtonLink } from '../site/ui';
-import IsoColumns, { type Tone } from './IsoColumns';
+import CoinColumns, { type Tone } from './CoinColumns';
 import type { BoardRow } from '../../lib/usageRanking';
 
 export type { BoardRow };
@@ -10,21 +10,17 @@ export type { BoardRow };
  * measure, the rows as a real ordered list, a small note on n and a call to
  * action. Pure component (no hooks). Ranks are shown as given, never recomputed.
  *
- * Highlight: rows whose key is in highlightKeys get the red bar, a pearl
- * background and a "You" tag; row #1 then turns dark grey so red stays the
- * one highlight. With no highlighted row, row #1 is red as before.
+ * The top rows are drawn as coin stacks (dot: as dots, one per that many visits)
+ * and every row is listed as text below. visual replaces the stacks and sits
+ * beside the list; listed drops the list when the visual brings its own.
  *
- * visual replaces the bars: the rows become a plain list beside it, or are
- * left out when the visual brings its own text list (listed).
- *
- * iso draws the top rows as isometric columns, same colour rule as the bars, and
- * lists every row as text below.
+ * Highlight: a row whose key is in highlightKeys gets the red stack, a pearl
+ * background and a "You" tag; row #1 then turns dark grey so red stays the one
+ * highlight. With no highlighted row, row #1 is red.
  */
 
-const BAR: Record<Tone, string> = { grey: '#B9BCC6', dark: '#535866', red: '#C8161A' };
-
 export default function UsageBoard({
-  id, kicker, headline, measure, rows, note, highlightKeys, cta, visual, listed = false, iso = false,
+  id, kicker, headline, measure, rows, note, highlightKeys, cta, visual, listed = false, dot,
 }: {
   id: string;
   kicker: string;
@@ -36,7 +32,7 @@ export default function UsageBoard({
   cta: { href: string; label: string };
   visual?: ReactNode;
   listed?: boolean;
-  iso?: boolean;
+  dot?: number;
 }) {
   const max = rows.reduce((m, r) => Math.max(m, r.value), 0);
   const titleId = `${id}-title`;
@@ -59,44 +55,20 @@ export default function UsageBoard({
 
       <div className={visual && !listed ? 'mt-5 grid items-center gap-6 md:grid-cols-[1.15fr_1fr] md:gap-10' : 'mt-5'}>
       {visual}
-      {iso && <IsoColumns id={id} rows={rows} max={max} toneOf={toneOf} />}
+      {!visual && <CoinColumns id={id} rows={rows} max={max} toneOf={toneOf} dot={dot} />}
       {!listed && (
-      <ol role="list" aria-labelledby={titleId} className={`list-none p-0 ${iso ? 'mt-6 border-t border-line pt-4 sm:columns-2 sm:gap-10' : visual ? '' : 'space-y-1'}`}>
-        {rows.map((r, i) => {
-          const pct = max > 0 ? Math.max(2, (r.value / max) * 100) : 0;
+      <ol role="list" aria-labelledby={titleId} className={`list-none p-0 ${visual ? '' : 'mt-6 border-t border-line pt-4 sm:columns-2 sm:gap-10'}`}>
+        {rows.map((r) => {
           const you = isYou(r);
-          if (visual || iso) {
-            return (
-              <li key={r.key} className={`-mx-2 flex break-inside-avoid items-baseline gap-3 rounded-lg px-2 py-1 text-sm text-ink ${you ? 'bg-pearl font-semibold' : ''}`}>
-                <span className="w-5 shrink-0 text-right tabular-nums text-mute">{r.rank}</span>
-                <span className="min-w-0 flex-1">
-                  {r.label}
-                  {you && (iso ? youTag : <span className="sr-only">, your selection</span>)}
-                </span>
-                {r.sub && <span className={iso ? 'text-xs font-normal tabular-nums text-mute' : 'sr-only lg:not-sr-only lg:text-xs lg:font-normal lg:tabular-nums lg:text-mute'}>{r.sub}</span>}
-                <span className="shrink-0 font-semibold tabular-nums">{r.display}</span>
-              </li>
-            );
-          }
           return (
-            <li key={r.key} className={`-mx-2 flex gap-3 rounded-lg px-2 py-1.5 ${you ? 'bg-pearl' : ''}`}>
-              <span className="w-6 shrink-0 pt-px text-right text-sm tabular-nums text-mute">{r.rank}</span>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-baseline justify-between gap-3">
-                  <span className="min-w-0 text-sm text-ink">
-                    {r.label}
-                    {you && youTag}
-                  </span>
-                  <span className="shrink-0 text-sm font-semibold tabular-nums text-ink">{r.display}</span>
-                </div>
-                <div aria-hidden="true" className="mt-1.5 h-[7px] w-full">
-                  <div
-                    className="h-full rounded-full"
-                    style={{ width: `${pct}%`, backgroundColor: BAR[toneOf(r, i)] }}
-                  />
-                </div>
-                {r.sub && <p className="mt-1 text-xs tabular-nums text-mute">{r.sub}</p>}
-              </div>
+            <li key={r.key} className={`-mx-2 flex break-inside-avoid items-baseline gap-3 rounded-lg px-2 py-1 text-sm text-ink ${you ? 'bg-pearl font-semibold' : ''}`}>
+              <span className="w-5 shrink-0 text-right tabular-nums text-mute">{r.rank}</span>
+              <span className="min-w-0 flex-1">
+                {r.label}
+                {you && (!visual ? youTag : <span className="sr-only">, your selection</span>)}
+              </span>
+              {r.sub && <span className={!visual ? 'text-xs font-normal tabular-nums text-mute' : 'sr-only lg:not-sr-only lg:text-xs lg:font-normal lg:tabular-nums lg:text-mute'}>{r.sub}</span>}
+              <span className="shrink-0 font-semibold tabular-nums">{r.display}</span>
             </li>
           );
         })}

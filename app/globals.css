@@ -285,10 +285,12 @@ div:has(> input[type="datetime-local"]) {
   .switch::after { transition: left var(--pm-quick) var(--pm-ease); } .switch { transition: background-color var(--pm-quick) var(--pm-ease); }
 }
 
-/* rankings columns (components/ranking/IsoColumns.tsx): a solid column slides up through its own footprint */
+/* rankings columns (components/ranking/CoinColumns.tsx): a stack slides up through its own footprint; dots gather, bottom row first */
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .pc:not(.pm-in) .pm-lift { transform: translateY(var(--h)); }
   .pc.pm-in .pm-lift { transition: transform var(--pm-slow) var(--pm-ease); transition-delay: calc(var(--i, 0) * var(--pm-stagger)); }
+  .pc:not(.pm-in) .pm-gather { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+  .pc.pm-in .pm-gather { transition: opacity var(--pm-std) var(--pm-ease), transform var(--pm-slow) var(--pm-ease); transition-delay: calc(var(--i, 0) * var(--pm-stagger) + var(--lv) * 12ms); }
 }
 
 /* site header phone menu (components/site/SiteHeader.tsx) */
