@@ -206,7 +206,7 @@ export async function rankCover(slug, { place, rank, ranker, caption, text: runs
 
   // the rank: same ink height for every figure, narrower only when two figures would not fit
   const centre = (str, font, size, y, fill) => text(str, font, size, CX - measure(str, font, size) / 2, y, fill).svg;
-  const top = ranker ? 166 : 132, bottom = 466, unit = inkBox(String(rank), 'display', 100, -40);
+  const top = ranker ? 182 : 132, bottom = 466, unit = inkBox(String(rank), 'display', 100, -40);
   const size = 100 * Math.min((bottom - top) / (unit.y1 - unit.y0), colR / (unit.x1 - unit.x0)), b = inkBox(String(rank), 'display', size, -40);
   body += `<g transform="translate(${f1(CX - (b.x0 + b.x1) / 2)} ${f1(bottom - b.y1)})" fill="${BRAND}">${layout(String(rank), 'display', size, -40).svg}</g>`;
   if (ranker) body += centre(ranker, 'textBold', fit([ranker], 'textBold', [32, 30, 28, 26], 452), bottom + b.y0 - b.y1 - 24, INK);
