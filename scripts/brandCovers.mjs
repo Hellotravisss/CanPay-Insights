@@ -4,6 +4,7 @@
  *   news    the article's own numbers: headline with red highlights, sub line, pill, label, 2×2 fact tiles
  *   title   brand gradient + banknote pattern + the title            (guides without a data card)
  *   figure  brand gradient + one big engine figure                    (province take-home guides)
+ *   rank    place name + one large red rank on a guilloche medallion  (year-end rankings, scripts/genRankingCovers.ts)
  *
  * Text is set as paths from lib/brand/glyphs.json, so this runs anywhere Node + sharp run (the weekly
  * article routine is on Linux). The logo is public/logo.png composited at LOGO_BOX — scripts/auditLogo.mjs
@@ -141,6 +142,79 @@ export async function figureCover(slug, { eyebrow, figure, caption, source }) {
   body += text(source, 'text', 17, X, 568, '#fff', { opacity: 0.7 }).svg;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>${gradient}${pattern('p', 'waves', '#fff', 0.2)}</defs>
     <rect width="${W}" height="${H}" fill="url(#bg)"/><rect width="${W}" height="${H}" fill="url(#p)"/>${lockup(true)}${body}</svg>`;
+  await toPng(svg, new URL(`public/blog/covers/${slug}.png`, ROOT));
+}
+
+// ── 4. rank cover (year-end rankings) ──────────────────────────────────
+/** ink box of a path set at font units: figures differ in height, so the rank is sized and centred by its ink */
+function inkBox(str, font, size, tracking) {
+  const { svg } = layout(str, font, size, tracking);
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const [, tx, k, d] of svg.matchAll(/translate\(([-\d.]+) 0\) scale\(([-\d.]+)\)" d="([^"]+)"/g)) {
+    let x = 0, y = 0;
+    const see = () => { const X = +tx + x * k, Y = y * k; x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); };
+    for (const [, cmd, args] of d.matchAll(/([A-Z])([^A-Z]*)/g)) {
+      const n = (args.match(/-?\d*\.?\d+/g) || []).map(Number);
+      if (cmd === 'H') n.forEach((v) => { x = v; see(); });
+      else if (cmd === 'V') n.forEach((v) => { y = v; see(); });
+      else if ('MLQCT'.includes(cmd)) for (let i = 0; i < n.length; i += 2) { x = n[i]; y = n[i + 1]; see(); }
+      else if (cmd !== 'Z') throw new Error(`inkBox: path command ${cmd}`);
+    }
+  }
+  return { x0, y0, x1, y1 };
+}
+
+/**
+ * { place, rank, ranker?, caption, text: [[words, bold?], …], foot, tag }
+ *   ranker   who holds the rank when it is not the place itself ("Ontario ranks", on a city cover)
+ *   text     wrapped under the name; bold runs use the semibold face, "\n" before a word forces a new line
+ */
+/** guilloche medallion behind the rank, drawn from the same ring as the rosette pattern */
+function medallion(cy) {
+  const ring = (R, a, ph) => 'M' + Array.from({ length: 181 }, (_, i) => {
+    const t = (i / 180) * 2 * Math.PI, r = R + a * Math.sin(18 * t + ph);
+    return `${f1(916 + r * Math.cos(t))} ${f1(cy + r * Math.sin(t))}`;
+  }).join('L') + 'Z';
+  const d = [];
+  for (const dir of [1, -1]) for (let k = 0; k < 30; k++) d.push(ring(70 + k * 9, 5, dir * k * 0.33));
+  return `<g fill="none" stroke="${INK}" stroke-opacity="0.11" stroke-width="1.1">${d.map((x) => `<path d="${x}"/>`).join('')}</g>`;
+}
+
+export async function rankCover(slug, { place, rank, ranker, caption, text: runs, foot, tag }) {
+  const X = 72, colW = 584, CX = 916, colR = 452;
+  // name: one line as large as it goes, else two lines
+  let fs = 150, lines = [];
+  for (; fs >= 56; fs -= 2) {
+    lines = wrap(place, 'display', fs, colW);
+    if (lines.every((l) => measure(l, 'display', fs) <= colW) && (lines.length === 1 || (lines.length === 2 && fs <= 96))) break;
+  }
+  if (fs < 56) throw new Error(`${slug}: place name does not fit: ${place}`);
+  let body = '';
+  lines.forEach((l, i) => { body += text(l, 'display', fs, X, 350 - (lines.length - 1 - i) * fs * 1.04, INK).svg; });
+
+  // the sentence under it: mixed weights, wrapped by measured words
+  const words = runs.flatMap(([t, bold]) => t.split(/ +|(?=\n)/).filter(Boolean).map((w) => ({ w: w.trim(), br: w[0] === '\n', font: bold ? 'textBold' : 'text' })));
+  const ts = 37, space = measure(' ', 'text', ts), rows = [[]];
+  let x = 0;
+  for (const { w, font, br } of words) {
+    const ww = measure(w, font, ts);
+    if (x && (br || x + ww > 560)) { rows.push([]); x = 0; }
+    rows[rows.length - 1].push({ w, font, x }); x += ww + space;
+  }
+  if (rows.length > 3) throw new Error(`${slug}: sentence needs ${rows.length} lines`);
+  rows.forEach((r, i) => r.forEach((q) => { body += text(q.w, q.font, ts, X + q.x, 432 + i * 46, INK).svg; }));
+
+  // the rank: same ink height for every figure, narrower only when two figures would not fit
+  const centre = (str, font, size, y, fill) => text(str, font, size, CX - measure(str, font, size) / 2, y, fill).svg;
+  const top = ranker ? 182 : 132, bottom = 466, unit = inkBox(String(rank), 'display', 100, -40);
+  const size = 100 * Math.min((bottom - top) / (unit.y1 - unit.y0), colR / (unit.x1 - unit.x0)), b = inkBox(String(rank), 'display', size, -40);
+  body += `<g transform="translate(${f1(CX - (b.x0 + b.x1) / 2)} ${f1(bottom - b.y1)})" fill="${BRAND}">${layout(String(rank), 'display', size, -40).svg}</g>`;
+  if (ranker) body += centre(ranker, 'textBold', fit([ranker], 'textBold', [32, 30, 28, 26], 452), bottom + b.y0 - b.y1 - 24, INK);
+  body += centre(caption, 'textBold', fit([caption], 'textBold', [32, 30, 28, 26], 480), 518, INK);
+
+  body += text(foot, 'text', fit([foot], 'text', [21, 20, 19], W - X - 64), X, 586, GREY).svg;
+  body += text(tag, 'textBold', 21, W - 64 - measure(tag, 'textBold', 21), LOGO_BOX.y + 28, GREY).svg;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="${PEARL}"/>${medallion((top + bottom) / 2)}${lockup(false)}${body}</svg>`;
   await toPng(svg, new URL(`public/blog/covers/${slug}.png`, ROOT));
 }
 
