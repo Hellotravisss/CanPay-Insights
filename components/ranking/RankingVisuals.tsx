@@ -130,3 +130,20 @@ export function WeekColumns({ days, labelledBy }: { days: DayRow[]; labelledBy: 
     </>
   );
 }
+
+/** Boards drawn as glass bar charts by scripts/genRankingCharts.ts (keep the two lists in step). */
+export const GLASS_BOARDS = new Set(['overtime', 'weekends', 'provinces', 'salary', 'incomes', 'cities']);
+
+/**
+ * Rendered 3D chart of a board's top rows: five bars on phones, eight from 640px.
+ * Decoration only (empty alt): the board lists every row as text beside it.
+ */
+export function GlassChart({ id }: { id: string }) {
+  const base = `/rankings/2026/${id}`;
+  return (
+    <picture>
+      <source media="(min-width: 640px)" srcSet={`${base}-wide.webp`} width={1600} height={1000} />
+      <img src={`${base}-tall.webp`} alt="" width={1000} height={1100} loading="lazy" decoding="async" className="block h-auto w-full rounded-xl bg-[#0E1014]" />
+    </picture>
+  );
+}

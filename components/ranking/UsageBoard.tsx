@@ -13,6 +13,9 @@ export type { BoardRow };
  * background and a "You" tag; row #1 then turns dark grey so red stays the
  * one highlight. With no highlighted row, row #1 is red as before.
  *
+ * stacked puts the visual (a rendered chart) above the plain list, which then
+ * runs in two columns from 640px.
+ *
  * visual replaces the bars: the rows become a plain list beside it, or are
  * left out when the visual brings its own text list (listed).
  */
@@ -22,7 +25,7 @@ const BAR_DARK = '#535866';
 const BAR_RED = '#C8161A';
 
 export default function UsageBoard({
-  id, kicker, headline, measure, rows, note, highlightKeys, cta, visual, listed = false,
+  id, kicker, headline, measure, rows, note, highlightKeys, cta, visual, listed = false, stacked = false,
 }: {
   id: string;
   kicker: string;
@@ -34,6 +37,7 @@ export default function UsageBoard({
   cta: { href: string; label: string };
   visual?: ReactNode;
   listed?: boolean;
+  stacked?: boolean;
 }) {
   const max = rows.reduce((m, r) => Math.max(m, r.value), 0);
   const titleId = `${id}-title`;
@@ -45,16 +49,16 @@ export default function UsageBoard({
       <h2 id={titleId} className="mt-2 font-display text-2xl font-semibold leading-tight text-ink">{headline}</h2>
       <p className="mt-2 text-sm leading-6 text-ink-2">{measure}</p>
 
-      <div className={visual && !listed ? 'mt-5 grid items-center gap-6 md:grid-cols-[1.15fr_1fr] md:gap-10' : 'mt-5'}>
+      <div className={stacked ? 'mt-5 space-y-5' : visual && !listed ? 'mt-5 grid items-center gap-6 md:grid-cols-[1.15fr_1fr] md:gap-10' : 'mt-5'}>
       {visual}
       {!listed && (
-      <ol role="list" aria-labelledby={titleId} className={`list-none p-0 ${visual ? '' : 'space-y-1'}`}>
+      <ol role="list" aria-labelledby={titleId} className={`list-none p-0 ${stacked ? 'sm:columns-2 sm:gap-10' : visual ? '' : 'space-y-1'}`}>
         {rows.map((r, i) => {
           const pct = max > 0 ? Math.max(2, (r.value / max) * 100) : 0;
           const you = anyHighlight && !!highlightKeys?.has(r.key);
           if (visual) {
             return (
-              <li key={r.key} className={`-mx-2 flex items-baseline gap-3 rounded-lg px-2 py-1 text-sm text-ink ${you ? 'bg-pearl font-semibold' : ''}`}>
+              <li key={r.key} className={`-mx-2 flex break-inside-avoid items-baseline gap-3 rounded-lg px-2 py-1 text-sm text-ink ${you ? 'bg-pearl font-semibold' : ''}`}>
                 <span className="w-5 shrink-0 text-right tabular-nums text-mute">{r.rank}</span>
                 <span className="min-w-0 flex-1">
                   {r.label}

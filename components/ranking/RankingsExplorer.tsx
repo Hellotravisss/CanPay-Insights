@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { HourDial, TakeHomeMap, WeekColumns } from './RankingVisuals';
+import { GLASS_BOARDS, GlassChart, HourDial, TakeHomeMap, WeekColumns } from './RankingVisuals';
 import UsageBoard from './UsageBoard';
 import {
   BRACKETS, CALCULATOR_SLUG, DEFAULT_BRACKET, PROVINCES,
@@ -370,10 +370,12 @@ export default function RankingsExplorer({
           highlightKeys={highlightFor(s)}
           cta={cta}
           listed={s.scope === 'days'}
+          stacked={GLASS_BOARDS.has(s.id)}
           visual={
             s.scope === 'days' ? <WhenVisual usage={usage} />
               : s.id === 'take-home' ? <TakeHomeMap table={table} selected={province || undefined} />
-                : undefined
+                : GLASS_BOARDS.has(s.id) ? <GlassChart id={s.id} />
+                  : undefined
           }
         />
       ))}
