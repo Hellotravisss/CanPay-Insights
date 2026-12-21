@@ -370,6 +370,7 @@ export default function RankingsExplorer({
           highlightKeys={highlightFor(s)}
           cta={cta}
           listed={s.scope === 'days'}
+          dot={s.id === 'cities' ? 10 : undefined}
           visual={
             s.scope === 'days' ? <WhenVisual usage={usage} />
               : s.id === 'take-home' ? <TakeHomeMap table={table} selected={province || undefined} />
