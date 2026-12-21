@@ -5638,4 +5638,109 @@ These benefits sit **on top of** your paycheque — they are tax-free and do not
 All 2026 and 2027 figures — the Canada Child Benefit, Child Disability Benefit, Canada Groceries and Essentials Benefit components and thresholds, and the indexed Canada Workers Benefit amounts — are taken directly from the Canada Revenue Agency's [indexation adjustment for personal income tax and benefit amounts](https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html) page, which carries a page-modified date of November 26, 2026. The proposed Build Canada Workers Benefit figures are from the Department of Finance's Budget 2026 materials and are not yet law. Household and family totals for the CGEB and the combined CCB/CGEB figure are CanPay Insights' own calculations, summing the CRA's published components — your actual payment depends on your income, marital status, number and ages of children, and custody arrangements. This is general information, not tax or financial advice; confirm your own amounts in CRA My Account or with the [Canada Revenue Agency](https://www.canada.ca/en/revenue-agency.html).
 `,
   },
+  {
+    id: 'study-50',
+    slug: 'december-2026-benefit-payments-early',
+    title: "December's Government Payments Land Early: CPP and OAS on the 22nd, Child Benefit 9 Days Sooner",
+    subtitle:
+      'Service Canada and the CRA move four monthly benefit payments earlier every December so direct deposits clear before the holiday bank closures — CPP and OAS arrive a week early this year, and the Canada Child Benefit nine days early.',
+    excerpt:
+      "Canada's December benefit payments come earlier than their usual date every year, and 2026 is no exception: CPP and OAS, normally paid in the last week of the month, land December 22; the Canada Child Benefit, normally paid around the 20th, lands December 11, nine days early. Here is the full December schedule, why it shifts, and the exact amounts landing in accounts this month.",
+    metaTitle: 'CPP, OAS Pay Early Dec. 22 as 4 Benefits Shift',
+    metaDescription:
+      'CPP and OAS land Dec. 22, 2026 and the Canada Child Benefit Dec. 11 — up to 9 days earlier than usual. The full December payment schedule and amounts.',
+    keywords: [
+      'cpp oas payment date december 2026',
+      'canada child benefit december 2026 date',
+      'benefit payment dates december 2026',
+      'canada disability benefit december 2026',
+      'when is cpp paid december 2026',
+      'government benefits early december',
+    ],
+    category: 'news',
+    tags: ['CPP', 'OAS', 'CCB', 'benefits', 'Payment Dates', '2026'],
+    publishedAt: '2026-12-21',
+    readTime: 5,
+    imageUrl: '/blog/covers/december-2026-benefit-payments-early.png',
+    directAnswer:
+      "Canada's December 2026 federal benefit payments land earlier than their usual day of the month, so direct deposits clear before bank closures over the holidays. The Canada Pension Plan (CPP) and Old Age Security (OAS), normally paid in the last week of the month (November's date was the 26th), are paid December 22 — about four days earlier. The Canada Child Benefit, normally paid around the 20th, is paid December 11, nine days earlier. The Ontario Trillium Benefit lands December 10 and the Canada Disability Benefit December 17, both close to their usual dates. None of these are new or extra payments — the money due for December simply arrives sooner, and the next payment after each reverts to its normal pattern in January 2027.",
+    faq: [
+      {
+        question: 'When are CPP and OAS paid in December 2026?',
+        answer:
+          'December 22, 2026, a Tuesday. That is about four to seven days earlier than the pattern CPP and OAS followed for most of 2026 — November 26, October 28, September 25 — because Service Canada moves the payment earlier whenever the usual late-month date would fall too close to the Christmas and New Year bank holidays. The next payment reverts to the normal pattern on January 27, 2027.',
+      },
+      {
+        question: 'When is the Canada Child Benefit paid in December 2026?',
+        answer:
+          "December 11, 2026 — a Friday, and the earliest CCB payment date of the year. Every other month in 2026 paid on or near the 20th (November 20, October 20, September 18). The CRA's own payment-dates page lists December 11 as the final 2026 instalment, before the schedule returns to its usual pattern in January 2027.",
+      },
+      {
+        question: 'What about the Canada Disability Benefit and the Ontario Trillium Benefit?',
+        answer:
+          'The Canada Disability Benefit is paid December 17, 2026, and the Ontario Trillium Benefit December 10, 2026 — both close to their usual day of the month, since neither normally falls late enough in December to collide with the holiday closures the way CPP, OAS and the CCB do.',
+      },
+      {
+        question: 'How much do CPP and OAS pay right now?',
+        answer:
+          "The CPP retirement pension starting at age 65 reaches as high as $1,507.65 a month (the average new CPP pension at 65 is $858.34). For the October-to-December 2026 quarter, OAS reaches as high as $762.50 a month for ages 65-74 and $838.75 for ages 75 and over — OAS is reviewed every quarter against the Consumer Price Index, so the January-to-March 2027 amount (covered in our [OAS January 2027 increase](/blog/oas-increase-january-2027) article) may differ slightly from the amount paid this December.",
+      },
+      {
+        question: 'Is the early December payment taxable, and does it change which tax year it counts in?',
+        answer:
+          "CPP and OAS are taxable income, and both are counted in the calendar year they are actually paid — so December 22, 2026 CPP/OAS counts as 2026 income exactly as it would on any other December date, with a T4A(P) and T4A(OAS) slip issued for 2026. The Canada Child Benefit, Canada Disability Benefit and Ontario Trillium Benefit are all tax-free, so the earlier date has no tax-year effect on them either.",
+      },
+      {
+        question: 'Does getting paid early mean I get more money, or is a payment being skipped?',
+        answer:
+          "Neither. It is the same monthly amount, just deposited on an earlier calendar date so it clears before holiday bank closures. No month is skipped and nothing is doubled up — the January 2027 payments return to their normal day of the month (January 27 for CPP/OAS).",
+      },
+    ],
+    content: `
+## Same money, nine days sooner
+
+Every December, several of the federal government's monthly benefit payments land earlier than the date they use the rest of the year. It happens again in 2026: four payments due this month move ahead of their usual spot on the calendar so the money clears bank accounts before the Christmas and New Year holiday closures slow down the banking system. None of this is new money or an extra payment — it is this month's regular amount, paid sooner.
+
+We checked the [Government of Canada's benefits payment calendar](https://www.canada.ca/en/services/benefits/calendar.html) and the [CRA's Canada Child Benefit payment-dates page](https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/payment-dates.html) directly for the confirmed December 2026 dates.
+
+### December 2026 payment dates, and how they compare to the usual pattern
+
+| Benefit | Usual 2026 pattern | December 2026 date | Shift |
+| --- | --- | --- | --- |
+| CPP (Canada Pension Plan) | Last week of month (Nov. 26, Oct. 28, Sep. 25) | **December 22** (Tue) | ~4-7 days earlier |
+| OAS (Old Age Security) | Same day as CPP | **December 22** (Tue) | ~4-7 days earlier |
+| Canada Child Benefit (CCB) | Around the 20th (Nov. 20, Oct. 20, Sep. 18) | **December 11** (Fri) | 9 days earlier |
+| Canada Disability Benefit (CDB) | Third Thursday of the month | **December 17** (Thu) | On the usual pattern |
+| Ontario Trillium Benefit (OTB) | Around the 10th | **December 10** (Thu) | On the usual pattern |
+
+CPP and OAS move the most because their usual slot — the third-to-last business day of the month — would otherwise fall around December 29 or 30, days when many banks are closing out the year. The CCB's usual slot near the 20th gets pulled forward to December 11, the earliest CCB date of any month in 2026, for the same reason. The Canada Disability Benefit and the Ontario Trillium Benefit already fall earlier in the month the rest of the year, so December needs little or no adjustment for them.
+
+### How much is actually landing
+
+These are the confirmed amounts behind each December payment:
+
+| Benefit | Amount | Source period |
+| --- | --- | --- |
+| CPP retirement pension (age 65) | $1,507.65/month at the top end; $858.34/month average | 2026 |
+| OAS (ages 65-74) | $762.50/month at the top end | Oct-Dec 2026 quarter |
+| OAS (ages 75+) | $838.75/month at the top end | Oct-Dec 2026 quarter |
+| CCB (child under 6) | $679.75/month at the top end ($8,157/year) | 2026-27 benefit year |
+| CCB (child aged 6-17) | $573.58/month at the top end ($6,883/year) | 2026-27 benefit year |
+| Canada Disability Benefit | $204.20/month at the top end | 2026-27 benefit year |
+
+CPP and OAS amounts depend on your own contribution history and age; most recipients get less than the maximum. OAS is reviewed every quarter against the Consumer Price Index, so the amount paid in the next quarter (January-March 2027) may be slightly higher — see our [OAS January 2027 increase](/blog/oas-increase-january-2027) coverage for the confirmed new figures.
+
+### One tax-year wrinkle worth knowing
+
+CPP and OAS are taxable income, and like all income they count in the calendar year they are actually deposited. Because this December's payment still lands on December 22, 2026, it counts as 2026 income exactly as it would on any other date this month — your T4A(P) and T4A(OAS) slips for the 2026 tax year will include it as usual. The Canada Child Benefit, Canada Disability Benefit and Ontario Trillium Benefit are all tax-free, so the earlier date changes nothing about how they're taxed either way — it only changes when the money shows up in your account.
+
+## What it means for your budget
+
+None of these are payroll changes — they land on top of whatever your paycheque already pays, and arriving a few days early can matter for timing bills around the holidays. If you want to see what your own paycheque keeps before any of these benefits are added, use the free [CanPay Insights take-home pay calculator](/) for your province or territory. For the 2027 versions of the amounts covered here, see [2027 Canada Child Benefit confirmed](/blog/canada-child-benefit-increase-2027) and [OAS rises for January 2027](/blog/oas-increase-january-2027).
+
+## Sources & disclaimer
+
+December 2026 payment dates for CPP, OAS, the Canada Disability Benefit and the Ontario Trillium Benefit are taken directly from the [Government of Canada's benefits payment calendar](https://www.canada.ca/en/services/benefits/calendar.html). The Canada Child Benefit's December 11, 2026 date, and the full list of 2026 CCB payment dates used for comparison, are taken from the [CRA's Canada Child Benefit payment-dates page](https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/payment-dates.html). CPP amounts are from the [Government of Canada's CPP payment amounts page](https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-benefit/amount.html); OAS amounts for the October-December 2026 quarter are from the [OAS payments page](https://www.canada.ca/en/services/benefits/publicpensions/cpp/old-age-security/payments.html). The Canada Disability Benefit maximum is from our earlier coverage of its [September 2026 changes](/blog/canada-disability-benefit-changes-september-2026), itself sourced to the program's regulations. Individual CPP and OAS amounts vary by contribution history, age and income; this is general information, not financial advice — confirm your own payment date and amount in your [My Service Canada Account](https://www.canada.ca/en/employment-social-development/services/my-account.html).
+`,
+  },
 ];
