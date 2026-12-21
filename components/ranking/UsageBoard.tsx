@@ -63,11 +63,13 @@ export default function UsageBoard({
           return (
             <li key={r.key} className={`-mx-2 flex break-inside-avoid items-baseline gap-3 rounded-lg px-2 py-1 text-sm text-ink ${you ? 'bg-pearl font-semibold' : ''}`}>
               <span className="w-5 shrink-0 text-right tabular-nums text-mute">{r.rank}</span>
-              <span className="min-w-0 flex-1">
-                {r.label}
-                {you && (!visual ? youTag : <span className="sr-only">, your selection</span>)}
-              </span>
-              {r.sub && <span className={!visual ? 'text-xs font-normal tabular-nums text-mute' : 'sr-only lg:not-sr-only lg:text-xs lg:font-normal lg:tabular-nums lg:text-mute'}>{r.sub}</span>}
+              <div className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-3">
+                <span>
+                  {r.label}
+                  {you && (!visual ? youTag : <span className="sr-only">, your selection</span>)}
+                </span>
+                {r.sub && <span className={!visual ? 'text-xs font-normal tabular-nums text-mute' : 'sr-only lg:not-sr-only lg:text-xs lg:font-normal lg:tabular-nums lg:text-mute'}>{r.sub}</span>}
+              </div>
               <span className="shrink-0 font-semibold tabular-nums">{r.display}</span>
             </li>
           );
