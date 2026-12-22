@@ -31,6 +31,7 @@ CanPay Insights is an independent project based in Vancouver, Canada. All figure
 - [加拿大年薪十万到手多少](https://canpayinsights.ca/zh/100k-after-tax): $100,000 after tax in all 13 provinces and territories, in Chinese.
 - [BC 省工资扣税多少](https://canpayinsights.ca/zh/bc-payroll-tax): BC deductions by salary, in Chinese.
 - [新移民工资扣多少税](https://canpayinsights.ca/zh/newcomer-tax): how newcomers are taxed, first-year rules, in Chinese.
+- [2026 工资日历](https://canpayinsights.ca/zh/rankings/canada-2026): the first day of 2026 a $60,000 salary is clear of payroll deductions, in all 13 provinces and territories, in Chinese.
 
 
 ## Original, citable data articles

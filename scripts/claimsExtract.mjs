@@ -6,7 +6,7 @@
 export const CLAIM_PAGES = [
   '/', '/zh', '/privacy', '/fr/confidentialite', '/about', '/terms', '/refunds', '/widget', '/payroll-calculator',
   '/research/pay-calculator-behaviour', '/affiliate-disclosure', '/data', '/link-to-canpay',
-  '/contact', '/llms.txt', '/rankings/canada-2026',
+  '/contact', '/llms.txt', '/rankings/canada-2026', '/zh/rankings/canada-2026',
 ];
 
 const KW = new RegExp(

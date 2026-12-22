@@ -45,6 +45,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${BASE_URL}/zh/rankings/canada-2026`,
+      lastModified: new Date('2026-12-29'),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
       url: `${BASE_URL}/salary-to-hourly-calculator`,
       lastModified: ENGINE_DATE,
       changeFrequency: 'monthly',

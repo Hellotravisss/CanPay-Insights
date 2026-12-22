@@ -2193,9 +2193,9 @@
   },
   {
    "page": "/rankings/canada-2026",
-   "text": "Your pay range is not saved, sent or shared.",
+   "text": "Your pay range stays on this page: it is not saved or sent.",
    "backing": "manual",
-   "note": "Read 2026-12-22: RankingsExplorer.tsx keeps the pick in React state only; writeQuery sets p and c, onShare uses the default salary.",
+   "note": "Read 2026-12-22: RankingsExplorer.tsx keeps the pick in React state only; writeQuery sets p and c, onShare uses the default salary. PayCards.tsx draws the picture in the browser; audit:paycards fails if an own-range card prints pay. Checked in a browser: 0 of 34 requests carried the range.",
    "reviewed": "2026-12-22"
   },
   {

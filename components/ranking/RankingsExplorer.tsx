@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { HourDial, TakeHomeMap, WeekColumns } from './RankingVisuals';
 import UsageBoard from './UsageBoard';
+import PayCards from './PayCards';
+import { geoPlace } from '../../lib/geoPlace';
 import {
   BRACKETS, CALCULATOR_SLUG, DEFAULT_BRACKET, PROVINCES,
   buildBoards, cityOptions, findCity, findingParts, findingSentence, leadFinding, formatBracket, formatInt, formatMoney, formatPct,
@@ -15,7 +17,7 @@ import {
  * line), the other ranks, in-page nav and all boards. The first render uses only initialPlace so it matches
  * the server HTML; the URL query or the approximate location is applied after
  * mount. Place picks go in the address; the pay range never does, and it is
- * never sent, stored or shared.
+ * never sent or stored. The saved picture (PayCards) can use it, without printing it.
  */
 
 const MAIN_PATH = '/rankings/canada-2026';
@@ -85,29 +87,11 @@ export default function RankingsExplorer({
     if (hasInitial) return;
 
     const ctrl = new AbortController();
-    fetch('/api/geo', { signal: ctrl.signal })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((g: unknown) => {
-        if (touched.current || !g || typeof g !== 'object') return;
-        const { country, region, city: geoCity } = g as Record<string, unknown>;
-        if (country !== 'CA' || typeof region !== 'string') return;
-        const code = region.toUpperCase();
-        if (!isProvinceCode(code)) return;
-        let tz = '';
-        try {
-          tz = Intl.DateTimeFormat().resolvedOptions().timeZone ?? '';
-        } catch {
-          tz = '';
-        }
-        // Some providers place Albertans in Vancouver: trust the Alberta clock.
-        if (code === 'BC' && tz === 'America/Edmonton') {
-          setProvince('AB');
-          setCityLabel('');
-          setFromGeo(true);
-          return;
-        }
-        setProvince(code);
-        const c = typeof geoCity === 'string' ? findCity(cities, code, geoCity) : undefined;
+    geoPlace(ctrl.signal)
+      .then((g) => {
+        if (touched.current || !g) return;
+        setProvince(g.code);
+        const c = findCity(cities, g.code, g.city);
         setCityLabel(c ? c.label : '');
         setFromGeo(true);
       })
@@ -260,9 +244,12 @@ export default function RankingsExplorer({
           )}
           {place ? (
             <div className="mt-3 md:mt-5">
-              <button type="button" onClick={onShare} className={`${BUTTON_CLASS} w-full sm:w-auto`}>
-                {copied ? 'Link copied' : `Share ${place.name}`}
-              </button>
+              <div className="flex flex-wrap justify-center gap-3">
+                <a href="#my-card" className="btn-brand-3d inline-flex flex-1 items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold text-white no-underline sm:flex-none">Get my picture</a>
+                <button type="button" onClick={onShare} className={`${BUTTON_CLASS} flex-1 whitespace-nowrap sm:flex-none`}>
+                  {copied ? 'Link copied' : 'Share link'}
+                </button>
+              </div>
               <span aria-live="polite" className="sr-only">{copied ? 'Link copied' : ''}</span>
             </div>
           ) : (
@@ -300,7 +287,7 @@ export default function RankingsExplorer({
             </p>
           )}
           <p className="mt-2 text-xs text-mute">
-            Your pay range is not saved, sent or shared.
+            Your pay range stays on this page: it is not saved or sent.
             {fromGeo ? ' Place picked from your approximate location.' : ''}
           </p>
         </div>
@@ -309,6 +296,11 @@ export default function RankingsExplorer({
           {formatInt(usage.visits)} visits to our pay calculator, {longDate(usage.window.from).replace(/, \d+$/, '')} to {longDate(usage.window.to)}. These are calculator visitors, not all Canadians.{' '}
           <a href="#method" className="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">How we counted</a>
         </p>
+      </div>
+
+      <div className="mt-8 md:mt-12">
+        <PayCards lang="en" takeHome={takeHome} province={province} onProvince={onProvince} pay={pay} onPay={onPay} place={place} />
+        <p className="mt-3 text-sm text-mute"><a href="/zh/rankings/canada-2026" hrefLang="zh-Hans" lang="zh-Hans" className="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">中文版工资日历</a></p>
       </div>
 
       <div className="mx-auto max-w-4xl">

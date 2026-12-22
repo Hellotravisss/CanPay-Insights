@@ -15,7 +15,7 @@ const NAV: Record<Lang, { key: NavKey; href: string; label: string }[]> = {
     { key: 'calculator', href: '/', label: 'Calculator' },
     { key: 'guides', href: '/blog', label: 'Guides & news' },
     { key: 'compare', href: '/compare-provinces', label: 'Compare provinces' },
-    { key: 'rankings', href: '/rankings/canada-2026', label: 'Rankings' }, // English only, like the page
+    { key: 'rankings', href: '/rankings/canada-2026', label: 'Rankings' },
     { key: 'wages', href: '/wages', label: 'Wages' },
     { key: 'data', href: '/data', label: 'Open data' },
   ],
@@ -30,6 +30,7 @@ const NAV: Record<Lang, { key: NavKey; href: string; label: string }[]> = {
     { key: 'calculator', href: '/zh', label: '计算器' },
     { key: 'guides', href: '/blog', label: '指南与资讯' },
     { key: 'compare', href: '/compare-provinces', label: '各省对比' },
+    { key: 'rankings', href: '/zh/rankings/canada-2026', label: '工资日历' },
     { key: 'wages', href: '/wages', label: '行业工资' },
     { key: 'data', href: '/data', label: '开放数据' },
   ],

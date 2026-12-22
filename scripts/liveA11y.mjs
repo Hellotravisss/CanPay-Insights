@@ -18,7 +18,7 @@ const PAGES = [
   '/blog/minimum-wage-increases-october-2026', '/about', '/privacy', '/fr/confidentialite',
   '/terms', '/refunds', '/widget', '/payroll-calculator', '/salary-to-hourly-calculator', '/embed?province=QC&lang=fr', '/wages', '/wages/finance-wages-ontario',
   '/ontario-paycheck-calculator', '/cpp-ei-calculator', '/zh', '/data', '/link-to-canpay',
-  '/rankings/canada-2026', '/rankings/canada-2026/toronto',
+  '/rankings/canada-2026', '/rankings/canada-2026/toronto', '/zh/rankings/canada-2026',
 ];
 
 // Every article, not a sample (USAPay 2026-10-26: a CTA contrast bug sat on all six of
