@@ -1,4 +1,4 @@
-import { formatHour, formatInt, formatMoney, formatPct, type DayRow, type HourRow, type ProvinceCode, type TakeHomeTable } from '../../lib/usageRanking';
+import { formatHour, formatInt, formatPct, type DayRow, type HourRow, type ProvinceCode, type TakeHomeTable } from '../../lib/usageRanking';
 
 /**
  * The two boards that are pictures: take-home pay as a tile map of Canada and
@@ -43,13 +43,6 @@ export function TakeHomeMap({ table, selected }: { table: TakeHomeTable; selecte
           </div>
         );
       })}
-      <div className="col-span-5 col-start-1 row-start-3 self-center pr-4">
-        <div className="h-2 rounded-full" style={{ background: `linear-gradient(90deg, ${grey(0)}, ${grey(1)})` }} />
-        <div className="mt-1.5 flex justify-between text-xs tabular-nums text-mute">
-          <span>{formatMoney(lo)}</span>
-          <span>{formatMoney(hi)}</span>
-        </div>
-      </div>
     </div>
   );
 }
@@ -75,14 +68,14 @@ export function HourDial({ hours, peakHour }: { hours: HourRow[]; peakHour: numb
   if (!max || !peak) return null;
   const label = 'fill-mute text-[12.5px]';
   return (
-    <figure>
+    <div>
       <svg viewBox="0 0 320 320" aria-hidden="true" className="mx-auto block h-auto w-full max-w-[20rem]">
         <circle cx={C} cy={C} r={R1} fill="none" stroke="#E3E3EA" />
         {hours.map((h) => (
           <path
             key={h.hour}
             d={wedge(h.hour, R0 + (R1 - R0) * (h.n / max))}
-            fill={h.hour === peakHour ? RED : h.hour >= 6 && h.hour < 18 ? '#A2A6B0' : '#535866'}
+            fill={h.hour === peakHour ? RED : '#A2A6B0'}
           />
         ))}
         <text x={C} y={22} textAnchor="middle" className={label}>{formatHour(0)}</text>
@@ -90,15 +83,14 @@ export function HourDial({ hours, peakHour }: { hours: HourRow[]; peakHour: numb
         <text transform={`translate(298 ${C}) rotate(90)`} textAnchor="middle" className={label}>{formatHour(6)}</text>
         <text transform={`translate(22 ${C}) rotate(-90)`} textAnchor="middle" className={label}>{formatHour(18)}</text>
         <text x={C} y={C + 4} textAnchor="middle" className="fill-ink font-display text-[27px] font-semibold">{formatHour(peakHour)}</text>
-        <text x={C} y={C + 24} textAnchor="middle" className={label}>{formatInt(peak.n)} visits</text>
+        <text x={C} y={C + 24} textAnchor="middle" className={label}>busiest hour</text>
       </svg>
-      <figcaption className="mt-2 text-center text-xs text-mute [text-wrap:balance]">Visits by start hour, local time. Lighter bars are 6 a.m. to 6 p.m.</figcaption>
       <ul className="sr-only">
         {hours.map((h) => (
           <li key={h.hour}>{formatHour(h.hour)}: {formatInt(h.n)} visits</li>
         ))}
       </ul>
-    </figure>
+    </div>
   );
 }
 
