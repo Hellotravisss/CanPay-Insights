@@ -343,7 +343,7 @@ const en: Dict = {
   'rep.lifetimeRoom': 'Lifetime Room Available',
   'rep.tfsaNote': 'All investment growth in TFSA is completely tax-free. Ideal for emergency funds or long-term growth.',
   'rep.checklist': 'Your Action Checklist',
-  'rep.openRRSP': 'Open an RRSP account at Wealthsimple or TD Bank',
+  'rep.openRRSP': 'Open an RRSP account at a bank or brokerage',
   'rep.fileTaxes': 'File your Canadian taxes before April 30 to avoid any penalties',
   'rep.claimReceipts': 'Claim all RRSP contribution receipts (T4RSP)',
   'rep.filingTips': 'Tax Filing Tips',
@@ -382,15 +382,13 @@ const en: Dict = {
   'rep.topupBeforePre': 'Top up ',
   'rep.topupBeforePost': ' more RRSP before March 1 deadline',
   'rep.autosavePre': 'Set up ',
-  'rep.autosavePost': ' auto-savings at Wealthsimple',
+  'rep.autosavePost': ' auto-savings',
   'rep.investPre': 'Invest ',
   'rep.investPost': ' in TFSA for tax-free growth',
-  'rep.wsCta': 'Open your RRSP at Wealthsimple →',
   'opt.runAnalysis': 'Generate Deep Tax Analysis →',
   'opt.think1': 'Analyzing your tax profile…',
   'opt.think2': 'Checking RRSP contribution room…',
   'opt.think3': 'Optimizing bracket strategy…',
-  'rep.wsDisclosure': 'paid referral link',
 };
 
 const zh: Dict = {
@@ -714,7 +712,7 @@ const zh: Dict = {
   'rep.lifetimeRoom': '终身可用额度',
   'rep.tfsaNote': 'TFSA 内的全部投资增值完全免税。适合应急基金或长期增值。',
   'rep.checklist': '你的行动清单',
-  'rep.openRRSP': '在 Wealthsimple 或 TD 银行开设 RRSP 账户',
+  'rep.openRRSP': '在银行或券商开设 RRSP 账户',
   'rep.fileTaxes': '在 4 月 30 日前报税以免罚款',
   'rep.claimReceipts': '申报所有 RRSP 供款收据（T4RSP）',
   'rep.filingTips': '报税提示',
@@ -752,16 +750,14 @@ const zh: Dict = {
   'rep.setupDepositPre': '设置每两周自动存入 ',
   'rep.topupBeforePre': '在 3 月 1 日截止前再补 ',
   'rep.topupBeforePost': ' RRSP',
-  'rep.autosavePre': '在 Wealthsimple 设置 ',
+  'rep.autosavePre': '设置 ',
   'rep.autosavePost': ' 自动储蓄',
   'rep.investPre': '向 TFSA 投入 ',
   'rep.investPost': ' 以获得免税增值',
-  'rep.wsCta': '去 Wealthsimple 开设 RRSP →',
   'opt.runAnalysis': '生成深度税务分析 →',
   'opt.think1': '正在分析你的税务档案…',
   'opt.think2': '正在检查 RRSP 供款空间…',
   'opt.think3': '正在优化税级策略…',
-  'rep.wsDisclosure': '付费推荐链接',
 };
 
 const fr: Dict = {
@@ -1085,7 +1081,7 @@ const fr: Dict = {
   'rep.lifetimeRoom': 'Plafond cumulatif disponible',
   'rep.tfsaNote': 'Toute la croissance des placements dans le CELI est libre d\'impôt. Idéal pour un fonds d\'urgence ou la croissance à long terme.',
   'rep.checklist': 'Votre liste d\'actions',
-  'rep.openRRSP': 'Ouvrez un compte REER chez Wealthsimple ou TD',
+  'rep.openRRSP': 'Ouvrez un compte REER dans une banque ou chez un courtier',
   'rep.fileTaxes': 'Produisez votre déclaration avant le 30 avril pour éviter les pénalités',
   'rep.claimReceipts': 'Réclamez tous les reçus de cotisation REER (T4RSP)',
   'rep.filingTips': 'Conseils de déclaration',
@@ -1124,15 +1120,13 @@ const fr: Dict = {
   'rep.topupBeforePre': 'Ajoutez ',
   'rep.topupBeforePost': ' au REER avant le 1er mars',
   'rep.autosavePre': 'Configurez ',
-  'rep.autosavePost': " d'épargne automatique chez Wealthsimple",
+  'rep.autosavePost': " d'épargne automatique",
   'rep.investPre': 'Investissez ',
   'rep.investPost': ' dans le CELI pour une croissance libre d\'impôt',
-  'rep.wsCta': 'Ouvrez votre REER chez Wealthsimple →',
   'opt.runAnalysis': "Générer l'analyse fiscale approfondie →",
   'opt.think1': 'Analyse de votre profil fiscal…',
   'opt.think2': "Vérification de l'espace REER…",
   'opt.think3': 'Optimisation de la stratégie fiscale…',
-  'rep.wsDisclosure': 'lien de parrainage rémunéré',
 };
 
 import { main as pa } from './translations/pa';

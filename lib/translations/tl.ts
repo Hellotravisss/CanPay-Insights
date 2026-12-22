@@ -296,7 +296,7 @@ export const main: Record<string, string> = {
   'rep.lifetimeRoom': 'Available na Lifetime Room',
   'rep.tfsaNote': 'Buong tax-free ang lahat ng investment growth sa TFSA. Ideal para sa emergency fund o pangmatagalang paglago.',
   'rep.checklist': 'Action Checklist Mo',
-  'rep.openRRSP': 'Magbukas ng RRSP account sa Wealthsimple o TD Bank',
+  'rep.openRRSP': 'Magbukas ng RRSP account sa bangko o brokerage',
   'rep.fileTaxes': 'I-file ang Canadian taxes mo bago mag-April 30 para maiwasan ang penalties',
   'rep.claimReceipts': 'I-claim lahat ng RRSP contribution receipts (T4RSP)',
   'rep.filingTips': 'Tips sa Pag-file ng Buwis',
@@ -335,15 +335,13 @@ export const main: Record<string, string> = {
   'rep.topupBeforePre': 'Dagdagan ng ',
   'rep.topupBeforePost': ' pang RRSP bago ang March 1 deadline',
   'rep.autosavePre': 'Mag-set up ng ',
-  'rep.autosavePost': ' auto-savings sa Wealthsimple',
+  'rep.autosavePost': ' auto-savings',
   'rep.investPre': 'Mag-invest ng ',
   'rep.investPost': ' sa TFSA para sa tax-free growth',
-  'rep.wsCta': 'Buksan ang RRSP mo sa Wealthsimple →',
   'opt.runAnalysis': 'Gumawa ng Deep Tax Analysis →',
   'opt.think1': 'Sinusuri ang tax profile mo…',
   'opt.think2': 'Chine-check ang RRSP contribution room…',
   'opt.think3': 'Ino-optimize ang bracket strategy…',
-  'rep.wsDisclosure': 'paid referral link',
 };
 
 export const embed: Record<string, string> = {

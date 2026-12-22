@@ -1,7 +1,5 @@
 'use client';
 import { getPartner } from '../lib/partners';
-import { recordCalcEvent, type ProductInterest } from '../lib/telemetry';
-import type { CalculationMode } from '../types';
 
 /**
  * Renders one commercial slot, or nothing at all.
@@ -10,29 +8,9 @@ import type { CalculationMode } from '../types';
  * link, or we are outside its season, this component emits no markup — no empty
  * box, no placeholder. A reader should never see a slot advertising that a slot
  * exists.
- *
- * With `track`, a click is recorded as a product-interest event in the same
- * anonymous, bucketed stream every calculation goes into — which partner slot,
- * on which mode/province/income bracket. It is the only way "does anyone click
- * this" can ever be answered with a number instead of a guess: the referral
- * link sat on the site for months with no way of knowing.
  */
-// The results page is in ten languages; this slot was English in all of them
-// (2026-10-26). Translated copy per partner, plus the disclosure; anything not
-// listed falls back to the English in lib/partners.ts.
-const COPY: Record<string, Record<string, { label: string; blurb: string }>> = {
-  'wealthsimple-invest': {
-    fr: { label: 'Ouvrir un REER avec Wealthsimple', blurb: 'Les cotisations au REER réduisent l’impôt à payer — voici où en ouvrir un.' },
-    zh: { label: '在 Wealthsimple 开设 RRSP', blurb: 'RRSP 供款能减少你要交的税 —— 可以从这里开户。' },
-    es: { label: 'Abrir un RRSP con Wealthsimple', blurb: 'Los aportes al RRSP reducen los impuestos que pagas: aquí puedes abrir uno.' },
-    ko: { label: 'Wealthsimple에서 RRSP 개설하기', blurb: 'RRSP 납입금은 내야 할 세금을 줄여 줍니다. 여기에서 시작할 수 있습니다.' },
-    hi: { label: 'Wealthsimple के साथ RRSP खोलें', blurb: 'RRSP योगदान से आपका देय टैक्स घटता है — यहाँ से शुरू करें।' },
-    pa: { label: 'Wealthsimple ਨਾਲ RRSP ਖੋਲ੍ਹੋ', blurb: 'RRSP ਯੋਗਦਾਨ ਤੁਹਾਡਾ ਬਣਦਾ ਟੈਕਸ ਘਟਾਉਂਦੇ ਹਨ — ਇੱਥੋਂ ਸ਼ੁਰੂ ਕਰੋ।' },
-    tl: { label: 'Magbukas ng RRSP sa Wealthsimple', blurb: 'Binabawasan ng kontribusyon sa RRSP ang buwis na babayaran mo — dito ka puwedeng magsimula.' },
-    uk: { label: 'Відкрити RRSP у Wealthsimple', blurb: 'Внески в RRSP зменшують податок, який ви сплачуєте, — почати можна тут.' },
-    vi: { label: 'Mở RRSP với Wealthsimple', blurb: 'Đóng góp RRSP giúp giảm số thuế bạn phải nộp — bạn có thể bắt đầu tại đây.' },
-  },
-};
+// The disclosure in the site's ten languages; the partner copy itself is the
+// English in lib/partners.ts.
 const DISCLOSURE: Record<string, { text: string; how: string }> = {
   en: { text: 'Paid referral link — we may earn a commission at no cost to you. It never affects our numbers.', how: 'How this works' },
   fr: { text: 'Lien de parrainage rémunéré — nous pouvons toucher une commission, sans frais pour vous. Cela n’influence jamais nos chiffres.', how: 'Comment ça marche' },
@@ -46,30 +24,21 @@ const DISCLOSURE: Record<string, { text: string; how: string }> = {
   vi: { text: 'Liên kết giới thiệu có trả phí — chúng tôi có thể nhận hoa hồng mà bạn không mất thêm chi phí. Điều này không bao giờ ảnh hưởng đến các con số của chúng tôi.', how: 'Cách hoạt động' },
 };
 
-export type PartnerTrack = { mode: CalculationMode; province: string; annualIncome: number; lang: string };
-
-export default function PartnerSlot({ id, track }: { id: string; track?: PartnerTrack }) {
+export default function PartnerSlot({ id, lang = 'en' }: { id: string; lang?: string }) {
   const p = getPartner(id);
   if (!p) return null;
-  const lang = track?.lang ?? 'en';
-  const copy = COPY[id]?.[lang] ?? { label: p.label, blurb: p.blurb };
   const disc = DISCLOSURE[lang] ?? DISCLOSURE.en;
-  const interest = (id === 'wealthsimple-invest' ? 'wealthsimple-invest' : null) as ProductInterest | null;
-  const onClick = () => {
-    if (track && interest) recordCalcEvent({ ...track, productInterest: interest });
-  };
 
   return (
     <aside className="mt-8 rounded-2xl border border-line bg-white p-5">
-      <p className="text-sm leading-6 text-ink-3">{copy.blurb}</p>
+      <p className="text-sm leading-6 text-ink-3">{p.blurb}</p>
       <a
         href={p.url}
         target="_blank"
         rel={p.paid ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
-        onClick={onClick}
         className="mt-3 inline-block rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-white no-underline hover:bg-ink-2"
       >
-        {copy.label} →
+        {p.label} →
       </a>
       {p.paid && (
         <p className="mt-2 text-[11px] text-mute">

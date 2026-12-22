@@ -296,7 +296,7 @@ export const main: Record<string, string> = {
   'rep.lifetimeRoom': 'Espacio disponible de por vida',
   'rep.tfsaNote': 'Todo el crecimiento de inversión en el TFSA está completamente libre de impuestos. Ideal para fondos de emergencia o crecimiento a largo plazo.',
   'rep.checklist': 'Tu lista de acciones',
-  'rep.openRRSP': 'Abre una cuenta RRSP en Wealthsimple o TD Bank',
+  'rep.openRRSP': 'Abre una cuenta RRSP en un banco o una casa de bolsa',
   'rep.fileTaxes': 'Presenta tus impuestos canadienses antes del 30 de abril para evitar multas',
   'rep.claimReceipts': 'Reclama todos los recibos de aportación al RRSP (T4RSP)',
   'rep.filingTips': 'Consejos para presentar impuestos',
@@ -335,15 +335,13 @@ export const main: Record<string, string> = {
   'rep.topupBeforePre': 'Completa ',
   'rep.topupBeforePost': ' más de RRSP antes de la fecha límite del 1 de marzo',
   'rep.autosavePre': 'Configura ',
-  'rep.autosavePost': ' de ahorro automático en Wealthsimple',
+  'rep.autosavePost': ' de ahorro automático',
   'rep.investPre': 'Invierte ',
   'rep.investPost': ' en TFSA para crecimiento libre de impuestos',
-  'rep.wsCta': 'Abre tu RRSP en Wealthsimple →',
   'opt.runAnalysis': 'Generar análisis fiscal profundo →',
   'opt.think1': 'Analizando tu perfil fiscal…',
   'opt.think2': 'Verificando espacio de aportación al RRSP…',
   'opt.think3': 'Optimizando estrategia de tramos…',
-  'rep.wsDisclosure': 'enlace de referido pagado',
 };
 
 export const embed: Record<string, string> = {

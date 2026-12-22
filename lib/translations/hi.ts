@@ -296,7 +296,7 @@ export const main: Record<string, string> = {
   'rep.lifetimeRoom': 'लाइफटाइम उपलब्ध जगह',
   'rep.tfsaNote': 'TFSA में सारी निवेश वृद्धि पूरी तरह टैक्स-फ्री है। इमरजेंसी फंड या लॉन्ग-टर्म ग्रोथ के लिए आदर्श।',
   'rep.checklist': 'आपकी एक्शन चेकलिस्ट',
-  'rep.openRRSP': 'Wealthsimple या TD बैंक में RRSP अकाउंट खोलें',
+  'rep.openRRSP': 'किसी बैंक या ब्रोकरेज में RRSP अकाउंट खोलें',
   'rep.fileTaxes': 'किसी भी जुर्माने से बचने के लिए 30 अप्रैल से पहले अपना कनाडाई टैक्स फाइल करें',
   'rep.claimReceipts': 'सभी RRSP योगदान रसीदें (T4RSP) क्लेम करें',
   'rep.filingTips': 'टैक्स फाइलिंग टिप्स',
@@ -334,16 +334,14 @@ export const main: Record<string, string> = {
   'rep.setupDepositPre': 'हर 2 हफ्ते में ऑटो-डिपॉज़िट सेट करें ',
   'rep.topupBeforePre': '1 मार्च की डेडलाइन से पहले भरें ',
   'rep.topupBeforePost': ' अतिरिक्त RRSP',
-  'rep.autosavePre': 'Wealthsimple में सेट करें ',
+  'rep.autosavePre': 'सेट करें ',
   'rep.autosavePost': ' ऑटो-सेविंग',
   'rep.investPre': 'निवेश करें ',
   'rep.investPost': ' TFSA में टैक्स-फ्री ग्रोथ के लिए',
-  'rep.wsCta': 'Wealthsimple पर अपना RRSP खोलें →',
   'opt.runAnalysis': 'गहरा टैक्स विश्लेषण बनाएं →',
   'opt.think1': 'आपकी टैक्स प्रोफाइल का विश्लेषण हो रहा है…',
   'opt.think2': 'RRSP योगदान की जगह चेक हो रही है…',
   'opt.think3': 'ब्रैकेट रणनीति ऑप्टिमाइज़ हो रही है…',
-  'rep.wsDisclosure': 'पेड रेफरल लिंक',
 };
 
 export const embed: Record<string, string> = {

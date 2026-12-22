@@ -146,7 +146,7 @@ Keep records of:
 **Step 5: Choose How to File**
 
 Options for newcomers:
-- **Certified tax software:** Simple and guided (e.g., TurboTax, Wealthsimple Tax)
+- **Certified tax software:** Simple and guided (choose one from the CRA's certified list)
 - **Volunteer tax clinics:** Free help if your income is modest
 - **Professional accountant:** Recommended if your situation is complex
 
