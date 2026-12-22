@@ -1424,7 +1424,7 @@ Your advice MUST be tailored to their current situation:
 1. Do NOT just tell them to contribute the raw recommended amount $${rrsp.recommendedAmount.toLocaleString()}. 
 2. Instead, congratulate them on capturing $${annualEmployerMatchActual.toLocaleString()} in FREE matching funds from their employer! That is an incredible and highly smart financial decision.
 3. Tell them exactly how much they still need to contribute as a voluntary personal top-up (which is exactly $${remainingRRSPOptimum.toLocaleString()} -- calculated as Recommended $${rrsp.recommendedAmount.toLocaleString()} minus their current personal contribution $${annualRRSPActual.toLocaleString()}).
-4. Give them concrete, specific, and simple advice on how to do this: e.g., opening a personal RRSP/TFSA/FHSA account with a modern Canadian financial institution like Wealthsimple (highly recommended for beginners, extremely low fees and ad-free), Questrade, or one of Canada's Big Five Banks (TD, RBC, BMO, CIBC, Scotiabank), and setting up automated bi-weekly deposits of $${biweeklyTopUp.toLocaleString()} or making a lump-sum deposit before the March tax deadline.
+4. Give them concrete, specific, and simple advice on how to do this: e.g., opening a personal RRSP/TFSA/FHSA account at a bank or brokerage (do not name or recommend a specific company), and setting up automated bi-weekly deposits of $${biweeklyTopUp.toLocaleString()} or making a lump-sum deposit before the March tax deadline.
 5. Keep explanations extremadamente easy to understand. Most people do not understand finance. Use simple analogies and direct instructions.
 
 ## Please provide the following:
@@ -1444,10 +1444,10 @@ Your advice MUST be tailored to their current situation:
    - How to combine with RRSP for maximum benefit.
 
 4. **Specific Action Steps** (bullet points)
-   - Step 1: Open Accounts. (Suggest where to open, e.g. Wealthsimple for simple zero-commission automated investing, or major banks).
+   - Step 1: Open Accounts. (A bank or a brokerage; do not name a specific company).
    - Step 2: Contribute Amounts. (Specify contributing the voluntary top-up of **$${remainingRRSPOptimum.toLocaleString()}** to RRSP, $${tfsa.recommendedAmount.toLocaleString()} to TFSA, and $${fhsa.recommendedAmount.toLocaleString()} to FHSA).
    - Step 3: When to Contribute. (Either bi-weekly automated savings of **$${biweeklyTopUp.toLocaleString()}** or a lump sum before the March deadline).
-   - Step 4: How to File Taxes. (Gather tax slips, use software like Wealthsimple Tax or TurboTax, and report RRSP deduction).
+   - Step 4: How to File Taxes. (Gather tax slips, use CRA-certified tax software, and report RRSP deduction).
 
 5. **Common Pitfall Warnings** (2-3 points)
    - RRSP over-contribution penalties

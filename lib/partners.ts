@@ -43,15 +43,6 @@ const TAX_SEASON = [2, 3, 4];
 
 export const PARTNERS: Partner[] = [
   {
-    id: 'wealthsimple-tax',
-    label: 'File with Wealthsimple Tax',
-    blurb: 'Pay-what-you-want Canadian tax filing, including RRSP and T4 imports.',
-    // Awaiting the referral/affiliate link — see docs/monetization.md.
-    url: env('NEXT_PUBLIC_WS_TAX_URL'),
-    paid: true,
-    months: TAX_SEASON,
-  },
-  {
     id: 'turbotax-ca',
     label: 'File with TurboTax Canada',
     blurb: 'Guided filing with a free tier for simple returns.',
