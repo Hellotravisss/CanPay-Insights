@@ -25,16 +25,12 @@ interface Props {
   onReportOpen?: () => void;
 }
 
-// Personal invite link — swap to the Wealthsimple Affiliate Program URL once approved
-// (same constant as in src/content/components/ArticleView.tsx).
 /**
  * Employment income for the year: cash pay plus RSUs vesting. RRSP room (18% of earned
  * income), the marginal rate and the refund all depend on it; grossPayAnnual alone left the
  * shares out and understated all three for anyone with RSUs (fixed 2026-11-25).
  */
 const employmentIncome = (r: CalculationResult) => r.grossPayAnnual + (r.equityAnnual ?? 0);
-
-const WEALTHSIMPLE_REFERRAL_URL = 'https://www.wealthsimple.com/invite/KGAAWL';
 
 
 // Detect mobile devices
@@ -501,17 +497,7 @@ const GeminiAdvisor: React.FC<Props> = ({ results, inputs, onReportOpen }) => {
               <>
                 <li className="flex items-start gap-2.5">
                   <Icon name="checkbox" tone="red" size={16} className="mt-0.5" />
-                  <span>
-                    {t('rep.openRRSP')}{' — '}
-                    <a
-                      href={WEALTHSIMPLE_REFERRAL_URL}
-                      target="_blank"
-                      rel="sponsored noopener noreferrer"
-                      className="font-semibold text-red-700 underline underline-offset-2 hover:text-red-800"
-                    >
-                      {t('rep.wsCta')}
-                    </a>
-                  </span>
+                  <span>{t('rep.openRRSP')}</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Icon name="checkbox" tone="red" size={16} className="mt-0.5" />

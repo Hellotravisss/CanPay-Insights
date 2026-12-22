@@ -43,13 +43,6 @@ const TAX_SEASON = [2, 3, 4];
 
 export const PARTNERS: Partner[] = [
   {
-    id: 'wealthsimple-invest',
-    label: 'Open an RRSP with Wealthsimple',
-    blurb: 'RRSP contributions cut the tax you owe — this is where to start one.',
-    url: env('NEXT_PUBLIC_WS_INVEST_URL') || 'https://www.wealthsimple.com/invite/KGAAWL',
-    paid: true,
-  },
-  {
     id: 'wealthsimple-tax',
     label: 'File with Wealthsimple Tax',
     blurb: 'Pay-what-you-want Canadian tax filing, including RRSP and T4 imports.',

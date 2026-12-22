@@ -25,7 +25,6 @@ import IndustryComparison from './components/IndustryComparison';
 import ExpectationPrompt from './components/ExpectationPrompt';
 import NeighbourhoodPrompt from './components/NeighbourhoodPrompt';
 import FakeDoors from './components/FakeDoors';
-import PartnerSlot from './components/PartnerSlot';
 import AppSlot from './components/AppSlot';
 import ShareReward from './components/ShareReward';
 import CapTimeline from './components/CapTimeline';
@@ -624,15 +623,6 @@ const App: React.FC = () => {
                 
                 <ResultsSection results={results} provinceName={currentProvince} />
                 
-                {/* The RRSP referral, directly under the line that just said what an RRSP saves. */}
-                
-                <PartnerSlot
-                
-                  id="wealthsimple-invest"
-                
-                  track={{ mode, province: currentProvince, annualIncome: results.grossPayAnnual, lang }}
-                
-                />
                 {/* Immediately under the figure: the reaction is the data, and
                     it evaporates the moment the reader scrolls on. */}
                 {/* Above the ceilings, real paycheques jump mid-year when

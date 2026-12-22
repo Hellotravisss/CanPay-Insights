@@ -22,7 +22,6 @@ Design rules that do not bend:
 
 | Slot | Where | Status |
 |---|---|---|
-| Wealthsimple RRSP referral | Deep tax report, when RRSP contributions are zero | Live, personal invite link |
 | Job searches at this salary | Every `$X-after-tax-<province>` page | Live as plain links — **earns nothing yet** |
 
 The job links are deliberately live before they earn anything: someone checking
@@ -41,7 +40,7 @@ months**, so it must be configured before February.
 
 | Env var | Programme | Where to apply |
 |---|---|---|
-| `NEXT_PUBLIC_WS_TAX_URL` | Wealthsimple Tax referral | wealthsimple.com, same account as the invite link already in use |
+| `NEXT_PUBLIC_WS_TAX_URL` | Wealthsimple Tax referral | wealthsimple.com, needs its own approved link; the personal invite link was removed 2026-12-22 |
 | `NEXT_PUBLIC_TURBOTAX_URL` | TurboTax Canada affiliate | Impact (impact.com) — Intuit Canada programme |
 
 ### 2. Job feeds — monetizes the salary pages

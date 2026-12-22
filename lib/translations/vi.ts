@@ -338,12 +338,10 @@ export const main: Record<string, string> = {
   'rep.autosavePost': ' tại Wealthsimple',
   'rep.investPre': 'Đầu tư ',
   'rep.investPost': ' vào TFSA để tăng trưởng miễn thuế',
-  'rep.wsCta': 'Mở RRSP của bạn tại Wealthsimple →',
   'opt.runAnalysis': 'Tạo Phân Tích Thuế Chuyên Sâu →',
   'opt.think1': 'Đang phân tích hồ sơ thuế của bạn…',
   'opt.think2': 'Đang kiểm tra hạn mức đóng góp RRSP…',
   'opt.think3': 'Đang tối ưu hóa chiến lược bậc thuế…',
-  'rep.wsDisclosure': 'liên kết giới thiệu có trả phí',
 };
 
 export const embed: Record<string, string> = {

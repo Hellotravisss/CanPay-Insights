@@ -338,12 +338,10 @@ export const main: Record<string, string> = {
   'rep.autosavePost': ' автозаощаджень у Wealthsimple',
   'rep.investPre': 'Інвестуйте ',
   'rep.investPost': ' у TFSA для безподаткового зростання',
-  'rep.wsCta': 'Відкрийте свій RRSP у Wealthsimple →',
   'opt.runAnalysis': 'Створити глибокий податковий аналіз →',
   'opt.think1': 'Аналізуємо ваш податковий профіль…',
   'opt.think2': 'Перевіряємо залишок ліміту внесків RRSP…',
   'opt.think3': 'Оптимізуємо стратегію податкових категорій…',
-  'rep.wsDisclosure': 'платне реферальне посилання',
 };
 
 export const embed: Record<string, string> = {

@@ -1052,10 +1052,10 @@
   },
   {
    "page": "/about",
-   "text": "We sometimes include a clearly labelled referral link (such as Wealthsimple) and may earn a sign-up bonus, but it never affects our numbers or what we recommend — see our affiliate disclosure.",
+   "text": "We have no paid referral links on the site; if that changes, our affiliate disclosure will say so.",
    "backing": "manual",
-   "note": "The engine takes no referral input; referral links are rendered separately from results (components/PartnerSlot.tsx).",
-   "reviewed": "2026-09-25"
+   "note": "Checked on 2026-12-22: the personal Wealthsimple invite link was removed from all four places; every PARTNERS entry in lib/partners.ts has an empty url and no publisher id is set, so nothing paid renders.",
+   "reviewed": "2026-12-22"
   },
   {
    "page": "/about",
@@ -1491,10 +1491,17 @@
   },
   {
    "page": "/affiliate-disclosure",
-   "text": "When you click one of these clearly labelled links and then open an account, CanPay Insights may receive a sign-up bonus or referral fee, at no additional cost to you.",
+   "text": "There are no paid referral links on the site right now.",
    "backing": "manual",
-   "note": "The engine takes no referral input; referral links are rendered separately from results (components/PartnerSlot.tsx).",
-   "reviewed": "2026-09-25"
+   "note": "Checked on 2026-12-22: the personal Wealthsimple invite link was removed from all four places; every PARTNERS entry in lib/partners.ts has an empty url and no publisher id is set, so nothing paid renders.",
+   "reviewed": "2026-12-22"
+  },
+  {
+   "page": "/affiliate-disclosure",
+   "text": "It will never cost you extra.",
+   "backing": "manual",
+   "note": "A commitment about any future referral link: the reader pays the partner's normal price.",
+   "reviewed": "2026-12-22"
   },
   {
    "page": "/affiliate-disclosure",
