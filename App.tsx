@@ -507,7 +507,8 @@ const App: React.FC = () => {
             <div className="mx-auto w-full max-w-6xl">
               {/* Home (Travis picked 2026-11-24 from two rounds of mock-ups): desktop = mock-up A, title + the three
                   choices left and the logo in its echo rings right; phone = mock-up E, a red banknote-wave panel with
-                  the logo and the title, the choices below. Only the title and the three choices; no figures. */}
+                  the logo and the title, the choices below. Only the title and the three choices; no figures.
+                  2026-12-29: one text link to the pay rankings under the choices (agreed with Travis for the launch). */}
               <section className="-mx-4 -mt-5 pb-10 md:-mt-8 lg:mx-0 lg:mt-0 lg:grid lg:min-h-[34rem] lg:grid-cols-2 lg:items-center lg:gap-10 lg:pb-14 lg:pt-6">
                 <div
                   className="relative overflow-hidden px-4 pb-7 pt-6 text-white lg:hidden"
@@ -523,6 +524,11 @@ const App: React.FC = () => {
                   </h1>
                   <div className="lg:max-w-[26rem]">
                     <ModeSelector onModeSelect={handleModeSelect} />
+                    {lang === 'en' && (
+                      <a href="/rankings/canada-2026" className="mt-5 inline-block text-sm font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">
+                        See how your pay ranks in 2026
+                      </a>
+                    )}
                   </div>
                   <div className="mt-6">
                     <SisterSiteCard />

@@ -27,7 +27,7 @@ export default function CanadaRankingPage({ place }: { place?: Place }) {
 
   return (
     <div className="min-h-screen bg-pearl">
-      <SiteHeader lang="en" />
+      <SiteHeader lang="en" current="rankings" />
       <main className="mx-auto max-w-5xl px-4" role="main">
         <article>
           <RankingsExplorer usage={usage} takeHome={takeHome} initialPlace={initialPlace} />

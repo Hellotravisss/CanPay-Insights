@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${place.name}: How Pay Stacks Up in 2026`,
     description,
     alternates: { canonical: MAIN_URL },
-    robots: { index: false, follow: true },
+    robots: { index: false, follow: true }, // share targets: the main page is the one to index
     openGraph: {
       title: headline,
       description,

@@ -8,13 +8,14 @@ import React from 'react';
  * Server-renderable: plain links, and the phone menu is a <details> element, so it works without JS.
  */
 type Lang = 'en' | 'fr' | 'zh';
-export type NavKey = 'calculator' | 'guides' | 'compare' | 'wages' | 'data';
+export type NavKey = 'calculator' | 'guides' | 'compare' | 'rankings' | 'wages' | 'data';
 
 const NAV: Record<Lang, { key: NavKey; href: string; label: string }[]> = {
   en: [
     { key: 'calculator', href: '/', label: 'Calculator' },
     { key: 'guides', href: '/blog', label: 'Guides & news' },
     { key: 'compare', href: '/compare-provinces', label: 'Compare provinces' },
+    { key: 'rankings', href: '/rankings/canada-2026', label: 'Rankings' }, // English only, like the page
     { key: 'wages', href: '/wages', label: 'Wages' },
     { key: 'data', href: '/data', label: 'Open data' },
   ],
@@ -63,13 +64,13 @@ export default function SiteHeader({ lang = 'en', current, extra, onHome }: {
           <Wordmark />
         </a>
 
-        <nav aria-label="Site" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Site" className="hidden items-center gap-1 lg:flex">
           {nav.map((n) => (
             <a
               key={n.key}
               href={n.href}
               aria-current={current === n.key ? 'page' : undefined}
-              className={`rounded-lg px-3 py-2 text-sm font-medium no-underline transition-colors ${
+              className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium no-underline transition-colors ${
                 current === n.key ? 'bg-white text-ink shadow-[inset_0_0_0_1px_#E3E3EA]' : 'text-mute hover:text-ink'
               }`}
             >
@@ -78,8 +79,8 @@ export default function SiteHeader({ lang = 'en', current, extra, onHome }: {
           ))}
         </nav>
 
-        {extra && <div className="ml-auto flex shrink-0 items-center gap-1.5 md:ml-2 md:gap-2">{extra}</div>}
-        <div className="flex items-center gap-2 md:hidden">
+        {extra && <div className="ml-auto flex shrink-0 items-center gap-1.5 md:gap-2 lg:ml-2">{extra}</div>}
+        <div className="flex items-center gap-2 lg:hidden">
           {current !== 'calculator' && (
             <a href={cta.href} className="btn-brand-3d rounded-lg px-3.5 py-2 text-sm font-semibold text-white no-underline">
               {cta.label}

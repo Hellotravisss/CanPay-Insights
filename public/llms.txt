@@ -24,6 +24,7 @@ CanPay Insights is an independent project based in Vancouver, Canada. All figure
 ## Open data and research
 - [Open dataset: 2026 take-home pay, 13 provinces & territories](https://canpayinsights.ca/data): 455 rows, CSV + JSON, CC BY 4.0; engine checked against the CRA T4032 tables (10,260 rows) before every release.
 - [How people use a pay number (live research)](https://canpayinsights.ca/research/pay-calculator-behaviour): what anonymous calculations show about pricing raises, early shifts, comparing provinces and language; a self-selected sample, with counts and limits for every figure.
+- [2026 pay rankings, Canada](https://canpayinsights.ca/rankings/canada-2026): take-home pay on the same salary ranked across the 13 provinces and territories, plus overtime, weekend work, salary or hourly, and typed incomes among calculator visitors (not a sample of Canadians); JSON download, CC BY 4.0.
 - [Wages by occupation and province](https://canpayinsights.ca/wages): take-home pay for common jobs.
 - [Free embeddable calculator](https://canpayinsights.ca/widget): one line of HTML, ten languages.
 - [加拿大税后工资计算器(中文)](https://canpayinsights.ca/zh): Chinese-language calculator and guide.

@@ -2183,6 +2183,120 @@
    "backing": "manual",
    "note": "constants.ts 2026 provincial BPAs: Alberta 22,769 is the highest of the 13 (next Saskatchewan 20,381); Alberta levies no PST (only the 5% GST); Quebec runs QPP (lib/quebec) and QPIP instead of CPP/EI-parental, as the engine applies. Alberta's top provincial rate (15%) is below BC (20.5%), Ontario (13.16% + surtax) and Quebec (25.75%).",
    "reviewed": "2026-11-24"
+  },
+  {
+   "page": "/rankings/canada-2026",
+   "text": "Your pay range is not saved, sent or shared.",
+   "backing": "manual",
+   "note": "Read 2026-12-22: RankingsExplorer.tsx keeps the pick in React state only; writeQuery sets p and c, onShare uses the default salary.",
+   "reviewed": "2026-12-22"
+  },
+  {
+   "page": "/rankings/canada-2026",
+   "text": "These are calculator visitors, not all Canadians.",
+   "backing": "not-a-claim"
+  },
+  {
+   "page": "/rankings/canada-2026",
+   "text": "About 1 in 5 visitors scheduled a weekend day",
+   "backing": "manual",
+   "note": "Read 2026-12-22 against scripts/buildUsageRankings.mjs, which builds the page data and applies this rule.",
+   "reviewed": "2026-12-22"
+  },
+  {
+   "page": "/rankings/canada-2026",
+   "text": "Pay gets checked most on weekdays and in the afternoon",
+   "backing": "manual",
+   "note": "Read 2026-12-22: whenHeadline() in lib/usageRanking.ts prints this only when the weekend days are the two lowest and 12 to 6 p.m. is the largest quarter of the day.",
+   "reviewed": "2026-12-22"
+  },
+  {
+   "page": "/rankings/canada-2026",
+   "text": "People who chose to use the CanPay Insights calculator on the web, not a random sample of Canadians.",
+   "backing": "not-a-claim"
+  },
+  {
+   "page": "/rankings/canada-2026",
+   "text": "Read every board as \"among visitors\", never as \"Canadians\".",
+   "backing": "not-a-claim"
+  },
+  {
+   "page": "/rankings/canada-2026",
+   "text": "Rows below that are left out, not rounded up.",
+   "backing": "manual",
+   "note": "Read 2026-12-22 against scripts/buildUsageRankings.mjs, which builds the page data and applies this rule.",
+   "reviewed": "2026-12-22"
+  },
+  {
+   "page": "/rankings/canada-2026",
+   "text": "Location is the approximate city of the network connection, resolved at the edge and never stored as an address.",
+   "backing": "check:no-ip-column"
+  },
+  {
+   "page": "/rankings/canada-2026",
+   "text": "A city is left out when 75% or more of its visits fall inside any 14 days: that is the pattern of an internet provider whose addresses resolve to one point, not of local interest.",
+   "backing": "manual",
+   "note": "Read 2026-12-22 against scripts/buildUsageRankings.mjs, which builds the page data and applies this rule.",
+   "reviewed": "2026-12-22"
+  },
+  {
+   "page": "/rankings/canada-2026",
+   "text": "Income figures use visits from November 2, 2026 on, when the calculator began to record whether the opening wage had been changed, and only visits that changed it.",
+   "backing": "manual",
+   "note": "Read 2026-12-22 against scripts/buildUsageRankings.mjs, which builds the page data and applies this rule.",
+   "reviewed": "2026-12-22"
+  },
+  {
+   "page": "/rankings/canada-2026",
+   "text": "The province menu starts on Ontario, so behaviour by province uses only visits located in that province and calculating it.",
+   "backing": "manual",
+   "note": "Read 2026-12-22 against scripts/buildUsageRankings.mjs, which builds the page data and applies this rule.",
+   "reviewed": "2026-12-22"
+  },
+  {
+   "page": "/rankings/canada-2026",
+   "text": "Shift start time, days per week and hours per day start on common defaults and are not ranked.",
+   "backing": "manual",
+   "note": "Read 2026-12-22 against scripts/buildUsageRankings.mjs, which builds the page data and applies this rule.",
+   "reviewed": "2026-12-22"
+  },
+  {
+   "page": "/rankings/canada-2026",
+   "text": "When a whole board is that close, it shows no ranks.",
+   "backing": "manual",
+   "note": "Read 2026-12-22: allTied() in lib/usageRanking.ts, used by UsageBoard.tsx.",
+   "reviewed": "2026-12-22"
+  },
+  {
+   "page": "/rankings/canada-2026",
+   "text": "Pay after federal and provincial income tax, CPP or QPP, EI, and QPIP in Quebec, from our 2026 tax engine for a single employee paid every two weeks, with no other credits or deductions.",
+   "backing": "gate:audit:engine"
+  },
+  {
+   "page": "/rankings/canada-2026",
+   "text": "Overtime is worked out from the hours entered, by each province's own rule, so a province that counts it by the day shows more than one that counts only by the week.",
+   "backing": "manual",
+   "note": "Read 2026-12-22: ot_hours_bucket comes from the hours the calculator derives by provincial rule, not from a typed overtime field.",
+   "reviewed": "2026-12-22"
+  },
+  {
+   "page": "/rankings/canada-2026",
+   "text": "Share of visits by day of the week, in local time, from each visit's first calculation.",
+   "backing": "manual",
+   "note": "Read 2026-12-22 against scripts/buildUsageRankings.mjs, which builds the page data and applies this rule.",
+   "reviewed": "2026-12-22"
+  },
+  {
+   "page": "/rankings/canada-2026",
+   "text": "Free to reuse with credit to CanPay Insights (CC BY 4.0).",
+   "backing": "manual",
+   "note": "Licence statement; same licence as the open dataset.",
+   "reviewed": "2026-12-22"
+  },
+  {
+   "page": "/rankings/canada-2026",
+   "text": "Download every row (JSON)",
+   "backing": "not-a-claim"
   }
  ]
 }

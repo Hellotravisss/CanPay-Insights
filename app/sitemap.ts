@@ -4,6 +4,7 @@ import allArticles from '../src/content/articles-data';
 import { frenchLandingPages, landingPages } from './landing-page-data';
 import { PROVINCIAL_WAGES } from '../lib/provincialWages';
 import { DATASET_VERSION } from '../lib/datasetVersion';
+import { usage } from '../lib/usageRanking';
 
 const BASE_URL = 'https://canpayinsights.ca';
 // Computed pages change when the engine's output changes, and DATASET_VERSION
@@ -34,6 +35,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${BASE_URL}/research/pay-calculator-behaviour`,
       lastModified: ENGINE_DATE,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/rankings/canada-2026`,
+      lastModified: new Date(usage.updated),
       changeFrequency: 'monthly',
       priority: 0.8,
     },

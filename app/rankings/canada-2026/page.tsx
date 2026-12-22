@@ -9,12 +9,10 @@ const title = 'How Your Pay Stacks Up in 2026: Canadian Pay Calculator Rankings'
 const description =
   'Where your province and city rank among visitors to the CanPay Insights pay calculator in 2026, with take-home pay on the same salary in every province and territory.';
 
-// Not linked from anywhere yet, and kept out of the index until launch.
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: PAGE_URL },
-  robots: { index: false, follow: true },
   openGraph: {
     title: 'How your pay stacks up in 2026',
     description,
