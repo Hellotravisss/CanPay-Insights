@@ -226,7 +226,7 @@ export default async function LandingPage({ params }: Props) {
                   <JobsAtThisSalary amount={amount} provinceName={provinceName} />
                   {/* The tax-filing slot renders nothing until it has an approved
                       link, and only from February to April. */}
-                  <PartnerSlot id="wealthsimple-tax" />
+                  <PartnerSlot id="turbotax-ca" />
                 </>
               );
             })()}
