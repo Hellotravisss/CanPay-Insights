@@ -60,9 +60,8 @@ const AboutPage: React.FC = () => {
                   financial institution. That independence is the point: the tool exists to give workers a
                   straight answer. The calculator stays free. We sell one optional paid report (a province-move report, $9); the job-offer
                   comparison is free. Both use the same engine as the calculator. We
-                  sometimes include a clearly labelled referral link (such as Wealthsimple) and may earn a
-                  sign-up bonus, but it never affects our numbers or what we recommend — see our{" "}
-                  <a href="/affiliate-disclosure" className={LINK}>affiliate disclosure</a>. Connect on{" "}
+                  have no paid referral links on the site; if that changes, our{" "}
+                  <a href="/affiliate-disclosure" className={LINK}>affiliate disclosure</a> will say so. Connect on{" "}
                   <a href="https://www.linkedin.com/in/travis-z" target="_blank" rel="noopener noreferrer me" className={LINK}>LinkedIn</a>.
                 </p>
               </Section>

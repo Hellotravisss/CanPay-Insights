@@ -338,12 +338,10 @@ export const main: Record<string, string> = {
   'rep.autosavePost': ' ਆਟੋ-ਬੱਚਤ',
   'rep.investPre': 'TFSA ਵਿੱਚ ਨਿਵੇਸ਼ ਕਰੋ ',
   'rep.investPost': ' ਟੈਕਸ-ਮੁਕਤ ਵਾਧੇ ਲਈ',
-  'rep.wsCta': 'Wealthsimple \'ਤੇ ਆਪਣਾ RRSP ਖੋਲ੍ਹੋ →',
   'opt.runAnalysis': 'ਡੂੰਘਾ ਟੈਕਸ ਵਿਸ਼ਲੇਸ਼ਣ ਬਣਾਓ →',
   'opt.think1': 'ਤੁਹਾਡੀ ਟੈਕਸ ਪ੍ਰੋਫਾਈਲ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…',
   'opt.think2': 'RRSP ਯੋਗਦਾਨ ਥਾਂ ਦੀ ਜਾਂਚ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ…',
   'opt.think3': 'ਬ੍ਰੈਕੇਟ ਰਣਨੀਤੀ ਨੂੰ ਓਪਟੀਮਾਈਜ਼ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…',
-  'rep.wsDisclosure': 'ਭੁਗਤਾਨ ਕੀਤਾ ਰੈਫਰਲ ਲਿੰਕ',
 };
 
 export const embed: Record<string, string> = {

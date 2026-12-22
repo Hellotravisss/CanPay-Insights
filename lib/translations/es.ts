@@ -338,12 +338,10 @@ export const main: Record<string, string> = {
   'rep.autosavePost': ' de ahorro automático en Wealthsimple',
   'rep.investPre': 'Invierte ',
   'rep.investPost': ' en TFSA para crecimiento libre de impuestos',
-  'rep.wsCta': 'Abre tu RRSP en Wealthsimple →',
   'opt.runAnalysis': 'Generar análisis fiscal profundo →',
   'opt.think1': 'Analizando tu perfil fiscal…',
   'opt.think2': 'Verificando espacio de aportación al RRSP…',
   'opt.think3': 'Optimizando estrategia de tramos…',
-  'rep.wsDisclosure': 'enlace de referido pagado',
 };
 
 export const embed: Record<string, string> = {

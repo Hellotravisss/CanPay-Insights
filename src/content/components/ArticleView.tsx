@@ -218,36 +218,6 @@ const CalculatorCTA = () => {
   );
 };
 
-// Wealthsimple referral, shown ONLY on the two investment-account articles.
-// Uses the personal invite link for now; swap WEALTHSIMPLE_REFERRAL_URL for a
-// formal affiliate link if/when the Wealthsimple affiliate program is approved.
-const WEALTHSIMPLE_REFERRAL_URL = 'https://www.wealthsimple.com/invite/KGAAWL';
-const WEALTHSIMPLE_ARTICLE_SLUGS = ['tfsa-vs-rrsp-2026', 'rrsp-tax-savings-canada-2025'];
-
-const WealthsimpleCTA = () => {
-  return (
-    <div className="my-10 rounded-2xl border border-line bg-pearl-soft p-6">
-      <h2 className="mb-2 font-display text-xl font-semibold text-ink">Where Canadians actually hold TFSAs and RRSPs</h2>
-      <p className="mb-4 text-sm leading-6 text-ink-2">
-        If you&apos;re opening one of these accounts, Wealthsimple is a low-fee option many Canadians use for
-        self-directed and automated investing.
-      </p>
-      <ButtonLink
-        href={WEALTHSIMPLE_REFERRAL_URL}
-        variant="secondary"
-        target="_blank"
-        rel="noopener noreferrer sponsored"
-      >
-        See Wealthsimple
-      </ButtonLink>
-      <p className="mt-3 text-xs text-mute">
-        Paid referral link — we may earn a bonus if you sign up, at no extra cost to you.{' '}
-        <a href="/affiliate-disclosure" className="underline hover:text-ink">Learn more</a>.
-      </p>
-    </div>
-  );
-};
-
 const CalculatorLinksPanel = ({ article }: { article: Article }) => {
   const calculatorLinks = getCalculatorLinks(article);
 
@@ -355,8 +325,6 @@ export default function ArticleView({ slug }: ArticleViewProps) {
             </div>
 
             <CalculatorCTA />
-
-            {WEALTHSIMPLE_ARTICLE_SLUGS.includes(article.slug) && <WealthsimpleCTA />}
 
             {article.faq && article.faq.length > 0 && (
               <section className="mt-12 border-t border-line pt-10">

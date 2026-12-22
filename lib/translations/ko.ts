@@ -338,12 +338,10 @@ export const main: Record<string, string> = {
   'rep.autosavePost': ' 자동 저축 설정하기',
   'rep.investPre': '비과세 성장을 위해 TFSA에 ',
   'rep.investPost': ' 투자하기',
-  'rep.wsCta': 'Wealthsimple에서 RRSP 개설하기 →',
   'opt.runAnalysis': '심층 세금 분석 생성하기 →',
   'opt.think1': '세금 프로필 분석 중…',
   'opt.think2': 'RRSP 납입 한도 확인 중…',
   'opt.think3': '세율 구간 전략 최적화 중…',
-  'rep.wsDisclosure': '유료 제휴 링크',
 };
 
 export const embed: Record<string, string> = {

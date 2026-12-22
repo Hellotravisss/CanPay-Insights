@@ -6,8 +6,6 @@ import ShareLinks from '../../components/ShareLinks';
 import SalaryBreakdownPanel from '../../components/SalaryBreakdownPanel';
 import JobsAtThisSalary from '../../components/JobsAtThisSalary';
 import PartnerSlot from '../../components/PartnerSlot';
-import { getProvinceSeoConfig } from '../../lib/salaryFigures';
-import { CalculationMode } from '../../types';
 import SisterSiteCard from '../../components/SisterSiteCard';
 import { getLandingPage, landingPages } from '../landing-page-data';
 import SiteHeader from '../../components/site/SiteHeader';
@@ -226,13 +224,8 @@ export default async function LandingPage({ params }: Props) {
                 <>
                   <SalaryContext amount={amount} provinceSlug={provinceSlug} />
                   <JobsAtThisSalary amount={amount} provinceName={provinceName} />
-                  {/* The RRSP referral sits under the figures that just showed
-                      what an RRSP contribution saves. The tax-filing slot
-                      appears by itself in February and hides after April 30. */}
-                  <PartnerSlot
-                    id="wealthsimple-invest"
-                    track={{ mode: CalculationMode.ANNUAL, province: getProvinceSeoConfig(provinceSlug).province, annualIncome: amount, lang: 'en' }}
-                  />
+                  {/* The tax-filing slot renders nothing until it has an approved
+                      link, and only from February to April. */}
                   <PartnerSlot id="wealthsimple-tax" />
                 </>
               );
