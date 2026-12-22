@@ -6,7 +6,7 @@ import UsageBoard from './UsageBoard';
 import {
   BRACKETS, CALCULATOR_SLUG, DEFAULT_BRACKET, PROVINCES,
   buildBoards, cityOptions, findCity, findingParts, findingSentence, leadFinding, formatBracket, formatInt, formatMoney, formatPct,
-  isBracket, isProvinceCode, placeFindings, placeFor, provinceName, takeHomeBoard, takeHomeParts, takeHomeSentence,
+  isBracket, isProvinceCode, longDate, placeFindings, placeFor, provinceName, takeHomeBoard, takeHomeGap, takeHomeParts, takeHomeSentence,
   type BoardDef, type Bracket, type ProvinceCode, type TakeHomeTables, type Usage,
 } from '../../lib/usageRanking';
 
@@ -190,9 +190,7 @@ export default function RankingsExplorer({
     return undefined;
   }
 
-  const cta = province
-    ? { href: `/${CALCULATOR_SLUG[province]}`, label: `Calculate your take-home pay in ${pName}` }
-    : { href: '/', label: 'Calculate your take-home pay' };
+  const cta = { href: province ? `/${CALCULATOR_SLUG[province]}` : '/', label: 'Calculate your take-home pay' };
 
   const salary = formatMoney(table.salary);
   const myTake = province ? table.rows.find((r) => r.code === province) : undefined;
@@ -248,8 +246,15 @@ export default function RankingsExplorer({
                 <p className="text-[15px] font-semibold text-ink md:text-xl">{shown.caption}</p>
               </div>
               <p className="mt-2.5 border-t border-line pt-2.5 text-base leading-6 text-ink-2 [text-wrap:balance] md:mt-6 md:pt-5 md:text-lg">
-                {top ? '' : place ? 'You keep ' : 'You would keep '}
-                <span className="font-semibold tabular-nums text-ink">{shown.figure}</span> {shown.rest}.
+                {top || place ? (
+                  <>
+                    {top ? '' : 'You keep '}
+                    <span className="font-semibold tabular-nums text-ink">{shown.figure}</span> {shown.rest}
+                    {top || !place ? '' : <>, <span className="font-semibold tabular-nums text-ink">{takeHomeGap(table, place.code)}</span></>}.
+                  </>
+                ) : (
+                  <>Same {salary} salary, <span className="font-semibold tabular-nums text-ink">{takeHomeGap(table, table.rows[0].code).replace('more than', 'more a year than')}</span>.</>
+                )}
               </p>
             </div>
           )}
@@ -301,7 +306,7 @@ export default function RankingsExplorer({
         </div>
 
         <p className="mt-4 text-sm leading-6 text-mute">
-          {formatInt(usage.visits)} visits to our pay calculator. These are calculator visitors, not all Canadians.{' '}
+          {formatInt(usage.visits)} visits to our pay calculator, {longDate(usage.window.from).replace(/, \d+$/, '')} to {longDate(usage.window.to)}. These are calculator visitors, not all Canadians.{' '}
           <a href="#method" className="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">How we counted</a>
         </p>
       </div>
@@ -316,7 +321,7 @@ export default function RankingsExplorer({
                 className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 py-2.5 text-sm no-underline"
               >
                 <span className="text-ink underline decoration-line underline-offset-4">{shortFor(f.id)}{place && f.who !== place.name ? `, ${place.code}` : ''}</span>
-                <span className="min-w-0 text-right font-semibold tabular-nums text-ink">#{f.rank} of {f.of} · {f.display}</span>
+                <span className="min-w-0 text-right font-semibold tabular-nums text-ink">{f.noRank ? 'Too close to rank' : `${f.tied ? 'Tied ' : ''}#${f.rank} of ${f.of}`} · {f.display}</span>
               </a>
             </li>
           ))}
@@ -344,9 +349,8 @@ export default function RankingsExplorer({
           headline={s.headline}
           rows={s.rows}
           highlightKeys={highlightFor(s)}
-          cta={cta}
+          cta={s.id === 'take-home' ? cta : undefined}
           listed={s.scope === 'days'}
-          dot={s.id === 'cities' ? 10 : undefined}
           visual={
             s.scope === 'days' ? <WhenVisual usage={usage} />
               : s.id === 'take-home' ? <TakeHomeMap table={table} selected={province || undefined} />

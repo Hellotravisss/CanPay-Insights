@@ -96,7 +96,7 @@ export function HourDial({ hours, peakHour }: { hours: HourRow[]; peakHour: numb
 
 const WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
-/** Share of visits by day, Monday to Sunday. The list is ranked for screen readers. */
+/** Share of visits by day, Monday to Sunday, weekdays dark: single days are too close to call. The list is ranked for screen readers. */
 export function WeekColumns({ days, labelledBy }: { days: DayRow[]; labelledBy: string }) {
   const max = days.reduce((m, d) => Math.max(m, d.share), 0);
   const byDay = WEEK.map((w) => days.find((d) => d.day === w)).filter((d): d is DayRow => !!d);
@@ -104,7 +104,7 @@ export function WeekColumns({ days, labelledBy }: { days: DayRow[]; labelledBy: 
     <>
       <div aria-hidden="true" className="flex items-end gap-1.5 [--full:5.5rem] sm:gap-2.5 md:[--full:10rem]">
         {byDay.map((d) => {
-          const top = d.rank === 1;
+          const top = d.day !== 'Saturday' && d.day !== 'Sunday';
           return (
             <div key={d.day} className={`flex-1 text-center text-xs tabular-nums ${top ? 'font-semibold text-ink' : 'text-mute'}`}>
               {formatPct(d.share)}
