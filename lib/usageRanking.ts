@@ -13,8 +13,6 @@ import data from '../public/data/rankings/canada-usage-2026.json';
 
 export type Bracket = 'under-30k' | '30-50k' | '50-70k' | '70-90k' | '90-120k' | '120-160k' | '160k-plus';
 
-export type ProvinceRateRow = { rank: number; code: string; name: string; n: number; perMillion: number };
-export type CityVisitsRow = { rank: number; city: string; code: string; label: string; n: number };
 export type CityIncomeRow = { rank: number; label: string; code: string; n: number; share: number; median: Bracket };
 export type CityShareRow = { rank: number; label: string; code: string; n: number; share: number };
 export type ProvinceShareRow = { rank: number; code: string; name: string; n: number; share: number };
@@ -32,7 +30,7 @@ export type UsageRules = {
   location: string;
   income: string;
   defaults: string;
-  population: string;
+  ties: string;
 };
 
 export type Usage = {
@@ -48,8 +46,6 @@ export type Usage = {
     provinces: IncomeCompareProvince[];
   };
   boards: {
-    provincesPerMillion: ProvinceRateRow[];
-    citiesByVisits: CityVisitsRow[];
     cityHighIncome: CityIncomeRow[];
     citySalaried: CityShareRow[];
     provinceOvertime: ProvinceShareRow[];
@@ -154,8 +150,14 @@ export const formatMoney = (n: number): string => `$${formatInt(Math.round(n))}`
 /** 37 to "37.0%", 45.8 to "45.8%" */
 export const formatPct = (v: number): string => `${v.toFixed(1)}%`;
 
-/** 163.5 to "163.5" */
-export const formatRate = (v: number): string => v.toFixed(1);
+/** 25 to "1 in 4", 41.3 to "4 in 10": the nearest simple fraction, always said with "about". */
+export function plainShare(v: number): string {
+  const steps: [number, string][] = [
+    [5, '1 in 20'], [10, '1 in 10'], [100 / 6, '1 in 6'], [20, '1 in 5'], [25, '1 in 4'], [30, '3 in 10'],
+    [100 / 3, '1 in 3'], [40, '4 in 10'], [50, 'half'], [60, '6 in 10'], [200 / 3, '2 in 3'], [75, '3 in 4'],
+  ];
+  return steps.reduce((a, b) => (Math.abs(b[0] - v) < Math.abs(a[0] - v) ? b : a))[1];
+}
 
 /** 16 to "4 p.m.", 0 to "12 a.m.", 12 to "12 p.m." */
 export const formatHour = (h: number): string => {
@@ -188,11 +190,10 @@ const stripCode = (label: string, code: string): string =>
 /** Every city that appears in at least one city board, sorted by name (deterministic). */
 export function cityOptions(u: Usage): CityOption[] {
   const seen = new Map<string, CityOption>();
-  const add = (label: string, code: string, city?: string) => {
+  const add = (label: string, code: string) => {
     if (seen.has(label)) return;
-    seen.set(label, { city: city ?? stripCode(label, code), code, label });
+    seen.set(label, { city: stripCode(label, code), code, label });
   };
-  u.boards.citiesByVisits.forEach((r) => add(r.label, r.code, r.city));
   u.boards.cityHighIncome.forEach((r) => add(r.label, r.code));
   u.boards.citySalaried.forEach((r) => add(r.label, r.code));
   return Array.from(seen.values()).sort((a, b) => {
@@ -245,7 +246,21 @@ export type BoardDef = {
 const overallShare = (rows: { n: number; share: number }[]): number =>
   rows.reduce((t, r) => t + r.n * r.share, 0) / sumN(rows);
 
-/** Usage boards in page order: overtime, weekends, provinces, salary, incomes, when, cities last. */
+/** Days and hours are a close race at the top, so the headline names the part of the week, not one day or hour. */
+function whenHeadline(b: Usage['boards']): string {
+  const lowest = b.days.slice(-2).map((d) => d.day);
+  const block = (from: number) => sumN(b.hours.filter((h) => h.hour >= from && h.hour < from + 6));
+  const weekday = lowest.includes('Saturday') && lowest.includes('Sunday');
+  const afternoon = [0, 6, 18].every((h) => block(12) > block(h));
+  return weekday && afternoon
+    ? 'Pay gets checked most on weekdays and in the afternoon'
+    : `${b.days[0].day} and ${formatHour(b.peakHour)} are when pay gets checked most`;
+}
+
+/** Too close to call from first to last: such a board shows its shares but no ranks. */
+export const allTied = (rows: { rank: number }[]): boolean => rows.length > 1 && rows.every((r) => r.rank === 1);
+
+/** Usage boards in page order: overtime, weekends, salary, incomes, when. */
 export function buildBoards(u: Usage): BoardDef[] {
   const b = u.boards;
   const rules = u.rules;
@@ -258,7 +273,9 @@ export function buildBoards(u: Usage): BoardDef[] {
     short: 'Hours with overtime',
     scope: 'province',
     kicker: 'Whose hours run into overtime',
-    headline: `${o1.name}: ${formatPct(o1.share)} of hourly visits included overtime`,
+    headline: b.provinceOvertime[1]?.rank === 1
+      ? `About ${plainShare(overallShare(b.provinceOvertime))} visitors paid by the hour had overtime`
+      : `About ${plainShare(o1.share)} ${o1.name} visitors paid by the hour had overtime`,
     measure: 'Share of hourly visits whose schedule reached overtime.',
     rows: b.provinceOvertime.map((r) => ({
       key: r.code, rank: r.rank, label: r.name, value: r.share, display: formatPct(r.share),
@@ -274,7 +291,7 @@ export function buildBoards(u: Usage): BoardDef[] {
     short: 'Scheduled a weekend',
     scope: 'province',
     kicker: 'Who works weekends',
-    headline: `${formatPct(overallShare(b.provinceWeekend))} of visits scheduled a weekend day`,
+    headline: `About ${plainShare(overallShare(b.provinceWeekend))} visitors scheduled a weekend day`,
     measure: 'Share of visits whose work schedule included Saturday or Sunday.',
     rows: b.provinceWeekend.map((r) => ({
       key: r.code, rank: r.rank, label: r.name, value: r.share, display: formatPct(r.share),
@@ -283,30 +300,14 @@ export function buildBoards(u: Usage): BoardDef[] {
     note: `${formatInt(sumN(b.provinceWeekend))} visits, each located in the province it calculated.`,
   });
 
-  const p1 = b.provincesPerMillion[0];
-  if (p1) out.push({
-    id: 'provinces',
-    nav: 'Provinces',
-    short: 'Visits per million',
-    scope: 'province',
-    kicker: "Which province's residents checked their pay most",
-    headline: `${p1.name} leads: ${formatRate(p1.perMillion)} visits per million residents`,
-    measure: 'Visits located in each province, divided by its population and scaled to one million residents.',
-    rows: b.provincesPerMillion.map((r) => ({
-      key: r.code, rank: r.rank, label: r.name, value: r.perMillion,
-      display: `${formatRate(r.perMillion)} per million`, sub: `${formatInt(r.n)} visits`, n: r.n,
-    })),
-    note: `${formatInt(sumN(b.provincesPerMillion))} visits across the ${b.provincesPerMillion.length} listed. Population: ${rules.population}.`,
-  });
-
   const s1 = b.citySalaried[0];
   if (s1) out.push({
     id: 'salary',
     nav: 'Salary or hourly',
-    short: 'Priced a salary',
+    short: 'On a yearly salary',
     scope: 'city',
     kicker: 'Salary or hourly',
-    headline: `${formatPct(overallShare(b.citySalaried))} of visits priced an annual salary`,
+    headline: `About ${plainShare(overallShare(b.citySalaried))} visitors entered a yearly salary, the rest hourly pay`,
     measure: 'Share of visits that used annual salary; the rest worked from an hourly wage or a timesheet.',
     rows: b.citySalaried.map((r) => ({
       key: r.label, rank: r.rank, label: r.label, value: r.share, display: formatPct(r.share),
@@ -324,7 +325,7 @@ export function buildBoards(u: Usage): BoardDef[] {
     scope: 'city',
     kicker: 'Where visitors typed the highest incomes',
     headline: above70
-      ? `${formatPct(above70.abovePct)} of typed incomes were $90,000 or more`
+      ? `About ${plainShare(above70.abovePct)} visitors who typed their pay typed $90,000 or more`
       : `${i1.label}: ${formatPct(i1.share)} of typed incomes were $90,000 or more`,
     measure: 'Share of income entries that came to $90,000 a year or more, with the median bracket under each city.',
     rows: b.cityHighIncome.map((r) => ({
@@ -341,28 +342,13 @@ export function buildBoards(u: Usage): BoardDef[] {
     short: 'When',
     scope: 'days',
     kicker: 'When visitors check their pay',
-    headline: `${d1.day} is the busiest day, with ${formatPct(d1.share)} of visits`,
+    headline: whenHeadline(b),
     measure: "Share of visits by day of the week, in local time, from each visit's first calculation.",
     rows: b.days.map((r) => ({
       key: r.day, rank: r.rank, label: r.day, value: r.share, display: formatPct(r.share),
       sub: `${formatInt(r.n)} visits`, n: r.n,
     })),
     note: `${formatInt(sumN(b.days))} visits.`,
-  });
-
-  const c1 = b.citiesByVisits[0];
-  if (c1) out.push({
-    id: 'cities',
-    nav: 'Cities',
-    short: 'Most active cities',
-    scope: 'city',
-    kicker: 'Most active cities',
-    headline: `${c1.label} leads with ${formatInt(c1.n)} visits`,
-    measure: 'Visits located in each city, each visit counted once.',
-    rows: b.citiesByVisits.map((r) => ({
-      key: r.label, rank: r.rank, label: r.label, value: r.n, display: `${formatInt(r.n)} visits`,
-    })),
-    note: `Big cities lead mostly because they are big: this board counts visits, not visits per resident. ${formatInt(sumN(b.citiesByVisits))} visits across the ${b.citiesByVisits.length} listed.`,
   });
 
   return out;
@@ -372,6 +358,7 @@ export function buildBoards(u: Usage): BoardDef[] {
 export function takeHomeBoard(table: TakeHomeTable): BoardDef {
   const s = formatMoney(table.salary);
   const first = table.rows[0];
+  const last = table.rows[table.rows.length - 1];
   return {
     id: 'take-home',
     nav: 'Take-home',
@@ -379,7 +366,7 @@ export function takeHomeBoard(table: TakeHomeTable): BoardDef {
     scope: 'province',
     kicker: 'Same pay, different province',
     headline: first
-      ? `On ${s}, ${first.name} keeps the most: ${formatMoney(first.net)} a year`
+      ? `Same ${s} salary: ${formatMoney(first.net - last.net)} more a year in ${first.name} than in ${last.name}`
       : `Take-home on ${s}`,
     measure: 'A year of pay after income tax, CPP or QPP, EI, and QPIP in Quebec, for a single employee with no other deductions. 2026 rates. Darker tiles keep more.',
     rows: table.rows.map((r) => ({
@@ -398,6 +385,17 @@ export function takeHomeParts(table: TakeHomeTable, code: ProvinceCode): RankPar
     who: row.name, rank: row.rank, caption: `of ${table.rows.length} in take-home pay`,
     figure: formatMoney(row.net), rest: `of a ${formatMoney(table.salary)} salary`,
   };
+}
+
+/** The gap that makes the rank matter: "$1,433 less than in Nunavut", or for the top place what the last one loses. */
+export function takeHomeGap(table: TakeHomeTable, code: ProvinceCode): string {
+  const first = table.rows[0];
+  const last = table.rows[table.rows.length - 1];
+  const row = table.rows.find((r) => r.code === code);
+  if (!row) return '';
+  return row.net === first.net
+    ? `${formatMoney(row.net - last.net)} more than in ${last.name}`
+    : `${formatMoney(first.net - row.net)} less than in ${first.name}`;
 }
 
 /** "On $60,000 you keep $47,123 in Alberta, #3 of 13" */
@@ -421,33 +419,35 @@ export type Finding = {
   display: string;
   note: string;
   unit: 'provinces' | 'cities';
+  /** another place shares the rank */
+  tied: boolean;
+  /** every place on the board is tied: no rank is shown */
+  noRank: boolean;
   /** first or last by more than chance: the only findings allowed in a headline */
   lead: boolean;
 };
 
 /**
  * True when the row is first or last and its gap to the next row is at least
- * 1.96 standard errors (binomial for shares, Poisson for visits per million).
+ * 1.96 standard errors, and no other row shares its rank.
  */
 function leads(def: BoardDef, i: number): boolean {
   const rows = def.rows;
   const j = i === 0 ? 1 : i === rows.length - 1 ? i - 1 : -1;
   const a = rows[i];
   const b = rows[j];
-  if (!a?.n || !b?.n) return false;
-  const variance = (r: BoardRow) =>
-    def.id === 'provinces' ? (r.value * r.value) / r.n! : (r.value * (100 - r.value)) / r.n!;
+  if (!a?.n || !b?.n || rows.some((r, k) => k !== i && r.rank === a.rank)) return false;
+  const variance = (r: BoardRow) => (r.value * (100 - r.value)) / r.n!;
   return Math.abs(a.value - b.value) / Math.sqrt(variance(a) + variance(b)) >= 1.96;
 }
 
 /** Boards that can give a place a finding, in tie-break order. */
-const FINDING_ORDER = ['overtime', 'weekends', 'provinces', 'salary', 'incomes'];
+const FINDING_ORDER = ['overtime', 'weekends', 'salary', 'incomes'];
 
 const FINDING_META: Record<string, { what: string; note: string }> = {
   overtime: { what: 'for hours that run into overtime', note: 'share of hourly visits with overtime' },
   weekends: { what: 'for weekend work', note: 'share of visits with a weekend day' },
-  provinces: { what: 'for checking pay, per resident', note: 'visits per million residents' },
-  salary: { what: 'for pricing a salary instead of an hourly wage', note: 'share of visits that priced a salary' },
+  salary: { what: 'for yearly salaries over hourly pay', note: 'share of visits that entered a yearly salary' },
   incomes: { what: 'for typed incomes of $90,000 or more', note: 'share of typed incomes of $90,000+' },
 };
 
@@ -480,6 +480,7 @@ export function placeFindings(boards: BoardDef[], place: Place): Finding[] {
     found.push({
       id, who, rank: row.rank, of: def.rows.length, what: meta.what, display: row.display, note: meta.note,
       unit: def.scope === 'city' ? 'cities' : 'provinces', lead: leads(def, i), order,
+      tied: def.rows.some((r, k) => k !== i && r.rank === row.rank), noRank: allTied(def.rows),
     });
   });
   return found
@@ -508,8 +509,7 @@ export function findingSentence(f: Finding): string {
 const FINDING_PARTS: Record<string, { topic: string; rest: (who: string) => string }> = {
   overtime: { topic: 'for overtime', rest: (w) => `of hourly visits in ${w} ran into overtime` },
   weekends: { topic: 'for weekend work', rest: (w) => `of visits in ${w} scheduled a weekend day` },
-  provinces: { topic: 'for visits per resident', rest: (w) => `visits per million residents of ${w}` },
-  salary: { topic: 'for pricing a salary', rest: (w) => `of visits in ${w} priced an annual salary` },
+  salary: { topic: 'for yearly salaries', rest: (w) => `of visits in ${w} entered a yearly salary` },
   incomes: { topic: 'for incomes of $90,000+', rest: (w) => `of incomes typed in ${w} were $90,000+` },
 };
 
@@ -520,7 +520,7 @@ export function findingParts(f: Finding): RankParts {
   if (!p) throw new Error(`no rank wording for board ${f.id}`);
   return {
     who: f.who, rank: f.rank, caption: `of ${f.of} ${f.unit} ${p.topic}`,
-    figure: f.display.replace(' per million', ''), rest: p.rest(f.who),
+    figure: f.display, rest: p.rest(f.who),
   };
 }
 

@@ -8,10 +8,8 @@ import type { BoardRow } from '../../lib/usageRanking';
  * Height is value / max from zero; one coin is a fixed amount
  * per board and the top coin is thinner by the fraction left over.
  *
- * With `dot`, each stack is a clear tube holding one dot per `dot` visits, rounded.
- *
  * Hidden from screen readers: UsageBoard lists every row as text below. Motion is
- * .pm-lift and .pm-gather in globals.css; with reduced motion all is simply there.
+ * .pm-lift in globals.css; with reduced motion all is simply there.
  */
 
 export type Tone = 'red' | 'dark' | 'grey';
@@ -87,12 +85,12 @@ function Coin({ m, t, c, face, fill }: { m: number; t: number; c: Ink; face?: bo
 
 type StackProps = { h: number; w: number; tone: Tone; paint: string; clip: string };
 
-/** the frame both kinds share: soft shadow, then the stack */
-function Frame({ h, w, paint, clip, children }: { h: number; w: number; paint: string; clip?: string; children: (m: number, base: number) => ReactNode }) {
+/** soft shadow, then the stack */
+function Frame({ h, w, paint, clip, children }: { h: number; w: number; paint: string; clip: string; children: (m: number, base: number) => ReactNode }) {
   const m = w / 2, ry = m * SQUASH, base = h + ry + 2, H = base + ry + 12;
   return (
     <svg width={w} height={r1(H)} viewBox={`0 0 ${w} ${r1(H)}`} className="mx-auto block overflow-visible">
-      {clip && <clipPath id={clip}><polygon points={pts([[-1, -2], [w + 1, -2], ...[...FRONT].reverse().map(([x, y]): Pt => [m + (m + 1) * x, base + ry * y + 1])])} /></clipPath>}
+      <clipPath id={clip}><polygon points={pts([[-1, -2], [w + 1, -2], ...[...FRONT].reverse().map(([x, y]): Pt => [m + (m + 1) * x, base + ry * y + 1])])} /></clipPath>
       <ellipse className="pm-fade" cx={m} cy={r1(base + 4)} rx={r1(m * 1.18)} ry={r1(ry * 1.2)} fill={`url(#${paint}-shadow)`} />
       {children(m, base)}
     </svg>
@@ -120,45 +118,6 @@ function CoinStack({ h, w, tone, paint, clip, step }: StackProps & { step: numbe
   );
 }
 
-/** four dots a row on the front half of the tube, middle ones first */
-const SEATS = [-0.21, 0.21, -0.63, 0.63].map((x): Pt => [x, Math.sqrt(0.55 - x * x)]);
-/** a fixed scatter per dot: the server and the browser must draw the same */
-const spread = (k: number) => { const s = Math.sin(k * 12.9898) * 43758.5453; return s - Math.floor(s); };
-
-function DotStack({ h, w, tone, paint, dots, row }: Omit<StackProps, 'clip'> & { dots: number; row: number }) {
-  const c = INKS[tone];
-  return (
-    <Frame h={h} w={w} paint={paint}>
-      {(m, base) => {
-        const ry = m * SQUASH;
-        const edge = (up: number) => pts(FRONT.map(([x, y]): Pt => [m + m * x, base + ry * y - up]));
-        const radius = Math.min(row * 0.48, m * 0.2);
-        return (
-          <>
-            <g className="pm-fade">
-              <polygon points={pts([...FRONT.map(([x, y]): Pt => [m + m * x, base + ry * y]), ...[...FRONT].reverse().map(([x, y]): Pt => [m + m * x, base + ry * y - h])])} fill={c.tint} fillOpacity="0.32" />
-              <polyline points={edge(0)} fill="none" stroke={c.mid} strokeOpacity="0.55" />
-            </g>
-            <g data-tone={tone} data-dots={dots}>
-              {Array.from({ length: dots }, (_, k) => {
-                const [x, y] = SEATS[k % 4], level = Math.floor(k / 4);
-                return (
-                  <circle key={k} className="pm-gather" cx={r1(m + m * x)} cy={r1(base + ry * y - (level + 0.5) * row)} r={r1(radius)} fill={`url(#${paint}-${tone}-dot)`}
-                    style={{ '--dx': `${Math.round((spread(k + 1) - 0.5) * w * 2.4)}px`, '--dy': `${Math.round((spread(k + 101) - 0.7) * 130)}px`, '--lv': level } as CSSProperties} />
-                );
-              })}
-            </g>
-            <g className="pm-fade">
-              {FRONT.map(([x, y], i) => <path key={i} d={`M${r1(m + m * x)} ${r1(base + ry * y)}v${r1(-h)}`} stroke={c.mid} strokeOpacity={i === 0 || i === FRONT.length - 1 ? 0.6 : 0.16} />)}
-              <polygon points={pts(flat(m, base - h))} fill={c.tint} fillOpacity="0.55" stroke={c.mid} strokeOpacity="0.75" />
-            </g>
-          </>
-        );
-      }}
-    </Frame>
-  );
-}
-
 function Paints({ paint, m, step, tones }: { paint: string; m: number; step: number; tones: Tone[] }) {
   return (
     <svg width="0" height="0" className="absolute">
@@ -172,9 +131,6 @@ function Paints({ paint, m, step, tones }: { paint: string; m: number; step: num
                 <stop offset="0" stopColor="#fff" stopOpacity="0.95" /><stop offset="0.4" stopColor={c.tint} stopOpacity="0.8" />
                 <stop offset="0.62" stopColor="#fff" stopOpacity="0.9" /><stop offset="1" stopColor={c.light} stopOpacity="0.75" />
               </linearGradient>
-              <radialGradient id={`${paint}-${t}-dot`} cx="0.35" cy="0.3" r="0.8">
-                <stop offset="0" stopColor="#fff" /><stop offset="0.35" stopColor={c.light} /><stop offset="1" stopColor={c.mid} />
-              </radialGradient>
               <g id={`${paint}-${t}`}><Coin m={m} t={step * (1 - SPACE)} c={c} fill={c.tint} /></g>
             </g>
           );
@@ -187,8 +143,8 @@ function Paints({ paint, m, step, tones }: { paint: string; m: number; step: num
 /** the smallest round amount that keeps the tallest stack at 26 coins or fewer */
 export const coinUnit = (max: number) => [1, 2, 5, 10, 20, 50, 100].find((u) => max / u <= 26) ?? max / 26;
 
-export default function CoinColumns({ id, rows, max, toneOf, dot }: {
-  id: string; rows: BoardRow[]; max: number; toneOf: (r: BoardRow, i: number) => Tone; dot?: number;
+export default function CoinColumns({ id, rows, max, toneOf, ranked }: {
+  id: string; rows: BoardRow[]; max: number; toneOf: (r: BoardRow, i: number) => Tone; ranked: boolean;
 }) {
   const unit = coinUnit(max);
   return (
@@ -206,14 +162,14 @@ export default function CoinColumns({ id, rows, max, toneOf, dot }: {
                 const stack = { h: r.value * px, w, tone: toneOf(r, i), paint };
                 return (
                   <div key={r.key} className="text-center" style={{ '--i': i * 2 } as CSSProperties}>
-                    <p className={`pm-fade mb-1.5 font-semibold tabular-nums text-ink ${s.value}`}>{r.display.replace(/ (per million|visits)$/, '')}</p>
-                    {dot ? <DotStack {...stack} dots={Math.round(r.value / dot)} row={4 * dot * px} /> : <CoinStack {...stack} clip={`${paint}-clip-${i}`} step={unit * px} />}
+                    <p className={`pm-fade mb-1.5 font-semibold tabular-nums text-ink ${s.value}`}>{r.display}</p>
+                    <CoinStack {...stack} clip={`${paint}-clip-${i}`} step={unit * px} />
                   </div>
                 );
               })}
               {top.map((r) => (
                 <p key={r.key} className={`self-start whitespace-pre-line text-center text-ink-2 ${s.name}`}>
-                  <span className={`block font-display font-semibold leading-tight text-ink ${s.rank}`}>{r.rank}</span>
+                  {ranked && <span className={`block font-display font-semibold leading-tight text-ink ${s.rank}`}>{r.rank}</span>}
                   {r.label.replace(/, (?=[A-Z]{2}$)/, '\n')}
                 </p>
               ))}
@@ -221,7 +177,6 @@ export default function CoinColumns({ id, rows, max, toneOf, dot }: {
           </div>
         );
       })}
-      {dot && <p className="mt-4 text-center text-xs text-mute">1 dot = {dot} visits</p>}
     </div>
   );
 }

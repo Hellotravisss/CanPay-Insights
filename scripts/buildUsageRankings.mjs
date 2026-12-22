@@ -34,14 +34,17 @@
  *    (Nov 29 on) and Lloydminster AB (Dec 9 on) were the first two: the
  *    signature of an internet provider whose addresses resolve to one point,
  *    not of a town discovering payroll in a week.
- *  - A row is published only if it rests on MIN_ROW visits or more; a share
- *    only if it rests on MIN_SHARE.
+ *  - A row is published only if it rests on MIN_SHARE visits or more.
+ *  - Rows too close to call share a rank (see rank()): the first draft ranked
+ *    five cities 1 to 5 on incomes when chance alone could have reordered them.
+ *  - No board counts visits (cities by visits, visits per resident): those say
+ *    how known this site is somewhere, not anything about pay there.
  */
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 
-const MIN_ROW = 20;
+const MIN_BURST = 20;
 const MIN_SHARE = 50;
 // The "where does my pay sit" comparison splits a group seven ways, so it needs a bigger group.
 const MIN_COMPARE = 100;
@@ -54,9 +57,6 @@ const arg = process.argv.indexOf('--to');
 const vancouver = (d) => d.toLocaleDateString('en-CA', { timeZone: 'America/Vancouver' });
 const TO = arg > 0 ? process.argv[arg + 1] : vancouver(new Date(Date.now() - 864e5));
 
-// Statistics Canada, Table 17-10-0009-01, population estimates on 1 October 2026.
-const POP_SOURCE = 'Statistics Canada, Table 17-10-0009-01, population on October 1, 2026';
-const POP = { NL: 553156, PE: 183586, NS: 1105798, NB: 886694, QC: 9071046, ON: 16283081, MB: 1519968, SK: 1281014, AB: 5117816, BC: 5717969, YT: 50602, NT: 45973, NU: 43233 };
 const NAME = { NL: 'Newfoundland and Labrador', PE: 'Prince Edward Island', NS: 'Nova Scotia', NB: 'New Brunswick', QC: 'Quebec', ON: 'Ontario', MB: 'Manitoba', SK: 'Saskatchewan', AB: 'Alberta', BC: 'British Columbia', YT: 'Yukon', NT: 'Northwest Territories', NU: 'Nunavut' };
 const CODE = Object.fromEntries(Object.entries(NAME).map(([c, n]) => [n, c]));
 // Former municipalities of Toronto that the network database names on their own.
@@ -96,13 +96,13 @@ const place = (r) => (r.region === 'ON' && TORONTO.has(r.city) ? 'Toronto' : r.c
 const dayNo = (iso) => Math.floor(new Date(`${vancouver(new Date(iso))}T00:00:00Z`).getTime() / 864e5);
 const cityDays = new Map();
 for (const { first } of byVisit.values()) {
-  if (!first.city || !(first.region in POP)) continue;
+  if (!first.city || !(first.region in NAME)) continue;
   const k = `${place(first)}|${first.region}`;
   (cityDays.get(k) ?? cityDays.set(k, []).get(k)).push(dayNo(first.created_at));
 }
 const dropped = [];
 for (const [k, ds] of cityDays) {
-  if (ds.length < MIN_ROW) continue;
+  if (ds.length < MIN_BURST) continue;
   ds.sort((a, b) => a - b);
   let best = 0;
   for (let i = 0, j = 0; j < ds.length; j++) { while (ds[j] - ds[i] >= BURST_DAYS) i++; best = Math.max(best, j - i + 1); }
@@ -115,7 +115,7 @@ const clockKey = (r) => `${r.region}|${r.created_at < '2026-11-01T06' ? 'summer'
 const offsets = new Map();
 for (const { first } of byVisit.values()) {
   const o = offset(first);
-  if (o === null || !(first.region in POP) || first.region === 'NL') continue; // NL runs on a half hour
+  if (o === null || !(first.region in NAME) || first.region === 'NL') continue; // NL runs on a half hour
   const m = offsets.get(clockKey(first)) ?? offsets.set(clockKey(first), new Map()).get(clockKey(first));
   m.set(o, (m.get(o) ?? 0) + 1);
 }
@@ -123,7 +123,7 @@ const usualOffset = new Map([...offsets].filter(([, m]) => [...m.values()].reduc
   .map(([k, m]) => [k, [...m].sort((a, b) => b[1] - a[1])[0][0]]));
 const clockDisagrees = (r) => offset(r) !== null && usualOffset.has(clockKey(r)) && offset(r) !== usualOffset.get(clockKey(r));
 const isDropped = (r) => dropped.some((d) => d.city === place(r) && d.code === r.region);
-const located = [...byVisit.values()].filter(({ last }) => last.region in POP && !isDropped(last));
+const located = [...byVisit.values()].filter(({ last }) => last.region in NAME && !isDropped(last));
 const visits = located
   .filter(({ first }) => !clockDisagrees(first))
   .map(({ first, last }) => ({ ...last, city: place(last), startHour: first.local_hour, startDow: first.local_dow }));
@@ -139,29 +139,37 @@ const median = (vs) => {
   for (const b of BRACKETS) { acc += c.get(b) ?? 0; if (acc >= vs.length / 2) return b; }
   return null;
 };
-const rank = (rs, key) => rs.sort((a, b) => b[key] - a[key] || b.n - a.n).map((r, i) => ({ rank: i + 1, ...r }));
+// Rows sort by share. A row shares the rank of the group above it unless its gap to the first row
+// of that group is at least 1.96 standard errors: 1, 2, 2, 2, 5. With `total` the rows split one
+// group (days of the week); without it each row is a sample of its own.
+const gapSE = (a, b, total) => {
+  const p = a.share / 100, q = b.share / 100;
+  return 100 * Math.sqrt(total ? (p + q - (p - q) ** 2) / total : (p * (1 - p)) / a.n + (q * (1 - q)) / b.n);
+};
+const rank = (rs, total) => {
+  let head = 0;
+  return rs.sort((a, b) => b.share - a.share || b.n - a.n).map((r, i, all) => {
+    if (i && all[head].share - r.share >= 1.96 * gapSE(all[head], r, total)) head = i;
+    return { rank: head + 1, ...r };
+  });
+};
 const cityLabel = (c, p) => `${c}, ${p}`;
 
 // ── boards ──────────────────────────────────────────────────────────────────
-const byProvince = count(visits, (v) => v.region);
-const provincesPerMillion = rank([...byProvince].filter(([, n]) => n >= MIN_SHARE)
-  .map(([code, n]) => ({ code, name: NAME[code], n, perMillion: Math.round((10 * n * 1e6) / POP[code]) / 10 })), 'perMillion');
-
 const byCity = count(visits.filter((v) => v.city), (v) => `${v.city}|${v.region}`);
-const cityRows = [...byCity].map(([k, n]) => { const [city, code] = k.split('|'); return { city, code, label: cityLabel(city, code), n }; });
-const citiesByVisits = rank(cityRows.filter((r) => r.n >= MIN_ROW), 'n').slice(0, 15);
+const cityRows = [...byCity.keys()].map((k) => { const [city, code] = k.split('|'); return { city, code, label: cityLabel(city, code) }; });
 
 const cityBoard = (filter, measure) => rank(cityRows.map((c) => {
   const vs = visits.filter((v) => v.city === c.city && v.region === c.code && filter(v));
   return vs.length >= MIN_SHARE ? { label: c.label, code: c.code, n: vs.length, ...measure(vs) } : null;
-}).filter(Boolean), 'share');
+}).filter(Boolean));
 const cityHighIncome = cityBoard(typedIncome, (vs) => ({ share: pct(vs.filter((v) => HIGH.has(v.income_bracket)).length, vs.length), median: median(vs) }));
 const citySalaried = cityBoard(() => true, (vs) => ({ share: pct(vs.filter((v) => v.mode === 'annual').length, vs.length) }));
 
-const provinceBoard = (field, isYes) => rank(Object.keys(POP).map((code) => {
+const provinceBoard = (field, isYes) => rank(Object.keys(NAME).map((code) => {
   const vs = visits.filter((v) => v.region === code && home(v) && v[field] !== null && v[field] !== undefined);
   return vs.length >= MIN_SHARE ? { code, name: NAME[code], n: vs.length, share: pct(vs.filter(isYes).length, vs.length) } : null;
-}).filter(Boolean), 'share');
+}).filter(Boolean));
 const provinceOvertime = provinceBoard('ot_hours_bucket', (v) => v.ot_hours_bucket !== '0');
 const provinceWeekend = provinceBoard('works_weekend', (v) => v.works_weekend === 1);
 
@@ -171,14 +179,14 @@ const above = (vs) => BRACKETS.map((b, i) => ({ bracket: b, abovePct: pct(vs.fil
 const typedAll = visits.filter(typedIncome);
 const incomeCompare = {
   all: { n: typedAll.length, above: above(typedAll) },
-  provinces: Object.keys(POP).map((code) => {
+  provinces: Object.keys(NAME).map((code) => {
     const vs = typedAll.filter((v) => v.region === code && home(v));
     return vs.length >= MIN_COMPARE ? { code, name: NAME[code], n: vs.length, above: above(vs) } : null;
   }).filter(Boolean),
 };
 
 const timed = visits.filter((v) => v.startDow !== null && v.startHour !== null);
-const days = rank(DAYS.map((day, i) => { const n = timed.filter((v) => v.startDow === i).length; return { day, n, share: pct(n, timed.length) }; }), 'share');
+const days = rank(DAYS.map((day, i) => { const n = timed.filter((v) => v.startDow === i).length; return { day, n, share: pct(n, timed.length) }; }), timed.length);
 const hours = Array.from({ length: 24 }, (_, h) => ({ hour: h, n: timed.filter((v) => v.startHour === h).length }));
 const peak = hours.reduce((a, b) => (b.n > a.n ? b : a));
 
@@ -190,15 +198,15 @@ const out = {
   sample: 'People who chose to use the CanPay Insights calculator on the web, not a random sample of Canadians. It leans Ontario, Alberta and BC, and toward people who are checking a job offer, a raise or a paycheque. Read every board as "among visitors", never as "Canadians".',
   rules: {
     visit: 'One visit (one page load) counts once, whatever number of calculations it made. Inputs are read from its last calculation, time from its first.',
-    minimums: `A row needs ${MIN_ROW} visits or more; a rate or percentage needs ${MIN_SHARE} or more; the pay comparison needs ${MIN_COMPARE} typed incomes in a province, otherwise it uses all provinces together. Rows below that are left out, not rounded up. Places a few points apart, above all those with under 100 visits, could trade ranks by chance.`,
+    minimums: `A row needs ${MIN_SHARE} visits or more; the pay comparison needs ${MIN_COMPARE} typed incomes in a province, otherwise it uses all provinces together. Rows below that are left out, not rounded up.`,
+    ties: 'Places share a rank when the gap between them is small enough to be chance: less than 1.96 standard errors from the first place in the group. When a whole board is that close, it shows no ranks.',
     location: `Location is the approximate city of the network connection, resolved at the edge and never stored as an address. Toronto includes Willowdale, North York, Scarborough, Etobicoke, East York and York. A city is left out when ${BURST_SHARE * 100}% or more of its visits fall inside any ${BURST_DAYS} days: that is the pattern of an internet provider whose addresses resolve to one point, not of local interest. Left out this time: ${dropped.map((d) => `${d.city} (${d.code}, ${d.inBurst} of ${d.n} visits)`).join('; ') || 'none'}. A visit is also left out when its device clock disagrees with its province (${clockDropped} visits), because some providers place Alberta customers in Vancouver. The same slip between two provinces on one clock, such as Ontario and Quebec, cannot be seen this way.`,
     income: 'Income figures use visits from November 2, 2026 on, when the calculator began to record whether the opening wage had been changed, and only visits that changed it.',
     defaults: 'The province menu starts on Ontario, so behaviour by province uses only visits located in that province and calculating it. Shift start time, days per week and hours per day start on common defaults and are not ranked.',
-    population: POP_SOURCE,
   },
   droppedPlaces: dropped,
   incomeCompare,
-  boards: { provincesPerMillion, citiesByVisits, cityHighIncome, citySalaried, provinceOvertime, provinceWeekend, days, peakHour: peak.hour, hours },
+  boards: { cityHighIncome, citySalaried, provinceOvertime, provinceWeekend, days, peakHour: peak.hour, hours },
 };
 writeFileSync('public/data/rankings/canada-usage-2026.json', JSON.stringify(out, null, 2) + '\n');
 console.log(`visits ${out.visits} · calculations ${out.calculations} · ${FROM}..${TO}`);

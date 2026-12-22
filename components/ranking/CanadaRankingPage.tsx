@@ -15,7 +15,7 @@ const RULE_LABELS: { key: keyof UsageRules; label: string }[] = [
   { key: 'location', label: 'Location' },
   { key: 'income', label: 'Income' },
   { key: 'defaults', label: 'Defaults' },
-  { key: 'population', label: 'Population' },
+  { key: 'ties', label: 'Shared ranks' },
 ];
 
 const TAKE_HOME_METHOD = `Pay after federal and provincial income tax, CPP or QPP, EI, and QPIP in Quebec, from our 2026 tax engine for a single employee paid every two weeks, with no other credits or deductions. Each pay range uses one salary: ${BRACKETS.map((b) => `${formatBracket(b)} uses ${formatMoney(TAKE_HOME_SALARY[b])}`).join('; ')}. Provinces with the same rounded amount share a rank. Your own credits and deductions change the result.`;

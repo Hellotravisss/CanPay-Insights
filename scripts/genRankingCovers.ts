@@ -53,10 +53,11 @@ async function placeCover(place: Place) {
 
 async function mainCover() {
   const first = table.rows[0];
+  const last = table.rows[table.rows.length - 1];
   const slug = 'rankings-2026-canada';
   await rankCover(slug, {
     place: 'How does your pay stack up?', rank: first.rank, ranker: `${first.name} ranks`, caption: `of ${table.rows.length} in take-home pay`,
-    text: [[`${first.name} keeps`], [formatMoney(first.net), true], [`\nof a ${salary} salary`]], foot: FOOT_PAY, tag: TAG,
+    text: [[`Same ${salary} salary:`], [`\n${formatMoney(first.net - last.net)} more`, true], ['a year than'], [`\nin ${last.name}`]], foot: FOOT_PAY, tag: TAG,
   });
   console.log(`public/blog/covers/${slug}.png`);
 }
