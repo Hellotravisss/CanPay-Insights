@@ -5743,4 +5743,108 @@ None of these are payroll changes — they land on top of whatever your paychequ
 December 2026 payment dates for CPP, OAS, the Canada Disability Benefit and the Ontario Trillium Benefit are taken directly from the [Government of Canada's benefits payment calendar](https://www.canada.ca/en/services/benefits/calendar.html). The Canada Child Benefit's December 11, 2026 date, and the full list of 2026 CCB payment dates used for comparison, are taken from the [CRA's Canada Child Benefit payment-dates page](https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/payment-dates.html). CPP amounts are from the [Government of Canada's CPP payment amounts page](https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-benefit/amount.html); OAS amounts for the October-December 2026 quarter are from the [OAS payments page](https://www.canada.ca/en/services/benefits/publicpensions/cpp/old-age-security/payments.html). The Canada Disability Benefit maximum is from our earlier coverage of its [September 2026 changes](/blog/canada-disability-benefit-changes-september-2026), itself sourced to the program's regulations. Individual CPP and OAS amounts vary by contribution history, age and income; this is general information, not financial advice — confirm your own payment date and amount in your [My Service Canada Account](https://www.canada.ca/en/employment-social-development/services/my-account.html).
 `,
   },
+  {
+    id: 'study-51',
+    slug: 'take-home-pay-90000-by-province-2026',
+    title: '$90,000 Salary: What You Actually Take Home, Province by Province (2026)',
+    subtitle:
+      'We ran a flat $90,000 salary through the same 2026 tax engine that is checked row-by-row against the CRA payroll deduction tables, in all 13 provinces and territories. Here is what is actually left to spend.',
+    excerpt:
+      'A $90,000 salary nets $69,404 a year in Nunavut but only $62,596 in Nova Scotia — a $6,808 gap, almost all of it provincial tax. Exact 2026 take-home pay, tax, and deductions for all 13 provinces and territories.',
+    metaTitle: 'Take-Home Pay on $90,000 by Province (2026)',
+    metaDescription:
+      'A $90,000 salary nets $62,596 to $69,404 depending on province in 2026, a $6,808 gap. Exact take-home pay, tax, and deductions for all 13.',
+    keywords: [
+      'take home pay 90000 canada',
+      '90000 salary after tax',
+      'take home pay by province 2026',
+      '90k salary canada tax',
+      'salary after tax canada province comparison',
+      'how much is 90000 after tax',
+    ],
+    category: 'news',
+    tags: ['Take-Home Pay', 'Provinces', 'Tax Engine', '2026'],
+    publishedAt: '2026-12-24',
+    readTime: 6,
+    imageUrl: '/blog/covers/take-home-pay-90000-by-province-2026.png',
+    directAnswer:
+      'A $90,000 salary nets between $62,596 (Nova Scotia) and $69,404 (Nunavut) after federal tax, provincial tax, CPP/QPP, and EI in 2026 — a $6,808 gap driven almost entirely by provincial income tax. Ontario nets $67,197 a year ($5,600 a month), British Columbia $68,193, Alberta $67,509, and Quebec $63,235. These are CanPay Insights’ own 2026 calculations, from the same tax engine checked row by row against the CRA’s payroll deduction tables.',
+    faq: [
+      {
+        question: 'How much is $90,000 after tax in Ontario?',
+        answer:
+          'A $90,000 salary nets $67,197 a year in Ontario in 2026, or $5,600 a month, after federal tax, Ontario tax, CPP, and EI — an effective deduction rate of 25.3%.',
+      },
+      {
+        question: 'Which province keeps the most of a $90,000 salary?',
+        answer:
+          'Nunavut. A $90,000 salary there nets $69,404 a year, a 22.9% effective deduction rate, the lowest in the country, because the territory has the lowest provincial/territorial tax rates in Canada.',
+      },
+      {
+        question: 'Which province takes the most tax from a $90,000 salary?',
+        answer:
+          'Nova Scotia. The same $90,000 salary nets just $62,596 there, a 30.4% effective deduction rate, the highest of any province or territory in 2026.',
+      },
+      {
+        question: 'How much CPP and EI do I pay on a $90,000 salary?',
+        answer:
+          'CPP and EI together come to $5,770 a year in every province except Quebec, where CPP is replaced by the Quebec Pension Plan and QPIP, totalling $6,178 — the extra $408 is Quebec’s own parental insurance premium, which the rest of Canada does not pay. At $90,000, earnings above the CPP ceiling ($74,600) and CPP2 ceiling ($85,000) no longer attract CPP, so the CPP/QPP + EI figure here is already at its 2026 maximum, the same as it would be at any higher salary.',
+      },
+      {
+        question: 'Why is federal tax lower in Quebec but take-home pay still the lowest-but-one?',
+        answer:
+          'Quebec residents get a federal tax abatement worth $1,905 on a $90,000 salary, so federal tax is $9,347 instead of $11,252 everywhere else. But Quebec’s own provincial tax on that salary is $11,240, the highest in Canada, which more than cancels out the abatement, leaving Quebec with the second-lowest take-home pay in the country.',
+      },
+      {
+        question: 'What is the gap between the best and worst province on the same salary?',
+        answer:
+          '$6,808 a year, or about $567 a month, between Nunavut ($69,404) and Nova Scotia ($62,596) on an identical $90,000 salary — almost entirely explained by provincial tax, since federal tax and CPP/EI are nearly the same everywhere.',
+      },
+    ],
+    content: `
+## A $90,000 salary is not the same paycheque everywhere
+
+Gross pay of $90,000 looks identical on an offer letter no matter where in Canada the job is. What lands in the bank account does not. We ran that exact salary — single filer, no other income, bi-weekly pay — through the CanPay Insights tax engine for all 13 provinces and territories, the same engine checked row by row against the CRA's T4032 payroll deduction tables before every release.
+
+## 2026 take-home pay on $90,000, every province and territory
+
+| Rank | Province | Take-home / year | Take-home / month | Federal tax | Provincial tax | CPP/QPP + EI | Total deductions | Effective rate |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Nunavut | **$69,404** | $5,784 | $11,252 | $3,575 | $5,770 | $20,596 | 22.9% |
+| 2 | British Columbia | **$68,193** | $5,683 | $11,252 | $4,786 | $5,770 | $21,807 | 24.2% |
+| 3 | Northwest Territories | **$68,114** | $5,676 | $11,252 | $4,864 | $5,770 | $21,886 | 24.3% |
+| 4 | Yukon | **$67,948** | $5,662 | $11,252 | $5,031 | $5,770 | $22,052 | 24.5% |
+| 5 | Alberta | **$67,509** | $5,626 | $11,252 | $5,470 | $5,770 | $22,491 | 25.0% |
+| 6 | Ontario | **$67,197** | $5,600 | $11,252 | $5,782 | $5,770 | $22,803 | 25.3% |
+| 7 | Saskatchewan | **$65,588** | $5,466 | $11,252 | $7,391 | $5,770 | $24,412 | 27.1% |
+| 8 | Manitoba | **$64,770** | $5,397 | $11,252 | $8,209 | $5,770 | $25,230 | 28.0% |
+| 9 | New Brunswick | **$64,665** | $5,389 | $11,252 | $8,314 | $5,770 | $25,335 | 28.2% |
+| 10 | Newfoundland and Labrador | **$64,227** | $5,352 | $11,252 | $8,752 | $5,770 | $25,773 | 28.6% |
+| 11 | Prince Edward Island | **$63,499** | $5,292 | $11,252 | $9,480 | $5,770 | $26,501 | 29.4% |
+| 12 | Quebec | **$63,235** | $5,270 | $9,347 | $11,240 | $6,178 | $26,765 | 29.7% |
+| 13 | Nova Scotia | **$62,596** | $5,216 | $11,252 | $10,383 | $5,770 | $27,404 | 30.4% |
+
+The spread between the best and worst outcome on an identical salary is **$6,808 a year** — about $567 a month — between Nunavut and Nova Scotia.
+
+## Why the gap is almost all provincial tax
+
+Look down the federal tax column and it barely moves: **$11,252** in every province except Quebec. CPP and EI barely move either, at **$5,770** everywhere except Quebec. The entire $6,808 spread between the best and worst province comes from provincial income tax, which ranges from **$3,575** in Nunavut to **$11,240** in Quebec — more than a threefold difference on the same income.
+
+The three territories and British Columbia take the least, because their tax brackets and basic personal amounts are more generous at this income level. Quebec and Atlantic Canada take the most, because their provincial brackets climb faster.
+
+## Quebec is a special case
+
+Quebec workers pay **$1,905 less federal tax** on $90,000 than everyone else ($9,347 instead of $11,252) — the federal abatement that exists because Quebec runs its own parental insurance (QPIP) and collects its own pension contributions (QPP) instead of relying entirely on federal programs. Quebec residents also pay **$408 more** into CPP/QPP and QPIP combined than the rest of Canada ($6,178 versus $5,770).
+
+That federal break isn't enough: **provincial tax in Quebec is the highest in the country** at $11,240 on a $90,000 salary, more than cancelling out the federal abatement. Net result: $63,235 take-home — second-lowest in Canada, just ahead of Nova Scotia.
+
+## What this does and doesn't tell you
+
+This is a single, deliberately plain scenario — one income, no RRSP contribution, no dependents, no other credits — so the 13 numbers are directly comparable to each other and to the [$75k](/blog/take-home-pay-75000-by-province-2026), [$85k](/blog/take-home-pay-85000-by-province-2026), [$100k](/blog/take-home-pay-100000-by-province-2026), and [$120k](/blog/take-home-pay-120000-by-province-2026) versions of this same study. Your own take-home pay will differ if you contribute to an RRSP, claim other credits, or have a different pay frequency. Cost of living also varies enormously between, say, Nunavut and Nova Scotia, so the province that keeps the most of your paycheque is not automatically the one where it goes furthest.
+
+## How we calculated this
+
+Every figure above comes from CanPay Insights' own 2026 tax engine — the same engine whose output is checked, row by row, against the CRA's T4032 payroll deduction tables (claim code 1, bi-weekly) for all 13 jurisdictions, plus the CRA's CPP/EI tables and Revenu Québec's source deduction tables, before any release. Figures are rounded to the nearest dollar. To see your own numbers with your actual salary, deductions, and pay frequency, use the [free take-home pay calculator](/), or jump straight to your own province: [Ontario](/ontario-paycheck-calculator), [British Columbia](/bc-paycheck-calculator), [Alberta](/alberta-paycheck-calculator), [Quebec](/quebec-paycheck-calculator), [Manitoba](/manitoba-paycheck-calculator), [Saskatchewan](/saskatchewan-paycheck-calculator), [Nova Scotia](/nova-scotia-paycheck-calculator), [New Brunswick](/new-brunswick-paycheck-calculator), [Newfoundland and Labrador](/newfoundland-paycheck-calculator), [Prince Edward Island](/pei-paycheck-calculator), [Yukon](/yukon-paycheck-calculator), [Northwest Territories](/northwest-territories-paycheck-calculator), or [Nunavut](/nunavut-paycheck-calculator). For the same comparison at other salaries, see [$75k by province](/blog/take-home-pay-75000-by-province-2026), [$85k by province](/blog/take-home-pay-85000-by-province-2026), [$100k by province](/blog/take-home-pay-100000-by-province-2026), and [$120k by province](/blog/take-home-pay-120000-by-province-2026). For a breakdown of CPP and EI specifically, see the [CPP/EI calculator](/cpp-ei-calculator) and [EI Premium Rate for 2027](/blog/ei-premium-rate-2027). This is general information, not financial advice.
+`,
+  },
 ];
