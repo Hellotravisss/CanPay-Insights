@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import NextYear from '../../../../components/ranking/NextYear';
 import ZhPayCalendar from '../../../../components/ranking/ZhPayCalendar';
 import SiteHeader from '../../../../components/site/SiteHeader';
 import SiteFooter from '../../../../components/site/SiteFooter';
@@ -32,6 +33,7 @@ export default function ZhPayCalendarPage() {
       <main className="mx-auto max-w-5xl px-4 pb-16" role="main">
         <h1 className="pb-5 pt-6 font-display text-[1.9rem] font-semibold leading-[1.2] text-ink [text-wrap:balance] md:pb-8 md:pt-12 md:text-[3rem]">2026 年，你从哪天起才给自己挣钱？</h1>
         <ZhPayCalendar takeHome={takeHome} />
+        <NextYear lang="zh" href="/?lang=zh" />
 
         <section aria-labelledby="table-title" className="mx-auto mt-12 max-w-3xl md:mt-16">
           <h2 id="table-title" className="font-display text-2xl font-semibold text-ink">年薪 {salary}，各省是哪一天</h2>

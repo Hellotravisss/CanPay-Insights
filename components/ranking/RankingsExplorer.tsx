@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { HourDial, TakeHomeMap, WeekColumns } from './RankingVisuals';
 import UsageBoard from './UsageBoard';
 import PayCards from './PayCards';
+import NextYear from './NextYear';
 import { geoPlace } from '../../lib/geoPlace';
 import {
   BRACKETS, CALCULATOR_SLUG, DEFAULT_BRACKET, PROVINCES,
@@ -301,6 +302,7 @@ export default function RankingsExplorer({
       <div className="mt-8 md:mt-12">
         <PayCards lang="en" takeHome={takeHome} province={province} onProvince={onProvince} pay={pay} onPay={onPay} place={place} />
         <p className="mt-3 text-sm text-mute"><a href="/zh/rankings/canada-2026" hrefLang="zh-Hans" lang="zh-Hans" className="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">中文版工资日历</a></p>
+        <NextYear lang="en" href={cta.href} />
       </div>
 
       <div className="mx-auto max-w-4xl">

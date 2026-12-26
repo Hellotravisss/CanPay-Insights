@@ -2304,6 +2304,13 @@
    "page": "/rankings/canada-2026",
    "text": "Download every row (JSON)",
    "backing": "not-a-claim"
+  },
+  {
+   "page": "/rankings/canada-2026",
+   "text": "Work out your pay now and it counts, anonymously, toward the 2027 rankings.",
+   "backing": "manual",
+   "note": "Read 2026-12-25: App.tsx records one anonymous event per settled calculation after an input is edited (lib/telemetry.ts; not for browsers that opted out). buildUsageRankings.mjs says the 2027 boards start the day after the 2026 window ends; true only while 2027 boards are planned.",
+   "reviewed": "2026-12-25"
   }
  ]
 }

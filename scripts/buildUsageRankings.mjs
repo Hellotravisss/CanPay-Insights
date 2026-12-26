@@ -48,6 +48,8 @@ const MIN_BURST = 20;
 const MIN_SHARE = 50;
 // The "where does my pay sit" comparison splits a group seven ways, so it needs a bigger group.
 const MIN_COMPARE = 100;
+// The 2026 pages (NextYear.tsx) promise that a calculation made after the 2026 boards closed counts
+// toward 2027, so the 2027 boards must start on the day after the published 2026 window ends.
 const FROM = '2026-08-07';
 // wage_edited exists from this date. Earlier hourly visits cannot be told from the untouched
 // default, and keeping only their annual-salary neighbours would tilt the income boards upward.
