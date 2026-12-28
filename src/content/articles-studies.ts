@@ -5847,4 +5847,143 @@ This is a single, deliberately plain scenario — one income, no RRSP contributi
 Every figure above comes from CanPay Insights' own 2026 tax engine — the same engine whose output is checked, row by row, against the CRA's T4032 payroll deduction tables (claim code 1, bi-weekly) for all 13 jurisdictions, plus the CRA's CPP/EI tables and Revenu Québec's source deduction tables, before any release. Figures are rounded to the nearest dollar. To see your own numbers with your actual salary, deductions, and pay frequency, use the [free take-home pay calculator](/), or jump straight to your own province: [Ontario](/ontario-paycheck-calculator), [British Columbia](/bc-paycheck-calculator), [Alberta](/alberta-paycheck-calculator), [Quebec](/quebec-paycheck-calculator), [Manitoba](/manitoba-paycheck-calculator), [Saskatchewan](/saskatchewan-paycheck-calculator), [Nova Scotia](/nova-scotia-paycheck-calculator), [New Brunswick](/new-brunswick-paycheck-calculator), [Newfoundland and Labrador](/newfoundland-paycheck-calculator), [Prince Edward Island](/pei-paycheck-calculator), [Yukon](/yukon-paycheck-calculator), [Northwest Territories](/northwest-territories-paycheck-calculator), or [Nunavut](/nunavut-paycheck-calculator). For the same comparison at other salaries, see [$75k by province](/blog/take-home-pay-75000-by-province-2026), [$85k by province](/blog/take-home-pay-85000-by-province-2026), [$100k by province](/blog/take-home-pay-100000-by-province-2026), and [$120k by province](/blog/take-home-pay-120000-by-province-2026). For a breakdown of CPP and EI specifically, see the [CPP/EI calculator](/cpp-ei-calculator) and [EI Premium Rate for 2027](/blog/ei-premium-rate-2027). This is general information, not financial advice.
 `,
   },
+  {
+    id: 'study-52',
+    slug: 'qpp-qpip-rates-2027-confirmed',
+    title: "Quebec's 2027 QPP and QPIP Confirmed: Your Max Deduction Rises $157, While CPP Falls Everywhere Else",
+    subtitle:
+      "Revenu Québec and Retraite Québec have posted Quebec's 2027 payroll numbers: the QPP ceiling rises to $76,700 and the parental insurance (QPIP) ceiling to $106,000. Quebec's own rate cut already happened in 2026, so there's no second cut to offset the higher ceilings this year — unlike the rest of Canada's CPP, which falls under a separate federal cut taking effect the same month.",
+    excerpt:
+      "Quebec's 2027 QPP and QPIP numbers are confirmed: the QPP earnings ceiling rises to $76,700 and the QPIP insurable-earnings ceiling to $106,000, pushing a Quebec worker's maximum combined deduction up $157.20, to $5,495.40. Outside Quebec, the CPP maximum is actually falling $9.45 in 2027 — Quebec's own rate cut already happened in 2026, so it gets none of that offset.",
+    metaTitle: "Quebec's 2027 QPP Max Rises $157 as CPP Falls",
+    metaDescription:
+      "Revenu Québec confirms 2027 QPP and QPIP ceilings rise to $76,700 and $106,000. A Quebec worker's max deduction rises $157.20 in 2027, to $5,495.40.",
+    keywords: [
+      'qpp 2027',
+      'qpip 2027 quebec',
+      'quebec pension plan 2027',
+      'quebec parental insurance plan 2027',
+      'qpp maximum contribution 2027',
+      'quebec payroll deductions 2027',
+    ],
+    category: 'news',
+    tags: ['QPP', 'QPIP', 'Quebec', 'Payroll Deductions', '2027'],
+    publishedAt: '2026-12-28',
+    readTime: 7,
+    imageUrl: '/blog/covers/qpp-qpip-rates-2027-confirmed.png',
+    directAnswer:
+      "Quebec's 2027 payroll numbers are confirmed: the Quebec Pension Plan (QPP) earnings ceiling rises to $76,700 (from $74,600) and the Québec Parental Insurance Plan (QPIP) maximum insurable earnings rises to $106,000 (from $103,000), both effective January 1, 2027. Because Quebec's QPP contribution rate already fell in 2026 and holds flat for 2027 — unlike the rest of Canada's CPP, which gets its own rate cut this year — the maximum combined QPP + QPIP deduction for a Quebec worker actually rises $157.20 in 2027, to $5,495.40, even as the maximum CPP deduction outside Quebec falls $9.45, to $4,637.00.",
+    faq: [
+      {
+        question: 'What is the 2027 QPP earnings ceiling?',
+        answer:
+          "$76,700, up from $74,600 in 2026 — confirmed on Retraite Québec's Québec Pension Plan figures page and Revenu Québec's 2027 principal-changes page, a $2,100 increase that matches the federal CPP's own ceiling increase for the same year. The basic exemption stays at $3,500, and the upper ceiling (QPP's own version of CPP2) climbs to $87,400 in 2027, from $85,000.",
+      },
+      {
+        question: "Why does Quebec's maximum QPP deduction go up in 2027 when CPP's maximum is going down?",
+        answer:
+          "Because only one of the two inputs moved for Quebec. Quebec cut its QPP contribution rate once already, from 10.8% to 10.6% combined (5.3% employee), effective January 1, 2026 — so there is no second cut scheduled for 2027. The federal CPP rate, by contrast, gets cut specifically for 2027 (from 5.95% to 5.75% on the employee side) under Bill C-30, covered in our [CPP 2027 ceiling piece](/blog/cpp-2027-ceiling-confirmed). With Quebec's rate flat and its ceiling rising $2,100, the maximum QPP contribution rises; with CPP's rate falling by more than its ceiling rose, the federal maximum actually falls.",
+      },
+      {
+        question: 'How much is the maximum QPP contribution in 2027?',
+        answer:
+          '$5,039.60 for an employee at or above the top ceiling — up $144.30 from $4,895.30 in 2026. That is made up of $4,611.60 on the base-plus-first-additional portion (6.3% of the $73,200 between the $3,500 exemption and the $76,700 ceiling) plus $428.00 on the second-additional portion (4% of the $10,700 between $76,700 and $87,400).',
+      },
+      {
+        question: 'What is the 2027 QPIP (parental insurance) maximum?',
+        answer:
+          'The maximum covered earnings for QPIP rise to $106,000 in 2027, from $103,000. The employee premium rate holds at 0.430%, which pushes the maximum employee QPIP premium to $455.80 in 2027. The employer rate also holds, at 0.602%, for a maximum employer premium of $638.12 in 2027.',
+      },
+      {
+        question: "What's the combined hit to a Quebec worker's paycheque in 2027?",
+        answer:
+          'QPP and QPIP together, a Quebec worker at or above both ceilings pays a maximum of $5,495.40 in 2027. That is up $157.20 from the combined maximum the year before. Quebec workers also pay federal EI at a separately reduced rate — confirmed at $913.32 maximum for 2027 — covered in our [EI Premium Rate for 2027](/blog/ei-premium-rate-2027) piece.',
+      },
+      {
+        question: 'Does this affect my 2026 paycheque right now?',
+        answer:
+          'No. Every figure here takes effect with pay dated January 1, 2027 or later. Your 2026 QPP deduction stays at 6.3% up to $74,600 plus 4% up to $85,000, and your 2026 QPIP premium stays at 0.430% up to $103,000, exactly as it has been all year.',
+      },
+    ],
+    content: `
+## Quebec's own 2027 numbers, confirmed separately from the rest of Canada's
+
+Quebec runs its own payroll system alongside the federal one — the Quebec Pension Plan (QPP) instead of CPP, and the Québec Parental Insurance Plan (QPIP) layered on top of a reduced federal EI rate. Retraite Québec and Revenu Québec have now posted the confirmed 2027 figures for both, and they tell a different story than the rest of Canada's.
+
+**Pension plan contributions**
+
+| Figure | 2026 | 2027 | Change |
+| --- | --- | --- | --- |
+| Earnings ceiling | $74,600 | **$76,700** | +$2,100 |
+| Upper earnings ceiling | $85,000 | **$87,400** | +$2,400 |
+| Basic exemption | $3,500 | $3,500 | No change |
+| Rate on earnings up to the ceiling (employee) | 6.3% | 6.3% | No change |
+| Rate on earnings in the upper band (employee) | 4% | 4% | No change |
+| **Max contribution (employee)** | $4,895.30 | **$5,039.60** | **+$144.30** |
+
+**Parental leave premiums**
+
+| Figure | 2026 | 2027 | Change |
+| --- | --- | --- | --- |
+| Maximum covered earnings | $103,000 | **$106,000** | +$3,000 |
+| Employee premium rate | 0.430% | 0.430% | No change |
+| **Max premium (employee)** | $442.90 | **$455.80** | **+$12.90** |
+| Employer premium rate | 0.602% | 0.602% | No change |
+| **Max premium (employer)** | $620.06 | **$638.12** | **+$18.06** |
+
+**Combined**
+
+| | 2026 | 2027 | Change |
+| --- | --- | --- | --- |
+| **Combined max, both programs (employee)** | $5,338.20 | **$5,495.40** | **+$157.20** |
+
+## Why Quebec's maximum rises while CPP's falls
+
+Everywhere else in Canada, the maximum CPP deduction is actually *falling* for 2027 — from $4,646.45 to $4,637.00, a $9.45 drop — because a legislated rate cut (Bill C-30, 5.95% to 5.75% on the employee side) outweighs the usual ceiling increase. We covered that in detail in [CPP's 2027 ceiling confirmed](/blog/cpp-2027-ceiling-confirmed).
+
+Quebec doesn't get that offset in 2027, because it already used its own rate cut the year before: Quebec dropped the combined QPP rate from 10.8% to 10.6% (5.3% employee) effective January 1, 2026. With that cut already banked and no second one scheduled for 2027, only the usual indexed ceiling increase applies — and a higher ceiling with a flat rate simply means a bigger maximum deduction, the normal pattern CPP itself followed in every year before this one.
+
+## What the QPP ceiling increase means by salary
+
+Because the *rate* itself didn't change, most incomes see no change at all in 2027 — only earnings above the old $74,600 ceiling feel it:
+
+| Annual salary | 2026 | 2027 | Change |
+| --- | --- | --- | --- |
+| $40,000 | $2,299.50 | $2,299.50 | $0.00 |
+| $60,000 | $3,559.50 | $3,559.50 | $0.00 |
+| $74,600 | $4,479.30 | $4,479.30 | $0.00 |
+| $76,700 | $4,563.30 | $4,611.60 | +$48.30 |
+| $85,000 | $4,895.30 | $4,943.60 | +$48.30 |
+| $87,400 or more | $4,895.30 | $5,039.60 | +$144.30 |
+
+*Figures assume a single employment income with no other exempt periods. The earlier maximum is reached at $85,000 of earnings; the later one at $87,400.*
+
+## QPIP: the same pattern, a smaller number
+
+The companion program layered on top works the same way — a flat rate up to an earnings ceiling, no basic exemption. The rate itself is unchanged for 2027; only the ceiling increase moves the maximum:
+
+| Annual salary | 2026 | 2027 | Change |
+| --- | --- | --- | --- |
+| $40,000 | $172.00 | $172.00 | $0.00 |
+| $80,000 | $344.00 | $344.00 | $0.00 |
+| $103,000 | $442.90 | $442.90 | $0.00 |
+| $106,000 or more | $442.90 | $455.80 | +$12.90 |
+
+## The combined picture for a Quebec worker at the top
+
+Stack QPP and QPIP together, and a Quebec worker earning $106,000 or more pays a maximum of **$5,495.40** toward these two programs alone in 2027. That is **$157.20** more than the combined maximum paid the year before. Quebec workers also pay federal EI, but at a separately reduced rate — confirmed at a $913.32 maximum for 2027 — rather than the regular EI rate everyone else pays; see [EI Premium Rate for 2027](/blog/ei-premium-rate-2027) for that figure and how it's calculated.
+
+## None of this touches a 2026 paycheque
+
+Every figure above takes effect with pay dated January 1, 2027 or later. Your 2026 QPP deduction stays at 6.3% up to $74,600 plus 4% up to $85,000, and your 2026 QPIP premium stays at 0.430% up to $103,000, exactly as it has been all year.
+
+## See it against your own paycheque
+
+For your exact 2026 take-home pay under today's Quebec rules, use the [free take-home pay calculator](/) or the dedicated [Quebec paycheck calculator](/quebec-paycheck-calculator), or break out CPP/QPP and EI on their own with the [CPP & EI calculator](/cpp-ei-calculator).
+
+## Sources & disclaimer
+
+The 2026 Quebec Pension Plan figures (maximum pensionable earnings $74,600, basic exemption $3,500, upper ceiling $85,000, combined base-plus-first-additional rate 6.3%, second-additional rate 4%, and the resulting $4,895 maximum employee contribution) are quoted directly from Retraite Québec's [Québec Pension Plan figures](https://www.retraitequebec.gouv.qc.ca/en/programs/quebec-pension-plan/quebec-pension-plan-figures) page. The confirmed 2027 figures (QPP ceiling $76,700, upper ceiling $87,400, QPIP maximum covered earnings $106,000, and the unchanged QPP and QPIP rates) are from Revenu Québec's ["Principal Changes for 2027"](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2027/) page. That page states it covers tax changes announced before December 11, 2026. The 2026 QPIP maximum covered earnings ($103,000) and employee premium rate (0.430%) are from Revenu Québec's [QPIP maximum insurable earnings and premium rate](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/qpip-premiums/maximum-insurable-earnings-and-premium-rate/) page. The federal CPP comparison figures are from our prior reporting in [CPP's 2027 ceiling confirmed](/blog/cpp-2027-ceiling-confirmed), itself sourced to the CRA. The Quebec EI rate figure is from [EI Premium Rate for 2027](/blog/ei-premium-rate-2027), sourced to the Canada Employment Insurance Commission. All dollar maximums by salary band are CanPay Insights' own arithmetic applying the confirmed rates and ceilings; this is general information, not tax advice.
+`,
+  },
 ];
