@@ -5743,4 +5743,247 @@ None of these are payroll changes — they land on top of whatever your paychequ
 December 2026 payment dates for CPP, OAS, the Canada Disability Benefit and the Ontario Trillium Benefit are taken directly from the [Government of Canada's benefits payment calendar](https://www.canada.ca/en/services/benefits/calendar.html). The Canada Child Benefit's December 11, 2026 date, and the full list of 2026 CCB payment dates used for comparison, are taken from the [CRA's Canada Child Benefit payment-dates page](https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/payment-dates.html). CPP amounts are from the [Government of Canada's CPP payment amounts page](https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-benefit/amount.html); OAS amounts for the October-December 2026 quarter are from the [OAS payments page](https://www.canada.ca/en/services/benefits/publicpensions/cpp/old-age-security/payments.html). The Canada Disability Benefit maximum is from our earlier coverage of its [September 2026 changes](/blog/canada-disability-benefit-changes-september-2026), itself sourced to the program's regulations. Individual CPP and OAS amounts vary by contribution history, age and income; this is general information, not financial advice — confirm your own payment date and amount in your [My Service Canada Account](https://www.canada.ca/en/employment-social-development/services/my-account.html).
 `,
   },
+  {
+    id: 'study-51',
+    slug: 'take-home-pay-90000-by-province-2026',
+    title: '$90,000 Salary: What You Actually Take Home, Province by Province (2026)',
+    subtitle:
+      'We ran a flat $90,000 salary through the same 2026 tax engine that is checked row-by-row against the CRA payroll deduction tables, in all 13 provinces and territories. Here is what is actually left to spend.',
+    excerpt:
+      'A $90,000 salary nets $69,404 a year in Nunavut but only $62,596 in Nova Scotia — a $6,808 gap, almost all of it provincial tax. Exact 2026 take-home pay, tax, and deductions for all 13 provinces and territories.',
+    metaTitle: 'Take-Home Pay on $90,000 by Province (2026)',
+    metaDescription:
+      'A $90,000 salary nets $62,596 to $69,404 depending on province in 2026, a $6,808 gap. Exact take-home pay, tax, and deductions for all 13.',
+    keywords: [
+      'take home pay 90000 canada',
+      '90000 salary after tax',
+      'take home pay by province 2026',
+      '90k salary canada tax',
+      'salary after tax canada province comparison',
+      'how much is 90000 after tax',
+    ],
+    category: 'news',
+    tags: ['Take-Home Pay', 'Provinces', 'Tax Engine', '2026'],
+    publishedAt: '2026-12-24',
+    readTime: 6,
+    imageUrl: '/blog/covers/take-home-pay-90000-by-province-2026.png',
+    directAnswer:
+      'A $90,000 salary nets between $62,596 (Nova Scotia) and $69,404 (Nunavut) after federal tax, provincial tax, CPP/QPP, and EI in 2026 — a $6,808 gap driven almost entirely by provincial income tax. Ontario nets $67,197 a year ($5,600 a month), British Columbia $68,193, Alberta $67,509, and Quebec $63,235. These are CanPay Insights’ own 2026 calculations, from the same tax engine checked row by row against the CRA’s payroll deduction tables.',
+    faq: [
+      {
+        question: 'How much is $90,000 after tax in Ontario?',
+        answer:
+          'A $90,000 salary nets $67,197 a year in Ontario in 2026, or $5,600 a month, after federal tax, Ontario tax, CPP, and EI — an effective deduction rate of 25.3%.',
+      },
+      {
+        question: 'Which province keeps the most of a $90,000 salary?',
+        answer:
+          'Nunavut. A $90,000 salary there nets $69,404 a year, a 22.9% effective deduction rate, the lowest in the country, because the territory has the lowest provincial/territorial tax rates in Canada.',
+      },
+      {
+        question: 'Which province takes the most tax from a $90,000 salary?',
+        answer:
+          'Nova Scotia. The same $90,000 salary nets just $62,596 there, a 30.4% effective deduction rate, the highest of any province or territory in 2026.',
+      },
+      {
+        question: 'How much CPP and EI do I pay on a $90,000 salary?',
+        answer:
+          'CPP and EI together come to $5,770 a year in every province except Quebec, where CPP is replaced by the Quebec Pension Plan and QPIP, totalling $6,178 — the extra $408 is Quebec’s own parental insurance premium, which the rest of Canada does not pay. At $90,000, earnings above the CPP ceiling ($74,600) and CPP2 ceiling ($85,000) no longer attract CPP, so the CPP/QPP + EI figure here is already at its 2026 maximum, the same as it would be at any higher salary.',
+      },
+      {
+        question: 'Why is federal tax lower in Quebec but take-home pay still the lowest-but-one?',
+        answer:
+          'Quebec residents get a federal tax abatement worth $1,905 on a $90,000 salary, so federal tax is $9,347 instead of $11,252 everywhere else. But Quebec’s own provincial tax on that salary is $11,240, the highest in Canada, which more than cancels out the abatement, leaving Quebec with the second-lowest take-home pay in the country.',
+      },
+      {
+        question: 'What is the gap between the best and worst province on the same salary?',
+        answer:
+          '$6,808 a year, or about $567 a month, between Nunavut ($69,404) and Nova Scotia ($62,596) on an identical $90,000 salary — almost entirely explained by provincial tax, since federal tax and CPP/EI are nearly the same everywhere.',
+      },
+    ],
+    content: `
+## A $90,000 salary is not the same paycheque everywhere
+
+Gross pay of $90,000 looks identical on an offer letter no matter where in Canada the job is. What lands in the bank account does not. We ran that exact salary — single filer, no other income, bi-weekly pay — through the CanPay Insights tax engine for all 13 provinces and territories, the same engine checked row by row against the CRA's T4032 payroll deduction tables before every release.
+
+## 2026 take-home pay on $90,000, every province and territory
+
+| Rank | Province | Take-home / year | Take-home / month | Federal tax | Provincial tax | CPP/QPP + EI | Total deductions | Effective rate |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Nunavut | **$69,404** | $5,784 | $11,252 | $3,575 | $5,770 | $20,596 | 22.9% |
+| 2 | British Columbia | **$68,193** | $5,683 | $11,252 | $4,786 | $5,770 | $21,807 | 24.2% |
+| 3 | Northwest Territories | **$68,114** | $5,676 | $11,252 | $4,864 | $5,770 | $21,886 | 24.3% |
+| 4 | Yukon | **$67,948** | $5,662 | $11,252 | $5,031 | $5,770 | $22,052 | 24.5% |
+| 5 | Alberta | **$67,509** | $5,626 | $11,252 | $5,470 | $5,770 | $22,491 | 25.0% |
+| 6 | Ontario | **$67,197** | $5,600 | $11,252 | $5,782 | $5,770 | $22,803 | 25.3% |
+| 7 | Saskatchewan | **$65,588** | $5,466 | $11,252 | $7,391 | $5,770 | $24,412 | 27.1% |
+| 8 | Manitoba | **$64,770** | $5,397 | $11,252 | $8,209 | $5,770 | $25,230 | 28.0% |
+| 9 | New Brunswick | **$64,665** | $5,389 | $11,252 | $8,314 | $5,770 | $25,335 | 28.2% |
+| 10 | Newfoundland and Labrador | **$64,227** | $5,352 | $11,252 | $8,752 | $5,770 | $25,773 | 28.6% |
+| 11 | Prince Edward Island | **$63,499** | $5,292 | $11,252 | $9,480 | $5,770 | $26,501 | 29.4% |
+| 12 | Quebec | **$63,235** | $5,270 | $9,347 | $11,240 | $6,178 | $26,765 | 29.7% |
+| 13 | Nova Scotia | **$62,596** | $5,216 | $11,252 | $10,383 | $5,770 | $27,404 | 30.4% |
+
+The spread between the best and worst outcome on an identical salary is **$6,808 a year** — about $567 a month — between Nunavut and Nova Scotia.
+
+## Why the gap is almost all provincial tax
+
+Look down the federal tax column and it barely moves: **$11,252** in every province except Quebec. CPP and EI barely move either, at **$5,770** everywhere except Quebec. The entire $6,808 spread between the best and worst province comes from provincial income tax, which ranges from **$3,575** in Nunavut to **$11,240** in Quebec — more than a threefold difference on the same income.
+
+The three territories and British Columbia take the least, because their tax brackets and basic personal amounts are more generous at this income level. Quebec and Atlantic Canada take the most, because their provincial brackets climb faster.
+
+## Quebec is a special case
+
+Quebec workers pay **$1,905 less federal tax** on $90,000 than everyone else ($9,347 instead of $11,252) — the federal abatement that exists because Quebec runs its own parental insurance (QPIP) and collects its own pension contributions (QPP) instead of relying entirely on federal programs. Quebec residents also pay **$408 more** into CPP/QPP and QPIP combined than the rest of Canada ($6,178 versus $5,770).
+
+That federal break isn't enough: **provincial tax in Quebec is the highest in the country** at $11,240 on a $90,000 salary, more than cancelling out the federal abatement. Net result: $63,235 take-home — second-lowest in Canada, just ahead of Nova Scotia.
+
+## What this does and doesn't tell you
+
+This is a single, deliberately plain scenario — one income, no RRSP contribution, no dependents, no other credits — so the 13 numbers are directly comparable to each other and to the [$75k](/blog/take-home-pay-75000-by-province-2026), [$85k](/blog/take-home-pay-85000-by-province-2026), [$100k](/blog/take-home-pay-100000-by-province-2026), and [$120k](/blog/take-home-pay-120000-by-province-2026) versions of this same study. Your own take-home pay will differ if you contribute to an RRSP, claim other credits, or have a different pay frequency. Cost of living also varies enormously between, say, Nunavut and Nova Scotia, so the province that keeps the most of your paycheque is not automatically the one where it goes furthest.
+
+## How we calculated this
+
+Every figure above comes from CanPay Insights' own 2026 tax engine — the same engine whose output is checked, row by row, against the CRA's T4032 payroll deduction tables (claim code 1, bi-weekly) for all 13 jurisdictions, plus the CRA's CPP/EI tables and Revenu Québec's source deduction tables, before any release. Figures are rounded to the nearest dollar. To see your own numbers with your actual salary, deductions, and pay frequency, use the [free take-home pay calculator](/), or jump straight to your own province: [Ontario](/ontario-paycheck-calculator), [British Columbia](/bc-paycheck-calculator), [Alberta](/alberta-paycheck-calculator), [Quebec](/quebec-paycheck-calculator), [Manitoba](/manitoba-paycheck-calculator), [Saskatchewan](/saskatchewan-paycheck-calculator), [Nova Scotia](/nova-scotia-paycheck-calculator), [New Brunswick](/new-brunswick-paycheck-calculator), [Newfoundland and Labrador](/newfoundland-paycheck-calculator), [Prince Edward Island](/pei-paycheck-calculator), [Yukon](/yukon-paycheck-calculator), [Northwest Territories](/northwest-territories-paycheck-calculator), or [Nunavut](/nunavut-paycheck-calculator). For the same comparison at other salaries, see [$75k by province](/blog/take-home-pay-75000-by-province-2026), [$85k by province](/blog/take-home-pay-85000-by-province-2026), [$100k by province](/blog/take-home-pay-100000-by-province-2026), and [$120k by province](/blog/take-home-pay-120000-by-province-2026). For a breakdown of CPP and EI specifically, see the [CPP/EI calculator](/cpp-ei-calculator) and [EI Premium Rate for 2027](/blog/ei-premium-rate-2027). This is general information, not financial advice.
+`,
+  },
+  {
+    id: 'study-52',
+    slug: 'qpp-qpip-rates-2027-confirmed',
+    title: "Quebec's 2027 QPP and QPIP Confirmed: Your Max Deduction Rises $157, While CPP Falls Everywhere Else",
+    subtitle:
+      "Revenu Québec and Retraite Québec have posted Quebec's 2027 payroll numbers: the QPP ceiling rises to $76,700 and the parental insurance (QPIP) ceiling to $106,000. Quebec's own rate cut already happened in 2026, so there's no second cut to offset the higher ceilings this year — unlike the rest of Canada's CPP, which falls under a separate federal cut taking effect the same month.",
+    excerpt:
+      "Quebec's 2027 QPP and QPIP numbers are confirmed: the QPP earnings ceiling rises to $76,700 and the QPIP insurable-earnings ceiling to $106,000, pushing a Quebec worker's maximum combined deduction up $157.20, to $5,495.40. Outside Quebec, the CPP maximum is actually falling $9.45 in 2027 — Quebec's own rate cut already happened in 2026, so it gets none of that offset.",
+    metaTitle: "Quebec's 2027 QPP Max Rises $157 as CPP Falls",
+    metaDescription:
+      "Revenu Québec confirms 2027 QPP and QPIP ceilings rise to $76,700 and $106,000. A Quebec worker's max deduction rises $157.20 in 2027, to $5,495.40.",
+    keywords: [
+      'qpp 2027',
+      'qpip 2027 quebec',
+      'quebec pension plan 2027',
+      'quebec parental insurance plan 2027',
+      'qpp maximum contribution 2027',
+      'quebec payroll deductions 2027',
+    ],
+    category: 'news',
+    tags: ['QPP', 'QPIP', 'Quebec', 'Payroll Deductions', '2027'],
+    publishedAt: '2026-12-28',
+    readTime: 7,
+    imageUrl: '/blog/covers/qpp-qpip-rates-2027-confirmed.png',
+    directAnswer:
+      "Quebec's 2027 payroll numbers are confirmed: the Quebec Pension Plan (QPP) earnings ceiling rises to $76,700 (from $74,600) and the Québec Parental Insurance Plan (QPIP) maximum insurable earnings rises to $106,000 (from $103,000), both effective January 1, 2027. Because Quebec's QPP contribution rate already fell in 2026 and holds flat for 2027 — unlike the rest of Canada's CPP, which gets its own rate cut this year — the maximum combined QPP + QPIP deduction for a Quebec worker actually rises $157.20 in 2027, to $5,495.40, even as the maximum CPP deduction outside Quebec falls $9.45, to $4,637.00.",
+    faq: [
+      {
+        question: 'What is the 2027 QPP earnings ceiling?',
+        answer:
+          "$76,700, up from $74,600 in 2026 — confirmed on Retraite Québec's Québec Pension Plan figures page and Revenu Québec's 2027 principal-changes page, a $2,100 increase that matches the federal CPP's own ceiling increase for the same year. The basic exemption stays at $3,500, and the upper ceiling (QPP's own version of CPP2) climbs to $87,400 in 2027, from $85,000.",
+      },
+      {
+        question: "Why does Quebec's maximum QPP deduction go up in 2027 when CPP's maximum is going down?",
+        answer:
+          "Because only one of the two inputs moved for Quebec. Quebec cut its QPP contribution rate once already, from 10.8% to 10.6% combined (5.3% employee), effective January 1, 2026 — so there is no second cut scheduled for 2027. The federal CPP rate, by contrast, gets cut specifically for 2027 (from 5.95% to 5.75% on the employee side) under Bill C-30, covered in our [CPP 2027 ceiling piece](/blog/cpp-2027-ceiling-confirmed). With Quebec's rate flat and its ceiling rising $2,100, the maximum QPP contribution rises; with CPP's rate falling by more than its ceiling rose, the federal maximum actually falls.",
+      },
+      {
+        question: 'How much is the maximum QPP contribution in 2027?',
+        answer:
+          '$5,039.60 for an employee at or above the top ceiling — up $144.30 from $4,895.30 in 2026. That is made up of $4,611.60 on the base-plus-first-additional portion (6.3% of the $73,200 between the $3,500 exemption and the $76,700 ceiling) plus $428.00 on the second-additional portion (4% of the $10,700 between $76,700 and $87,400).',
+      },
+      {
+        question: 'What is the 2027 QPIP (parental insurance) maximum?',
+        answer:
+          'The maximum covered earnings for QPIP rise to $106,000 in 2027, from $103,000. The employee premium rate holds at 0.430%, which pushes the maximum employee QPIP premium to $455.80 in 2027. The employer rate also holds, at 0.602%, for a maximum employer premium of $638.12 in 2027.',
+      },
+      {
+        question: "What's the combined hit to a Quebec worker's paycheque in 2027?",
+        answer:
+          'QPP and QPIP together, a Quebec worker at or above both ceilings pays a maximum of $5,495.40 in 2027. That is up $157.20 from the combined maximum the year before. Quebec workers also pay federal EI at a separately reduced rate — confirmed at $913.32 maximum for 2027 — covered in our [EI Premium Rate for 2027](/blog/ei-premium-rate-2027) piece.',
+      },
+      {
+        question: 'Does this affect my 2026 paycheque right now?',
+        answer:
+          'No. Every figure here takes effect with pay dated January 1, 2027 or later. Your 2026 QPP deduction stays at 6.3% up to $74,600 plus 4% up to $85,000, and your 2026 QPIP premium stays at 0.430% up to $103,000, exactly as it has been all year.',
+      },
+    ],
+    content: `
+## Quebec's own 2027 numbers, confirmed separately from the rest of Canada's
+
+Quebec runs its own payroll system alongside the federal one — the Quebec Pension Plan (QPP) instead of CPP, and the Québec Parental Insurance Plan (QPIP) layered on top of a reduced federal EI rate. Retraite Québec and Revenu Québec have now posted the confirmed 2027 figures for both, and they tell a different story than the rest of Canada's.
+
+**Pension plan contributions**
+
+| Figure | 2026 | 2027 | Change |
+| --- | --- | --- | --- |
+| Earnings ceiling | $74,600 | **$76,700** | +$2,100 |
+| Upper earnings ceiling | $85,000 | **$87,400** | +$2,400 |
+| Basic exemption | $3,500 | $3,500 | No change |
+| Rate on earnings up to the ceiling (employee) | 6.3% | 6.3% | No change |
+| Rate on earnings in the upper band (employee) | 4% | 4% | No change |
+| **Max contribution (employee)** | $4,895.30 | **$5,039.60** | **+$144.30** |
+
+**Parental leave premiums**
+
+| Figure | 2026 | 2027 | Change |
+| --- | --- | --- | --- |
+| Maximum covered earnings | $103,000 | **$106,000** | +$3,000 |
+| Employee premium rate | 0.430% | 0.430% | No change |
+| **Max premium (employee)** | $442.90 | **$455.80** | **+$12.90** |
+| Employer premium rate | 0.602% | 0.602% | No change |
+| **Max premium (employer)** | $620.06 | **$638.12** | **+$18.06** |
+
+**Combined**
+
+| | 2026 | 2027 | Change |
+| --- | --- | --- | --- |
+| **Combined max, both programs (employee)** | $5,338.20 | **$5,495.40** | **+$157.20** |
+
+## Why Quebec's maximum rises while CPP's falls
+
+Everywhere else in Canada, the maximum CPP deduction is actually *falling* for 2027 — from $4,646.45 to $4,637.00, a $9.45 drop — because a legislated rate cut (Bill C-30, 5.95% to 5.75% on the employee side) outweighs the usual ceiling increase. We covered that in detail in [CPP's 2027 ceiling confirmed](/blog/cpp-2027-ceiling-confirmed).
+
+Quebec doesn't get that offset in 2027, because it already used its own rate cut the year before: Quebec dropped the combined QPP rate from 10.8% to 10.6% (5.3% employee) effective January 1, 2026. With that cut already banked and no second one scheduled for 2027, only the usual indexed ceiling increase applies — and a higher ceiling with a flat rate simply means a bigger maximum deduction, the normal pattern CPP itself followed in every year before this one.
+
+## What the QPP ceiling increase means by salary
+
+Because the *rate* itself didn't change, most incomes see no change at all in 2027 — only earnings above the old $74,600 ceiling feel it:
+
+| Annual salary | 2026 | 2027 | Change |
+| --- | --- | --- | --- |
+| $40,000 | $2,299.50 | $2,299.50 | $0.00 |
+| $60,000 | $3,559.50 | $3,559.50 | $0.00 |
+| $74,600 | $4,479.30 | $4,479.30 | $0.00 |
+| $76,700 | $4,563.30 | $4,611.60 | +$48.30 |
+| $85,000 | $4,895.30 | $4,943.60 | +$48.30 |
+| $87,400 or more | $4,895.30 | $5,039.60 | +$144.30 |
+
+*Figures assume a single employment income with no other exempt periods. The earlier maximum is reached at $85,000 of earnings; the later one at $87,400.*
+
+## QPIP: the same pattern, a smaller number
+
+The companion program layered on top works the same way — a flat rate up to an earnings ceiling, no basic exemption. The rate itself is unchanged for 2027; only the ceiling increase moves the maximum:
+
+| Annual salary | 2026 | 2027 | Change |
+| --- | --- | --- | --- |
+| $40,000 | $172.00 | $172.00 | $0.00 |
+| $80,000 | $344.00 | $344.00 | $0.00 |
+| $103,000 | $442.90 | $442.90 | $0.00 |
+| $106,000 or more | $442.90 | $455.80 | +$12.90 |
+
+## The combined picture for a Quebec worker at the top
+
+Stack QPP and QPIP together, and a Quebec worker earning $106,000 or more pays a maximum of **$5,495.40** toward these two programs alone in 2027. That is **$157.20** more than the combined maximum paid the year before. Quebec workers also pay federal EI, but at a separately reduced rate — confirmed at a $913.32 maximum for 2027 — rather than the regular EI rate everyone else pays; see [EI Premium Rate for 2027](/blog/ei-premium-rate-2027) for that figure and how it's calculated.
+
+## None of this touches a 2026 paycheque
+
+Every figure above takes effect with pay dated January 1, 2027 or later. Your 2026 QPP deduction stays at 6.3% up to $74,600 plus 4% up to $85,000, and your 2026 QPIP premium stays at 0.430% up to $103,000, exactly as it has been all year.
+
+## See it against your own paycheque
+
+For your exact 2026 take-home pay under today's Quebec rules, use the [free take-home pay calculator](/) or the dedicated [Quebec paycheck calculator](/quebec-paycheck-calculator), or break out CPP/QPP and EI on their own with the [CPP & EI calculator](/cpp-ei-calculator).
+
+## Sources & disclaimer
+
+The 2026 Quebec Pension Plan figures (maximum pensionable earnings $74,600, basic exemption $3,500, upper ceiling $85,000, combined base-plus-first-additional rate 6.3%, second-additional rate 4%, and the resulting $4,895 maximum employee contribution) are quoted directly from Retraite Québec's [Québec Pension Plan figures](https://www.retraitequebec.gouv.qc.ca/en/programs/quebec-pension-plan/quebec-pension-plan-figures) page. The confirmed 2027 figures (QPP ceiling $76,700, upper ceiling $87,400, QPIP maximum covered earnings $106,000, and the unchanged QPP and QPIP rates) are from Revenu Québec's ["Principal Changes for 2027"](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2027/) page. That page states it covers tax changes announced before December 11, 2026. The 2026 QPIP maximum covered earnings ($103,000) and employee premium rate (0.430%) are from Revenu Québec's [QPIP maximum insurable earnings and premium rate](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/qpip-premiums/maximum-insurable-earnings-and-premium-rate/) page. The federal CPP comparison figures are from our prior reporting in [CPP's 2027 ceiling confirmed](/blog/cpp-2027-ceiling-confirmed), itself sourced to the CRA. The Quebec EI rate figure is from [EI Premium Rate for 2027](/blog/ei-premium-rate-2027), sourced to the Canada Employment Insurance Commission. All dollar maximums by salary band are CanPay Insights' own arithmetic applying the confirmed rates and ceilings; this is general information, not tax advice.
+`,
+  },
 ];
