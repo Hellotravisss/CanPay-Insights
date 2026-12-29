@@ -14,14 +14,12 @@ const AffiliateDisclosurePage: React.FC = () => {
 
         <article className="rounded-2xl border border-line bg-white p-6 leading-7 text-ink-2 md:p-12">
           <p className="mb-6 text-lg leading-8">
-            CanPay Insights is free to use. To help cover its costs, we sometimes include referral links to
-            services we think are genuinely useful for Canadians — currently Wealthsimple&apos;s invite program.
+            CanPay Insights is free to use. There are no paid referral links on the site right now.
           </p>
 
           <p>
-            When you click one of these clearly labelled links and then open an account, CanPay Insights may
-            receive a sign-up bonus or referral fee, <strong className="text-ink">at no additional cost to you</strong>. We mark these
-            links as a &quot;paid referral link&quot; right where they appear, so you always know.
+            If we add one again, we will name it on this page and mark it as a &quot;paid referral link&quot; right
+            where it appears. It will never cost you extra.
           </p>
 
           <h2 className={H2}>It never affects our numbers</h2>

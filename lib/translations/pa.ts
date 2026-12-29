@@ -296,7 +296,7 @@ export const main: Record<string, string> = {
   'rep.lifetimeRoom': 'ਜੀਵਨ ਭਰ ਦੀ ਉਪਲਬਧ ਥਾਂ',
   'rep.tfsaNote': 'TFSA ਵਿੱਚ ਸਾਰਾ ਨਿਵੇਸ਼ ਵਾਧਾ ਪੂਰੀ ਤਰ੍ਹਾਂ ਟੈਕਸ-ਮੁਕਤ ਹੈ। ਐਮਰਜੈਂਸੀ ਫੰਡ ਜਾਂ ਲੰਬੇ ਸਮੇਂ ਦੇ ਵਾਧੇ ਲਈ ਆਦਰਸ਼।',
   'rep.checklist': 'ਤੁਹਾਡੀ ਕਾਰਵਾਈ ਸੂਚੀ',
-  'rep.openRRSP': 'Wealthsimple ਜਾਂ TD Bank ਵਿੱਚ RRSP ਖਾਤਾ ਖੋਲ੍ਹੋ',
+  'rep.openRRSP': 'ਕਿਸੇ ਬੈਂਕ ਜਾਂ ਬ੍ਰੋਕਰੇਜ ਵਿੱਚ RRSP ਖਾਤਾ ਖੋਲ੍ਹੋ',
   'rep.fileTaxes': 'ਜੁਰਮਾਨੇ ਤੋਂ ਬਚਣ ਲਈ 30 ਅਪ੍ਰੈਲ ਤੋਂ ਪਹਿਲਾਂ ਆਪਣਾ ਕੈਨੇਡੀਅਨ ਟੈਕਸ ਭਰੋ',
   'rep.claimReceipts': 'ਸਾਰੀਆਂ RRSP ਯੋਗਦਾਨ ਰਸੀਦਾਂ (T4RSP) ਦਾ ਦਾਅਵਾ ਕਰੋ',
   'rep.filingTips': 'ਟੈਕਸ ਫਾਈਲਿੰਗ ਦੇ ਸੁਝਾਅ',
@@ -334,16 +334,14 @@ export const main: Record<string, string> = {
   'rep.setupDepositPre': 'ਦੋ-ਹਫ਼ਤਾਵਾਰੀ ਆਟੋ-ਡਿਪਾਜ਼ਿਟ ਸੈੱਟ ਕਰੋ ',
   'rep.topupBeforePre': 'ਟਾਪ-ਅੱਪ ਕਰੋ ',
   'rep.topupBeforePost': ' 1 ਮਾਰਚ ਦੀ ਆਖਰੀ ਤਾਰੀਖ ਤੋਂ ਪਹਿਲਾਂ ਹੋਰ RRSP',
-  'rep.autosavePre': 'Wealthsimple \'ਤੇ ਸੈੱਟ ਕਰੋ ',
+  'rep.autosavePre': 'ਸੈੱਟ ਕਰੋ ',
   'rep.autosavePost': ' ਆਟੋ-ਬੱਚਤ',
   'rep.investPre': 'TFSA ਵਿੱਚ ਨਿਵੇਸ਼ ਕਰੋ ',
   'rep.investPost': ' ਟੈਕਸ-ਮੁਕਤ ਵਾਧੇ ਲਈ',
-  'rep.wsCta': 'Wealthsimple \'ਤੇ ਆਪਣਾ RRSP ਖੋਲ੍ਹੋ →',
   'opt.runAnalysis': 'ਡੂੰਘਾ ਟੈਕਸ ਵਿਸ਼ਲੇਸ਼ਣ ਬਣਾਓ →',
   'opt.think1': 'ਤੁਹਾਡੀ ਟੈਕਸ ਪ੍ਰੋਫਾਈਲ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…',
   'opt.think2': 'RRSP ਯੋਗਦਾਨ ਥਾਂ ਦੀ ਜਾਂਚ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ…',
   'opt.think3': 'ਬ੍ਰੈਕੇਟ ਰਣਨੀਤੀ ਨੂੰ ਓਪਟੀਮਾਈਜ਼ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…',
-  'rep.wsDisclosure': 'ਭੁਗਤਾਨ ਕੀਤਾ ਰੈਫਰਲ ਲਿੰਕ',
 };
 
 export const embed: Record<string, string> = {

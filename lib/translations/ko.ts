@@ -296,7 +296,7 @@ export const main: Record<string, string> = {
   'rep.lifetimeRoom': '평생 이용 가능 한도',
   'rep.tfsaNote': 'TFSA 내 투자 수익은 전액 비과세입니다. 비상금이나 장기 자산 증식에 이상적입니다.',
   'rep.checklist': '실행 체크리스트',
-  'rep.openRRSP': 'Wealthsimple 또는 TD Bank에서 RRSP 계좌 개설하기',
+  'rep.openRRSP': '은행 또는 증권사에서 RRSP 계좌 개설하기',
   'rep.fileTaxes': '가산세를 피하기 위해 4월 30일 전에 캐나다 세금 신고 완료하기',
   'rep.claimReceipts': 'RRSP 납입 영수증(T4RSP) 전액 청구하기',
   'rep.filingTips': '세금 신고 팁',
@@ -334,16 +334,14 @@ export const main: Record<string, string> = {
   'rep.setupDepositPre': '격주 자동 이체 설정: ',
   'rep.topupBeforePre': '3월 1일 마감 전에 ',
   'rep.topupBeforePost': '을 추가 납입하세요',
-  'rep.autosavePre': 'Wealthsimple에서 ',
-  'rep.autosavePost': ' 자동 저축 설정하기',
+  'rep.autosavePre': '자동 저축 ',
+  'rep.autosavePost': ' 설정하기',
   'rep.investPre': '비과세 성장을 위해 TFSA에 ',
   'rep.investPost': ' 투자하기',
-  'rep.wsCta': 'Wealthsimple에서 RRSP 개설하기 →',
   'opt.runAnalysis': '심층 세금 분석 생성하기 →',
   'opt.think1': '세금 프로필 분석 중…',
   'opt.think2': 'RRSP 납입 한도 확인 중…',
   'opt.think3': '세율 구간 전략 최적화 중…',
-  'rep.wsDisclosure': '유료 제휴 링크',
 };
 
 export const embed: Record<string, string> = {

@@ -5114,4 +5114,876 @@ This is a single, deliberately plain scenario — one income, no RRSP contributi
 Every figure above comes from CanPay Insights' own 2026 tax engine — the same engine whose output is checked, row by row, against the CRA's T4032 payroll deduction tables (claim code 1, bi-weekly) for all 13 jurisdictions, plus the CRA's CPP/EI tables and Revenu Québec's source deduction tables, before any release. Figures are rounded to the nearest dollar. To see your own numbers with your actual salary, deductions, and pay frequency, use the [free take-home pay calculator](/), or jump straight to your own province: [Ontario](/ontario-paycheck-calculator), [British Columbia](/bc-paycheck-calculator), [Alberta](/alberta-paycheck-calculator), [Quebec](/quebec-paycheck-calculator), [Manitoba](/manitoba-paycheck-calculator), [Saskatchewan](/saskatchewan-paycheck-calculator), [Nova Scotia](/nova-scotia-paycheck-calculator), [New Brunswick](/new-brunswick-paycheck-calculator), [Newfoundland and Labrador](/newfoundland-paycheck-calculator), [Prince Edward Island](/pei-paycheck-calculator), [Yukon](/yukon-paycheck-calculator), [Northwest Territories](/northwest-territories-paycheck-calculator), or [Nunavut](/nunavut-paycheck-calculator). For the same comparison at other salaries, see the [$55,000 salary breakdown](/blog/take-home-pay-55000-by-province-2026) and the [$65,000 salary breakdown](/blog/take-home-pay-65000-by-province-2026) by province. For a breakdown of CPP and EI specifically, see the [CPP/EI calculator](/cpp-ei-calculator) and [EI Premium Rate for 2027](/blog/ei-premium-rate-2027). This is general information, not financial advice.
 `,
   },
+  {
+    id: 'study-46',
+    slug: 'wage-growth-november-2026',
+    title: "Wages Jump to 2.4% as 24,000 Jobs Return and Unemployment Falls to 6.4%",
+    subtitle:
+      "Statistics Canada's November Labour Force Survey shows the labour market stabilizing after three rough months, with wage growth hitting its fastest pace since August and unemployment easing for the first time since July. We ran the new average wage through the CanPay Insights tax engine to see what it is worth after tax.",
+    excerpt:
+      'Average hourly wages rose 2.4% year-over-year in November 2026, up from 2.2% in October, as employment rose by 24,000 and the unemployment rate fell to 6.4%. Against the most recent 3.1% inflation reading, the after-tax real-wage gap narrowed to roughly $569 to $615 a year for a full-time worker on the national average wage, the smallest shortfall since July.',
+    metaTitle: 'Wages Up 2.4% in November, Unemployment Falls to 6.4%',
+    metaDescription:
+      "Canada added 24,000 jobs in November 2026 and wages rose 2.4% to $37.88/hr. See the after-tax real-wage gap for every province, from our tax engine.",
+    keywords: [
+      'canada wage growth november 2026',
+      'statistics canada labour force survey november 2026',
+      'canada jobs report november 2026',
+      'canada unemployment rate 6.4 percent',
+      'real wage growth canada 2026',
+      'is my raise keeping up with inflation canada',
+    ],
+    category: 'news',
+    tags: ['Wage Growth', 'Jobs Report', 'Inflation', '2026', 'Data Study', 'All Provinces'],
+    publishedAt: '2026-12-07',
+    readTime: 7,
+    imageUrl: '/blog/covers/wage-growth-november-2026.png',
+    directAnswer:
+      "Canadian wages grew 2.4% year-over-year in November 2026 — up from 2.2% in October — while the economy added 24,000 jobs and the unemployment rate fell 0.3 points to 6.4%, its first improvement since July. Against the most recent inflation reading of 3.1% (October 2026, the latest available since November's CPI isn't due until mid-December), that gap works out to roughly $569 to $615 a year in lost after-tax purchasing power for a full-time worker on the national average wage, the narrowest shortfall in this series since July 2026.",
+    faq: [
+      {
+        question: 'How much did Canadian wages grow in November 2026?',
+        answer:
+          "Average hourly wages rose 2.4% year-over-year in November 2026, to $37.88 (up $0.88), according to Statistics Canada's Labour Force Survey released December 4, 2026. That is the fastest pace since June's 3.3%, up from 2.2% growth in October and 2.3% in September.",
+      },
+      {
+        question: 'What happened to jobs and unemployment in November 2026?',
+        answer:
+          'Employment rose by 24,000 (+0.1%) to 21,124,000, with full-time work up 47,000 (+0.3%) while part-time fell 23,000 (-0.6%). The unemployment rate fell 0.3 points to 6.4% — its first decline since a two-year low of 6.4% in July and August — down from October\'s 6.7%. The employment rate held at 60.5% and the participation rate slipped to 64.7%, as private-sector employment rebounded (+70,000, or +0.5%) after October\'s 53,000-job decline, while the public sector lost 27,000 jobs.',
+      },
+      {
+        question: 'Which industries and provinces gained or lost jobs in November 2026?',
+        answer:
+          'Finance, insurance and real estate led industry gains (+24,000, +1.6%), followed by construction (+17,000, +1.0%) and utilities (+9,800, +6.4%); information, culture and recreation fell the most (-18,000, -2.1%), with manufacturing down 15,000 (-0.8%). Among provinces with a clear monthly change, Quebec added 16,000 jobs (+0.3%), British Columbia added 14,000 (+0.5%), Prince Edward Island added 1,600 (+1.7%), and New Brunswick added 3,100 (+0.8%); the rest were little changed. Unemployment by province ranged from 4.6% in Manitoba to 9.1% in Newfoundland and Labrador.',
+      },
+      {
+        question: 'How does November wage growth compare to inflation?',
+        answer:
+          "Statistics Canada's most recent inflation reading, the October 2026 Consumer Price Index, put headline inflation at 3.1% year-over-year; the November CPI is not due until mid-December 2026. If prices kept rising near that 3.1% pace through November, wages growing at 2.4% would leave a real (inflation-adjusted) gap of about 0.7 percentage points, worth roughly $569 to $615 a year in after-tax purchasing power for a full-time worker on the national average wage, depending on province — narrower than October's roughly $641-to-$680 gap because wage growth accelerated while the comparison inflation rate held steady.",
+      },
+      {
+        question: 'Is 6.4% unemployment a sign the labour market has turned around?',
+        answer:
+          "It's the first monthly improvement since July, but the broader picture is mixed. Long-term unemployment (27 weeks or more without work) made up 23.5% of all unemployed people in November, well above the pre-pandemic (2017-2019) average of 17.2%. Youth unemployment (ages 15-24) sat at 13.4%, little changed from October, with youth employment down 91,000 (-3.3%) year-over-year. Core-aged men (25-54) saw unemployment fall 0.4 points to 5.4%, while core-aged women held steady at 5.2%.",
+      },
+      {
+        question: 'Where do these figures come from?',
+        answer:
+          "Wage and employment figures are from Statistics Canada's Labour Force Survey, November 2026, released December 4, 2026. The 3.1% inflation figure is from Statistics Canada's Consumer Price Index, October 2026 (the most recently available reading as of publication), released November 16, 2026. Take-home pay figures are calculated with the CanPay Insights tax engine using 2026 federal and provincial tax brackets, CPP/CPP2 (QPP/QPP2 and QPIP for Quebec), and EI premiums, for a single full-time worker (2,080 hours/year) with basic personal amounts only.",
+      },
+    ],
+    content: `
+## A rebound, not just a raise
+
+Statistics Canada's [Labour Force Survey for November 2026](https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm), released December 4, 2026, is the first report in months where the headline numbers all point the same direction: more jobs, faster wage growth, and lower unemployment.
+
+### Key facts
+
+- **Average hourly wages rose 2.4% year-over-year** in November, to **$37.88** (up $0.88) — the fastest pace since June's 3.3%, and up from October's 2.2% and September's 2.3%.
+- **Employment rose by 24,000 (+0.1%)** to 21,124,000, with full-time work up **47,000 (+0.3%)** while part-time fell **23,000 (-0.6%)**.
+- **The unemployment rate fell 0.3 points to 6.4%**, down from October's 6.7% and matching the two-year low first hit in July and August. It's the first monthly decline since July.
+- **The employment rate held at 60.5%**, and the **participation rate slipped to 64.7%** (down 0.1 points).
+- **Private-sector employment rebounded, up 70,000 (+0.5%)**, after shedding 53,000 jobs in October. The **public sector lost 27,000 jobs (-0.6%)**.
+- **Long-term unemployment** (27+ weeks without work) made up **23.5%** of all unemployed people — well above the 2017-2019 average of 17.2%, a reminder that the headline improvement hasn't erased the backlog built up over 2026's rougher months.
+
+### Where the jobs were gained and lost
+
+| Industry | Change, November 2026 |
+| --- | --- |
+| Finance, insurance, real estate | **+24,000 (+1.6%)** |
+| Construction | **+17,000 (+1.0%)** |
+| Utilities | **+9,800 (+6.4%)** |
+| Manufacturing | -15,000 (-0.8%) |
+| Information, culture and recreation | -18,000 (-2.1%) |
+
+Among provinces with a clearly reported monthly change, Quebec added 16,000 jobs (+0.3%), British Columbia added 14,000 (+0.5%), New Brunswick added 3,100 (+0.8%), and Prince Edward Island added 1,600 (+1.7%); the rest of the country was little changed on the month. Joblessness by province told a wider story:
+
+| Province | Unemployment, November 2026 | Monthly change |
+| --- | --- | --- |
+| Manitoba | 4.6% | -0.4 pts |
+| Quebec | 5.3% | -0.4 pts |
+| Nova Scotia | 5.9% | -0.3 pts |
+| Saskatchewan | 5.9% | 0.0 pts |
+| British Columbia | 5.9% | -0.4 pts |
+| New Brunswick | 6.7% | -0.7 pts |
+| Alberta | 6.9% | -0.4 pts |
+| Ontario | 7.2% | -0.1 pts |
+| Prince Edward Island | 7.3% | -0.1 pts |
+| Newfoundland and Labrador | 9.1% | +0.4 pts |
+
+Underneath the provincial and industry numbers, the improvement wasn't shared evenly by age or sex. Youth unemployment (ages 15-24) held at **13.4%**, little changed from October, with youth employment down **91,000 (-3.3%)** year-over-year and the youth employment rate down 1.1 points. Core-aged men (25-54) saw their unemployment rate fall 0.4 points to **5.4%**, with employment up 20,000; core-aged women's unemployment rate was little changed at **5.2%**. Workers 55 and older saw unemployment ease 0.2 points to 5.3%, though their participation rate kept drifting down, off 0.7 points year-over-year.
+
+## What the faster raise is worth after tax
+
+November's Consumer Price Index isn't due until mid-December 2026, so the most recent available inflation reading is October's **3.1%** year-over-year — unchanged from September. Using that as a stand-in for November, we ran the national average hourly wage (November 2025: $37.00; November 2026: $37.88) through the CanPay Insights tax engine for a full-time worker (2,080 hours/year) in every province, using 2026 federal and provincial tax rates, CPP/CPP2, and EI throughout, to isolate the wage effect from any tax-rate change.
+
+| Province | Take-home Nov 2025 | Take-home Nov 2026 | Nominal after-tax gain | Needed to match 3.1% inflation | Real (after-inflation) gap |
+| --- | --- | --- | --- | --- | --- |
+| Nunavut | $60,183 | $61,457 | +$1,274 | $62,049 | -$592 |
+| Northwest Territories | $59,097 | $60,343 | +$1,246 | $60,929 | -$586 |
+| British Columbia | $59,062 | $60,323 | +$1,262 | $60,892 | -$569 |
+| Yukon | $58,982 | $60,220 | +$1,239 | $60,810 | -$590 |
+| Alberta | $58,669 | $59,890 | +$1,221 | $60,488 | -$598 |
+| Ontario | $58,250 | $59,486 | +$1,236 | $60,055 | -$570 |
+| Saskatchewan | $57,067 | $58,244 | +$1,177 | $58,836 | -$592 |
+| New Brunswick | $56,334 | $57,485 | +$1,151 | $58,081 | -$595 |
+| Manitoba | $56,280 | $57,453 | +$1,173 | $58,025 | -$572 |
+| Newfoundland and Labrador | $55,960 | $57,102 | +$1,142 | $57,694 | -$593 |
+| Prince Edward Island | $55,499 | $56,605 | +$1,105 | $57,220 | -$615 |
+| Quebec | $55,160 | $56,275 | +$1,116 | $56,869 | -$594 |
+| Nova Scotia | $54,605 | $55,709 | +$1,104 | $56,298 | -$589 |
+
+*The real gap narrowed from October's roughly $641–$680 shortfall (national average wage) to about $569–$615 in November, because wage growth sped up from 2.2% to 2.4% while the comparison inflation rate held at 3.1%. This is illustrative: it assumes a full year's household budget inflates at the headline CPI rate, which will not match every worker's actual spending, and November's actual CPI print (due mid-December 2026) could land above or below 3.1%.*
+
+## How November fits into 2026's wage-vs-inflation story
+
+| Month | Wage growth (YoY) | Inflation (YoY) | Gap (points) | After-tax cost, national-average full-time worker |
+| --- | --- | --- | --- | --- |
+| June | 3.3% | 2.8% | +0.5 | Wages outpaced inflation |
+| July | 2.8% | 3.0% | -0.2 | ~$290-370 |
+| August | 2.0% | 3.0% | -1.0 | ~$700-750 |
+| September | 2.3% | 3.1% | -0.8 | ~$587-632 |
+| October | 2.2% | 3.1% | -0.9 | ~$641-680 |
+| November | 2.4% | 3.1%* | -0.7 | ~$569-615 |
+
+*\\*November's wage figure is compared against the most recently available inflation reading (October's 3.1%) at the time of publication; November's own CPI is due in mid-December 2026.*
+
+Wage growth hit its slowest pace since 2017 in August, recovered through September and October, and jumped again in November to its fastest clip since June — while the comparison inflation rate has now held at 3.1% for three straight readings. If that holds, November marks the narrowest after-tax real-wage gap since July, and the first month since the spring where both wages and jobs improved together.
+
+## What it means for your own paycheque
+
+The 2.4% figure is a national average across every wage level, industry, and province — it is not any one person's raise, and a slowly rebuilding job market can still make it harder to negotiate for more, especially for younger workers, whose unemployment rate remains well above the national figure. If you are weighing a raise, a new offer, or a return to work, run the real numbers through the free [CanPay Insights salary calculator](/salary-after-tax-canada) to see what it is actually worth after federal tax, provincial tax, CPP, and EI, or use [compare provinces](/compare-provinces) to see how the same salary lands somewhere else. If a layoff is still a risk, the temporary EI relief measures were [extended into 2027](/blog/ei-temporary-measures-extended-2027). CPP and EI deduction rates for 2026 are covered in [how much CPP you'll pay in 2026](/blog/how-much-cpp-will-i-pay-2026) and [how much EI you'll pay in 2026](/blog/how-much-ei-will-i-pay-2026). The October 2026 edition of this real-wage series, with that month's province-by-province figures, is available [here](/blog/real-wage-gap-october-2026).
+
+## Sources & disclaimer
+
+Wage and employment figures, including the provincial, industry, and age-group breakdowns, are from Statistics Canada's [Labour Force Survey, November 2026](https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm), released December 4, 2026. The 3.1% inflation figure is from Statistics Canada's Consumer Price Index, October 2026, released November 16, 2026 — the most recent CPI reading available as of publication, since the November 2026 CPI is not due until mid-December 2026. Take-home pay figures are calculated with the CanPay Insights tax engine using 2026 federal and provincial tax brackets, CPP/CPP2 (QPP/QPP2 and QPIP for Quebec), and EI premiums, for a single full-time worker (2,080 hours/year) with basic personal amounts only — real paycheques vary with credits, benefits, RRSP contributions, and actual hours worked. This is general information, not financial or tax advice.
+`,
+  },
+  {
+    id: 'study-47',
+    slug: 'oas-increase-january-2027',
+    title: 'OAS Rises 0.4% for January 2027 — New Payment Amounts for OAS, GIS and the Allowance',
+    subtitle:
+      "Old Age Security is confirmed to go up 0.4% for the January–March 2027 quarter, the smallest increase of the past year but still the fifth straight quarter without a cut. Here is what changes for OAS, the Guaranteed Income Supplement, and the Allowance, using Canada.ca's own confirmed rate and figures.",
+    excerpt:
+      'OAS payments rise 0.4% for the January–March 2027 quarter, arriving with the January 27 deposit — pushing the maximum monthly pension to roughly $765.55 for ages 65–74 and $842.10 for 75-and-over. GIS and the Allowance rise by the same 0.4%, confirmed on Canada.ca.',
+    metaTitle: 'OAS Rises 0.4% in January 2027: New Payment Amounts',
+    metaDescription:
+      'OAS increases 0.4% for Jan-Mar 2027, paid Jan 27 — about $765.55 (ages 65-74) and $842.10 (75+). New GIS and Allowance amounts, from Canada.ca.',
+    keywords: [
+      'oas increase january 2027',
+      'oas payment dates 2027',
+      'old age security increase 2027',
+      'gis payment increase 2027',
+      'when is the next oas payment 2027',
+      'cpp oas payment january 27 2027',
+    ],
+    category: 'news',
+    tags: ['OAS', 'Seniors', 'Government Benefits', '2027', 'Payment Dates'],
+    publishedAt: '2026-12-10',
+    readTime: 6,
+    imageUrl: '/blog/covers/oas-increase-january-2027.png',
+    directAnswer:
+      'Old Age Security payments increase 0.4% for the January–March 2027 quarter, effective with the January 27, 2027 payment — the smallest quarterly bump of the past year, for a combined 3.1% increase over the 12 months from January 2026 to January 2027, per Canada.ca. Applying that confirmed 0.4% rate to the confirmed October–December 2026 maximums works out to roughly $765.55 a month for ages 65–74 (up from $762.50) and $842.10 for ages 75-and-over (up from $838.75). The Guaranteed Income Supplement and the Allowance rise by the same 0.4%.',
+    faq: [
+      {
+        question: 'How much is the OAS increase for January 2027?',
+        answer:
+          "Canada.ca confirms OAS benefits rise 0.4% for the January–March 2027 quarter, for an increase of 3.1% over the past year (January 2026 to January 2027). It is the smallest quarterly bump of the past twelve months, well below October 2026's 1.4% and July 2026's 1.2%, as inflation has cooled slightly from the peaks seen earlier in 2026.",
+      },
+      {
+        question: 'When does the new OAS amount arrive?',
+        answer:
+          'January 27, 2027, per the official Government of Canada benefits payment calendar — the same day CPP is deposited. Direct deposit typically lands that day; mailed cheques can take 5 to 10 business days longer.',
+      },
+      {
+        question: 'What is the new maximum OAS payment?',
+        answer:
+          'Applying the confirmed 0.4% rate to the confirmed October–December 2026 maximums of $762.50 (ages 65–74) and $838.75 (ages 75+) works out to roughly $765.55 and $842.10 a month. Service Canada had not yet posted the rounded official January–March 2027 dollar figures on its quarterly rate card as of this writing — treat these as a close estimate, not the confirmed deposit amount.',
+      },
+      {
+        question: 'Does the Guaranteed Income Supplement (GIS) go up too?',
+        answer:
+          'Yes. GIS, the Allowance, and the Allowance for the Survivor are indexed to the same quarterly CPI measure as the OAS pension, so they rise by the same 0.4%. The current (October–December 2026) maximum GIS for a single senior with no other income is $1,138.90 a month; at the same rate that would rise to roughly $1,143.46. The Allowance (ages 60–64) goes from $1,448.06 to roughly $1,453.85, and the Allowance for the Survivor goes from $1,726.18 to roughly $1,733.08.',
+      },
+      {
+        question: 'Why is this increase so much smaller than October 2026?',
+        answer:
+          "OAS is reviewed four times a year — January, April, July, and October — against the Consumer Price Index, so each quarter's increase reflects how much prices moved since the last review. October 2026's 1.4% followed a stretch where inflation ran closer to 3%; the smaller 0.4% for January 2027 reflects a calmer few months of price growth heading into year-end. The Old Age Security Act guarantees benefits never fall: in a quarter where the CPI drops, OAS simply holds at the prior amount instead of decreasing.",
+      },
+      {
+        question: 'Is OAS taxable, and does it affect my paycheque?',
+        answer:
+          "OAS does not touch payroll deductions on employment income — it is a separate deposit, not a paycheque. But it is taxable and reported on a T4A(OAS) slip, so if you are still working past 65, both incomes are taxed together on the same return. Use the free CanPay Insights [salary calculator](/salary-after-tax-canada) or [CPP/EI calculator](/cpp-ei-calculator) to see what a part-time or full-time paycheque actually nets out to alongside your pension.",
+      },
+    ],
+    content: `
+## A smaller increase, but still an increase
+
+Old Age Security has now been indexed upward for five straight quarters without a single decrease, and Canada.ca has confirmed the rate for January, February, and March 2027: **0.4%**, arriving with the January 27, 2027 payment. It is the smallest quarterly increase of the past year, but it still adds up to a confirmed **3.1%** rise over the 12 months from January 2026 to January 2027.
+
+### Key facts
+
+- **0.4% increase, effective January 27, 2027** — Canada.ca's official OAS payment page confirms the rate for the January–March quarter.
+- **3.1% over the past 12 months** — from January 2026 to January 2027, per the same source.
+- **The smallest quarterly bump in the past year**: July 2026 added 1.2%, October 2026 added 1.4%, and January 2027 adds just 0.4%.
+- **GIS and the Allowance rise by the same 0.4%** — they are indexed to the same CPI measure as the OAS pension.
+
+### What the January payment actually adds
+
+Service Canada had not yet published the rounded January–March 2027 dollar figures on its quarterly rate card as of this writing — only the 0.4% rate itself is confirmed on Canada.ca. Applying that confirmed rate to the confirmed October–December 2026 maximums gives a close estimate of what lands on January 27:
+
+| Benefit | Oct–Dec 2026 (confirmed) | Jan–Mar 2027 (at +0.4%) | Monthly increase |
+| --- | --- | --- | --- |
+| OAS pension, ages 65–74 | $762.50 | ~$765.55 | +$3.05 |
+| OAS pension, ages 75+ | $838.75 | ~$842.10 | +$3.35 |
+| GIS, single senior, no other income | $1,138.90 | ~$1,143.46 | +$4.56 |
+| GIS, with spouse receiving full OAS | $685.56 | ~$688.30 | +$2.74 |
+| Allowance, ages 60–64 | $1,448.06 | ~$1,453.85 | +$5.79 |
+| Allowance for the Survivor | $1,726.18 | ~$1,733.08 | +$6.90 |
+
+*Jan–Mar figures are CanPay Insights' own calculation: the confirmed 0.4% indexation rate applied to the confirmed October–December 2026 maximums. Service Canada rounds its own published figures to the cent on the official quarterly rate card, which was not yet posted at the time of writing — treat these as a close estimate, not the final deposit amount.*
+
+### A year of indexation, quarter by quarter
+
+Unlike CPP, which is adjusted once a year every January, OAS is reviewed four times a year against the Consumer Price Index, so it tracks inflation quarter by quarter instead of waiting twelve months:
+
+- **July 2026: +1.2%** (2.3% year-over-year)
+- **October 2026: +1.4%** (3.0% year-over-year)
+- **January 2027: +0.4%** (3.1% year-over-year)
+
+No quarter in this stretch has ever reduced the payment. The Old Age Security Act guarantees benefits never fall even if the CPI drops — in a deflationary quarter, OAS simply holds at the prior amount instead of decreasing.
+
+### Does this affect your paycheque?
+
+OAS is not payroll income and does not touch anyone's employer deductions — it lands as its own deposit. But a lot of recipients are still working, part-time, consulting, or seasonal, and both incomes land on the same tax return. OAS is taxable and reported on a T4A(OAS) slip alongside any T4 from a job. If you are weighing how a part-time paycheque adds up next to your pension, the free [CanPay Insights salary calculator](/salary-after-tax-canada) and [CPP/EI calculator](/cpp-ei-calculator) use the same 2026 rates behind every number on this page to show what actually lands, after tax, CPP, and EI.
+
+### When it arrives
+
+January 27, 2027 is the first of twelve scheduled 2027 payment dates for both CPP and OAS — they are deposited the same day. Direct deposit typically lands that day; mailed cheques can take 5 to 10 business days longer, per Service Canada.
+
+## Sources & disclaimer
+
+OAS, GIS, and Allowance payment amounts and the confirmed January–March 2027 indexation rate are from the Government of Canada's [Old Age Security payment amounts](https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/payments.html) page, the [GIS payment amounts](https://www.canada.ca/en/services/benefits/publicpensions/cpp/old-age-security/guaranteed-income-supplement/benefit-amount.html) page, the [Allowance payment amounts](https://www.canada.ca/en/services/benefits/publicpensions/cpp/old-age-security/guaranteed-income-supplement/allowance/benefit-amount.html) page, and the [Allowance for the Survivor payment amounts](https://www.canada.ca/en/services/benefits/publicpensions/cpp/old-age-security/guaranteed-income-supplement/allowance-survivor/benefit-amount.html) page, all last updated between October and December 2026. The 2027 CPP/OAS payment calendar, including the January 27, 2027 date, is from the [Government of Canada benefits payment calendar](https://www.canada.ca/en/services/benefits/calendar.html). January–March 2027 dollar figures in the table above are CanPay Insights' own calculation (confirmed rate × confirmed prior amount) pending Service Canada's official published rate card, and may differ by a cent or two from the final rounded figures. For the October 2026 increase, see [OAS Rises 1.4% on October 28, 2026](/blog/oas-increase-october-2026). This is general information, not financial or tax advice.
+`,
+  },
+  {
+    id: 'study-48',
+    slug: 'canada-inflation-november-2026',
+    title: "Canada's Inflation Cools to 2.4% in November — Matching Wage Growth for the First Time Since June",
+    subtitle:
+      "Statistics Canada's November Consumer Price Index shows headline inflation falling a full percentage point from October, almost entirely because gasoline prices posted their steepest monthly drop since April 2020. With wage growth also at 2.4% the same month, the after-tax real-wage gap has nearly closed — its smallest point of 2026.",
+    excerpt:
+      "Canada's inflation rate fell to 2.4% in November 2026, down from 3.1% in October, as gasoline prices dropped 13.6% month over month — their steepest monthly fall since April 2020. Wages grew 2.4% the same month, so the after-tax real-wage gap has narrowed to roughly $156 to $226 a year, the smallest shortfall of 2026.",
+    metaTitle: "Canada's Inflation Falls to 2.4% in November 2026",
+    metaDescription:
+      "Canada's CPI cooled to 2.4% in November 2026 from 3.1%, as gas prices fell 13.6%. Wage growth also hit 2.4% — see the after-tax real-wage gap by province.",
+    keywords: [
+      'canada inflation november 2026',
+      'cpi november 2026 canada',
+      'canada inflation rate today',
+      'gas prices inflation canada 2026',
+      'real wage growth canada 2026',
+      'is my raise keeping up with inflation canada',
+    ],
+    category: 'news',
+    tags: ['Inflation', 'CPI', 'Real Wages', '2026', 'Data Study', 'All Provinces'],
+    publishedAt: '2026-12-14',
+    readTime: 7,
+    imageUrl: '/blog/covers/canada-inflation-november-2026.png',
+    directAnswer:
+      "Canada's Consumer Price Index rose 2.4% year over year in November 2026, Statistics Canada reported on December 14, 2026 — down a full percentage point from October's 3.1%, and driven almost entirely by gasoline prices, which fell 13.6% month over month, their steepest monthly drop since April 2020. Statistics Canada's Labour Force Survey had already put November wage growth at 2.4% year over year, so for the first time since June 2026, wages and headline inflation landed on the same rounded rate. Running both official figures through the CanPay Insights tax engine, the after-tax real-wage gap for a full-time worker on the national average wage narrows to roughly $156 to $226 a year depending on province — down from $569 to $615 in the prior estimate and the smallest shortfall of 2026.",
+    faq: [
+      {
+        question: "What is Canada's inflation rate for November 2026?",
+        answer:
+          "Canada's headline Consumer Price Index rose 2.4% year over year in November 2026, Statistics Canada reported on December 14, 2026 — down from 3.1% in October. Prices fell 0.6% month over month (not seasonally adjusted), the largest monthly decline since December 2022, or 0.3% on a seasonally adjusted basis.",
+      },
+      {
+        question: 'Why did inflation fall so much in November?',
+        answer:
+          "Gasoline, almost entirely. Pump prices fell 13.6% month over month — the steepest monthly drop since April 2020 — pulling the year-over-year gasoline increase down to 11.1%, from 30.9% in October. Excluding gasoline, CPI eased only slightly, to 2.0% from 2.2%, and food purchased from stores slowed to 1.5% growth, from 2.0%. Shelter costs rose 1.4% year over year.",
+      },
+      {
+        question: 'Does this mean wages are finally keeping up with inflation?',
+        answer:
+          "Almost. Statistics Canada's Labour Force Survey for November 2026 (released December 4, 2026) put wage growth at 2.4% year over year — the same rounded figure as November's CPI. It is the first month since June 2026 that wage growth has matched or beaten inflation on StatCan's own headline numbers, after lagging by 0.7 to 1.0 percentage points every month from July through October.",
+      },
+      {
+        question: "How much is November's gap still costing my paycheque?",
+        answer:
+          "Running the national average hourly wage (November 2025: $37.00; November 2026: $37.88) through the CanPay Insights tax engine for a full-time worker (2,080 hours/year), using 2.4% as the inflation benchmark instead of October's 3.1%, the after-tax shortfall narrows to roughly $156 a year in British Columbia to $226 a year in Prince Edward Island — far smaller than the $569-to-$615 range CanPay Insights estimated on December 7 using October's CPI as a placeholder, because the real November print came in much cooler than wage growth, rather than well ahead of it.",
+      },
+      {
+        question: 'Is 2.4% inflation back inside the Bank of Canada’s target range?',
+        answer:
+          "Yes. The Bank of Canada targets 2% inflation within a 1%-to-3% control range, and 2.4% sits inside that band, down from October's 3.1%, which was close to the top of it. Statistics Canada's release does not comment on monetary policy, and this article does not forecast what the Bank of Canada will do with the data; the agency also discontinued its CPI-common core measure effective this release, continuing to publish CPI-trim and CPI-median instead.",
+      },
+      {
+        question: 'Where do these figures come from, and when is the next report?',
+        answer:
+          "Inflation figures are from Statistics Canada's Consumer Price Index, November 2026, released December 14, 2026. Wage and employment figures are from Statistics Canada's Labour Force Survey, November 2026, released December 4, 2026. Take-home pay figures are calculated with the CanPay Insights tax engine using 2026 federal and provincial tax brackets, CPP/CPP2 (QPP/QPP2 and QPIP for Quebec), and EI premiums, for a single full-time worker (2,080 hours/year) with basic personal amounts only. The next CPI report, covering December 2026, is scheduled for January 18, 2027.",
+      },
+    ],
+    content: `
+## Gas prices did almost all of the work
+
+Statistics Canada's [Consumer Price Index for November 2026](https://www150.statcan.gc.ca/n1/daily-quotidien/261214/dq261214a-eng.htm), released December 14, 2026, puts headline inflation at **2.4% year over year** — down a full percentage point from October's 3.1%, and the lowest reading since well before this year's run-up in gas prices. Prices fell 0.6% month over month (not seasonally adjusted), the largest monthly decline since December 2022, or 0.3% on a seasonally adjusted basis.
+
+### Key facts
+
+- **Headline CPI fell to 2.4% year over year**, down from 3.1% in October — a full percentage point of deceleration in a single month.
+- **Gasoline fell 13.6% month over month**, the steepest monthly drop since April 2020, pulling the year-over-year gasoline increase down to **11.1%**, from 30.9% in October.
+- **Excluding gasoline, CPI eased only slightly, to 2.0%** from 2.2% in October — underlying price pressure cooled, but nowhere near as sharply as the headline number.
+- **Food purchased from stores slowed to 1.5%** growth, from 2.0% in October.
+- **Shelter costs rose 1.4%** year over year.
+- **Statistics Canada discontinued its CPI-common core measure** with this release; CPI-trim and CPI-median continue to be published.
+
+### What cooled, and by how much
+
+| Category | November 2026 (YoY) | October 2026 (YoY) |
+| --- | --- | --- |
+| Headline CPI | **2.4%** | 3.1% |
+| CPI excluding gasoline | 2.0% | 2.2% |
+| Gasoline | **+11.1%** | +30.9% |
+| Food purchased from stores | 1.5% | 2.0% |
+| Shelter | 1.4% | — |
+
+The gap between the headline number and "CPI excluding gasoline" nearly disappeared this month. In October, gas added roughly a full point to headline inflation on its own; in November, with pump prices falling 13.6% in a single month, that effect reversed sharply. Underlying inflation barely moved — it just stopped being masked by the price of filling up.
+
+## For the first time since June, wages and inflation line up
+
+Statistics Canada's [Labour Force Survey for November 2026](https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm), released December 4, 2026, had already put wage growth at **2.4% year over year** — the fastest pace since June. At the time, CanPay Insights compared that figure against October's 3.1% CPI reading, the only inflation data available, and estimated an after-tax shortfall of roughly $569 to $615 a year. Now that November's actual CPI is out, both figures round to the same number: **2.4%**.
+
+It is the first month since June 2026 (when wages outpaced inflation by 0.5 points) that wage growth has matched or beaten the headline inflation rate. Every month from July through October, wages ran 0.7 to 1.0 percentage points behind prices.
+
+### What the (nearly closed) gap is worth after tax
+
+Wages and inflation rounding to the same headline figure does not mean the gap is exactly zero in dollar terms — the comparison is between a full year of CPI-based cost growth and the measured rise in the national average hourly wage, and small decimal differences inside each rounded number still show up once converted into after-tax dollars. Using the national average hourly wage (November 2025: $37.00; November 2026: $37.88) through the CanPay Insights tax engine for a full-time worker (2,080 hours/year) in every province, holding 2026 federal and provincial tax rates, CPP/CPP2, and EI constant so only the wage and inflation figures change:
+
+| Province | Take-home Nov 2025 | Take-home Nov 2026 | Nominal after-tax gain | Needed to match 2.4% inflation | Real (after-inflation) gap |
+| --- | --- | --- | --- | --- | --- |
+| Nunavut | $60,183 | $61,457 | +$1,274 | $61,627 | -$170 |
+| Northwest Territories | $59,097 | $60,343 | +$1,246 | $60,515 | -$172 |
+| British Columbia | $59,062 | $60,323 | +$1,261 | $60,479 | **-$156** |
+| Yukon | $58,982 | $60,220 | +$1,238 | $60,398 | -$178 |
+| Alberta | $58,669 | $59,890 | +$1,221 | $60,077 | -$187 |
+| Ontario | $58,250 | $59,486 | +$1,236 | $59,648 | -$162 |
+| Saskatchewan | $57,067 | $58,244 | +$1,177 | $58,437 | -$193 |
+| New Brunswick | $56,334 | $57,485 | +$1,151 | $57,686 | -$201 |
+| Manitoba | $56,280 | $57,453 | +$1,173 | $57,631 | -$178 |
+| Newfoundland and Labrador | $55,960 | $57,102 | +$1,142 | $57,303 | -$201 |
+| Prince Edward Island | $55,499 | $56,605 | +$1,105 | $56,831 | **-$226** |
+| Quebec | $55,160 | $56,275 | +$1,116 | $56,484 | -$209 |
+| Nova Scotia | $54,605 | $55,709 | +$1,104 | $55,916 | -$207 |
+
+*The "needed" column is each province's November 2025 take-home pay multiplied by 1.024, the actual November 2026 CPI reading; the gap is the actual November 2026 take-home pay minus that figure. This is illustrative: it assumes a full year's household budget inflates at the headline CPI rate, which will not match every worker's actual spending.*
+
+The shortfall now runs from **-$156 in British Columbia to -$226 in Prince Edward Island** — far smaller than the **-$569 to -$615** range CanPay Insights published on December 7 using October's 3.1% CPI as a stand-in, and the smallest gap anywhere in this year's series.
+
+### How November stacks up against the rest of 2026
+
+| Month | Wage growth (YoY) | Inflation (YoY) | Gap (points) | After-tax cost, national-average full-time worker |
+| --- | --- | --- | --- | --- |
+| June | 3.3% | 2.8% | +0.5 | Wages outpaced inflation |
+| July | 2.8% | 3.0% | -0.2 | ~$290-370 |
+| August | 2.0% | 3.0% | -1.0 | ~$700-750 |
+| September | 2.3% | 3.1% | -0.8 | ~$587-632 |
+| October | 2.2% | 3.1% | -0.9 | ~$641-680 |
+| November | 2.4% | 2.4% | ~0.0 | ~$156-226 |
+
+A year that opened with wages comfortably ahead of prices, then fell behind for four straight months, ends on something close to a truce — not because paycheques suddenly jumped, but because gasoline's grip on the headline inflation number finally let go.
+
+## Inside the target range, outside any rate forecast
+
+At 2.4%, headline inflation sits comfortably inside the Bank of Canada's 1%-to-3% control range around its 2% target, down from October's reading near the top of that band. Statistics Canada's release does not comment on monetary policy, and this article reports the inflation data and what it costs take-home pay — it is not a forecast of what the Bank of Canada will do with it. The next CPI report, covering December 2026, is scheduled for January 18, 2027.
+
+## What it means for your own paycheque
+
+The 2.4% figures are national averages — your own raise, spending mix, and province will move these numbers in either direction, and anyone who drives often still felt October's high gas prices more than November's relief erases. If a raise or new offer is in front of you, run the real numbers through the free [CanPay Insights salary calculator](/salary-after-tax-canada) to see what it is actually worth after federal tax, provincial tax, CPP, and EI, or use [compare provinces](/compare-provinces) to see how the same salary lands somewhere else. For the jobs and wage data behind this comparison, see [wages jumped to 2.4% in November 2026](/blog/wage-growth-november-2026); for the prior month's wider gap, see [October's real-wage gap](/blog/real-wage-gap-october-2026). CPP and EI deduction rates for 2026 are covered in [how much CPP you'll pay in 2026](/blog/how-much-cpp-will-i-pay-2026) and [how much EI you'll pay in 2026](/blog/how-much-ei-will-i-pay-2026).
+
+## Sources & disclaimer
+
+Inflation figures are from Statistics Canada's [Consumer Price Index, November 2026](https://www150.statcan.gc.ca/n1/daily-quotidien/261214/dq261214a-eng.htm), released December 14, 2026. Wage and employment figures are from Statistics Canada's [Labour Force Survey, November 2026](https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm), released December 4, 2026. Take-home pay figures are calculated with the CanPay Insights tax engine using 2026 federal and provincial tax brackets, CPP/CPP2 (QPP/QPP2 and QPIP for Quebec), and EI premiums, for a single full-time worker (2,080 hours/year) with basic personal amounts only — real paycheques vary with credits, benefits, RRSP contributions, and actual hours worked. This is general information, not financial or tax advice.
+`,
+  },
+  {
+    id: 'study-49',
+    slug: 'canada-child-benefit-increase-2027',
+    title: '2027 Canada Child Benefit Confirmed: $8,369 Per Child, Plus a Bigger Groceries Benefit',
+    subtitle:
+      "The same 2.6% indexation that moved next year's tax brackets also resets the Canada Child Benefit, Child Disability Benefit, and Canada Groceries and Essentials Benefit — all landing with the new benefit year that starts July 2027.",
+    excerpt:
+      "The CRA's confirmed 2.6% indexation for 2027 lifts the Canada Child Benefit to $8,369 per child under 6 and $7,062 for ages 6-17, the Child Disability Benefit to $3,570, and the Canada Groceries and Essentials Benefit to $697 for a single adult and $1,394 for a couple with two children. None of it needs an application, and none of it is taxed.",
+    metaTitle: '2027 Canada Child Benefit Hits $8,369 Per Child',
+    metaDescription:
+      "CRA confirms 2.6% indexation lifts the 2027 Canada Child Benefit to $8,369/child, Groceries Benefit to $697-$1,394, Disability Benefit to $3,570.",
+    keywords: [
+      'canada child benefit 2027',
+      'ccb 2027 amount',
+      'canada groceries and essentials benefit 2027',
+      'child disability benefit 2027',
+      'canada workers benefit 2027 amount',
+      'cra benefit increase 2027',
+    ],
+    category: 'news',
+    tags: ['CRA', 'benefits', 'CCB', 'families', '2027'],
+    publishedAt: '2026-12-17',
+    readTime: 6,
+    imageUrl: '/blog/covers/canada-child-benefit-increase-2027.png',
+    directAnswer:
+      "The CRA's confirmed 2.6% indexation for 2027 raises the Canada Child Benefit to a maximum of $8,369 per year for each child under 6 and $7,062 for each child aged 6 to 17, up from $8,157 and $6,883. The Child Disability Benefit rises to $3,570 per eligible child, and the Canada Groceries and Essentials Benefit rises to $697 for a single adult with no children and $1,394 for a couple with two children. All of these increases are tax-free and automatic, landing with the new benefit year that starts in July 2027; the income thresholds at which each benefit starts phasing out also rise, to $39,231 for the CCB and $47,639 for the Groceries and Essentials Benefit.",
+    faq: [
+      {
+        question: 'How much is the Canada Child Benefit in 2027?',
+        answer:
+          'For the benefit year starting July 2027, the maximum rises to $8,369 per year ($697.42/month) for each child under 6 and $7,062 per year ($588.50/month) for each child aged 6 to 17 — up from $8,157 and $6,883 in the current 2026-27 benefit year. A family with one child under 6 and one aged 6-17 at or below the income threshold gets $15,431 combined, up $391 from $15,040 today.',
+      },
+      {
+        question: 'When do the new 2027 CCB and Groceries Benefit amounts start?',
+        answer:
+          "With the benefit year that begins July 2027 — the same reset that happens every July. The CRA has not yet posted the exact July 2027 payment date on its benefit calendar; past years' payments have landed around the 20th of the month.",
+      },
+      {
+        question: 'What is the new Canada Groceries and Essentials Benefit amount for 2027?',
+        answer:
+          "The 2027 maximum (adult amount plus the single supplement or per-child amount, as applicable) rises to $697 for a single adult with no children, $914 for a couple with no children, and $1,394 for a couple with two children — increases of $18, $24, and $36 respectively over the current 2026-27 amounts. The family net income threshold where the credit starts to phase out rises to $47,639, from $46,432.",
+      },
+      {
+        question: "What about the Canada Workers Benefit — is that going up in 2027 too?",
+        answer:
+          "Under the indexation confirmed so far, the CWB maximum rises to $1,709 for a single individual with no children and $2,943 for a family, from $1,665 and $2,869. But Budget 2026 proposes replacing the CWB with a larger, renamed Build Canada Workers Benefit — $1,859 for singles and $3,143 for families, with lower phase-out thresholds — starting the 2027 tax year. That change is not law yet; see our dedicated coverage of [Budget 2026's Workers Benefit changes](/blog/budget-2026-workers-benefit-caregiver-credit) for what it would mean if passed.",
+      },
+      {
+        question: 'What income do I need to get the full 2027 amounts?',
+        answer:
+          "For the CCB, your adjusted family net income (from your 2026 tax return) needs to stay under $39,231 to get the full amount for each child; above that, it phases down gradually. For the Groceries and Essentials Benefit, the family net income threshold where the credit begins to phase out rises to $47,639. Both thresholds are themselves part of this year's 2.6% indexation.",
+      },
+      {
+        question: 'Do I need to apply for any of these increases?',
+        answer:
+          'No. Every figure here is calculated automatically from your tax return — there is no form to fill out for the increase itself. The only thing that keeps the money flowing is filing a tax return every year, even with zero income; both spouses must file for a household to keep receiving the CCB and the Groceries and Essentials Benefit.',
+      },
+    ],
+    content: `
+## One indexation number, three benefits moving at once
+
+Every year, the CRA applies a single indexation rate to a long list of federal tax and benefit figures. For 2027, that rate is **2.6%** — confirmed on the CRA's [indexation adjustment page](https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html), the same figure that moved next year's [federal tax brackets](/blog/cra-2027-tax-brackets-confirmed). That page also confirms the new 2027 amounts for the **Canada Child Benefit (CCB)**, the **Child Disability Benefit (CDB)**, and the **Canada Groceries and Essentials Benefit (CGEB)** — all of which reset with the benefit year that starts **July 2027**, rather than on January 1 like the tax brackets.
+
+We pulled the confirmed figures and ran the before-and-after math, the same way we did for [last year's CCB increase](/blog/canada-child-benefit-increase-2026) and the [Groceries and Essentials Benefit launch](/blog/canada-groceries-essentials-benefit-2026).
+
+### Canada Child Benefit: new maximums for July 2027
+
+| Child | 2026-27 (current) | 2027-28 (confirmed) | Increase |
+| --- | --- | --- | --- |
+| Under 6 | $8,157/yr ($679.75/mo) | **$8,369/yr ($697.42/mo)** | +$212/yr |
+| Aged 6-17 | $6,883/yr ($573.58/mo) | **$7,062/yr ($588.50/mo)** | +$179/yr |
+
+A family with **one child under 6 and one aged 6-17**, both at the full amount, goes from **$15,040 a year to $15,431** — a combined increase of **$391**, tax-free.
+
+The income test moves too: the **adjusted family net income (AFNI)** threshold below which a family gets the full CCB rises to **$39,231** for 2027, from $38,237. That threshold is based on the *prior* tax year's return (your 2026 return, filed in spring 2027), the same lag as every year.
+
+### Child Disability Benefit
+
+The **Child Disability Benefit**, paid on top of the CCB for an eligible child, rises to **$3,570 per child** for 2027, up **$90** from $3,480.
+
+### Canada Groceries and Essentials Benefit: new maximums for July 2027
+
+The CGEB (the renamed, 25%-larger GST/HST credit) is built from an adult amount, a per-child amount, and a single supplement — the CRA's indexation page confirms each component separately:
+
+| CGEB component | 2026 | 2027 | Increase |
+| --- | --- | --- | --- |
+| Adult amount | $445 | $457 | +$12 |
+| Per-child amount | $234 | $240 | +$6 |
+| Single supplement | $234 | $240 | +$6 |
+
+Added up by household type, the same way the CRA calculates your actual payment:
+
+| Household | 2026-27 (current) | 2027-28 (confirmed) | Increase |
+| --- | --- | --- | --- |
+| Single, no children | $679 | **$697** | +$18 |
+| Couple, no children | $890 | **$914** | +$24 |
+| Couple with two children | $1,358 | **$1,394** | +$36 |
+
+The family net income threshold where the credit starts phasing out rises to **$47,639** for 2027, from $46,432.
+
+### Put together, a two-child family's tax-free total
+
+Stacking the CCB and the CGEB for a couple with one child under 6 and one aged 6-17, both at the full amount:
+
+| | 2026-27 | 2027-28 | Increase |
+| --- | --- | --- | --- |
+| CCB (both children) | $15,040 | $15,431 | +$391 |
+| CGEB (couple, 2 children) | $1,358 | $1,394 | +$36 |
+| **Combined, tax-free** | **$16,398** | **$16,825** | **+$427** |
+
+That $427 lands on top of whatever the family earns at work — it is not a payroll change and does not touch a paycheque.
+
+### The Canada Workers Benefit: indexed now, possibly bigger later
+
+The CRA's indexation page also confirms the **Canada Workers Benefit (CWB)** rises under current law: the maximum for a single individual with no children goes to **$1,709** (from $1,665), and the family maximum to **$2,943** (from $2,869). The income level at which the benefit starts to phase out rises to $28,104 (single) and $32,064 (family).
+
+But those are the indexed amounts under the *existing* CWB rules. Budget 2026 proposes replacing the CWB entirely with a larger, renamed **Build Canada Workers Benefit** — $1,859 for singles and $3,143 for families — starting the 2027 tax year, with lower (more generous) phase-out thresholds. That change needs Royal Assent before it becomes law. We cover the mechanics and the caregiver-credit change that came with it in [Budget 2026: Workers Benefit jumps to $1,859](/blog/budget-2026-workers-benefit-caregiver-credit).
+
+### Nothing here is new money from an application
+
+As with every year's indexation, none of this requires you to apply. The CRA recalculates your CCB, CDB, and CGEB automatically from your tax return — the one thing that keeps the payments coming is **filing a return every year**, even with no income, for both spouses in a household. The new amounts arrive with the first payment of the July 2027 benefit year; CanPay Insights will confirm the exact payment date once the CRA posts its updated benefit calendar.
+
+## What it means for your budget
+
+These benefits sit **on top of** your paycheque — they are tax-free and do not change what your employer withholds. To see what you actually keep from work before any benefit is added, use the free [CanPay Insights take-home pay calculator](/) for your province, or [compare your salary after tax across provinces](/salary-after-tax-canada). For the federal tax-bracket side of the 2027 indexation (also 2.6%), see [2027 tax brackets confirmed](/blog/cra-2027-tax-brackets-confirmed). For this year's Canada Workers Benefit payment schedule, see [Canada Workers Benefit payments 2026](/blog/canada-workers-benefit-payments-2026).
+
+## Sources & disclaimer
+
+All 2026 and 2027 figures — the Canada Child Benefit, Child Disability Benefit, Canada Groceries and Essentials Benefit components and thresholds, and the indexed Canada Workers Benefit amounts — are taken directly from the Canada Revenue Agency's [indexation adjustment for personal income tax and benefit amounts](https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html) page, which carries a page-modified date of November 26, 2026. The proposed Build Canada Workers Benefit figures are from the Department of Finance's Budget 2026 materials and are not yet law. Household and family totals for the CGEB and the combined CCB/CGEB figure are CanPay Insights' own calculations, summing the CRA's published components — your actual payment depends on your income, marital status, number and ages of children, and custody arrangements. This is general information, not tax or financial advice; confirm your own amounts in CRA My Account or with the [Canada Revenue Agency](https://www.canada.ca/en/revenue-agency.html).
+`,
+  },
+  {
+    id: 'study-50',
+    slug: 'december-2026-benefit-payments-early',
+    title: "December's Government Payments Land Early: CPP and OAS on the 22nd, Child Benefit 9 Days Sooner",
+    subtitle:
+      'Service Canada and the CRA move four monthly benefit payments earlier every December so direct deposits clear before the holiday bank closures — CPP and OAS arrive a week early this year, and the Canada Child Benefit nine days early.',
+    excerpt:
+      "Canada's December benefit payments come earlier than their usual date every year, and 2026 is no exception: CPP and OAS, normally paid in the last week of the month, land December 22; the Canada Child Benefit, normally paid around the 20th, lands December 11, nine days early. Here is the full December schedule, why it shifts, and the exact amounts landing in accounts this month.",
+    metaTitle: 'CPP, OAS Pay Early Dec. 22 as 4 Benefits Shift',
+    metaDescription:
+      'CPP and OAS land Dec. 22, 2026 and the Canada Child Benefit Dec. 11 — up to 9 days earlier than usual. The full December payment schedule and amounts.',
+    keywords: [
+      'cpp oas payment date december 2026',
+      'canada child benefit december 2026 date',
+      'benefit payment dates december 2026',
+      'canada disability benefit december 2026',
+      'when is cpp paid december 2026',
+      'government benefits early december',
+    ],
+    category: 'news',
+    tags: ['CPP', 'OAS', 'CCB', 'benefits', 'Payment Dates', '2026'],
+    publishedAt: '2026-12-21',
+    readTime: 5,
+    imageUrl: '/blog/covers/december-2026-benefit-payments-early.png',
+    directAnswer:
+      "Canada's December 2026 federal benefit payments land earlier than their usual day of the month, so direct deposits clear before bank closures over the holidays. The Canada Pension Plan (CPP) and Old Age Security (OAS), normally paid in the last week of the month (November's date was the 26th), are paid December 22 — about four days earlier. The Canada Child Benefit, normally paid around the 20th, is paid December 11, nine days earlier. The Ontario Trillium Benefit lands December 10 and the Canada Disability Benefit December 17, both close to their usual dates. None of these are new or extra payments — the money due for December simply arrives sooner, and the next payment after each reverts to its normal pattern in January 2027.",
+    faq: [
+      {
+        question: 'When are CPP and OAS paid in December 2026?',
+        answer:
+          'December 22, 2026, a Tuesday. That is about four to seven days earlier than the pattern CPP and OAS followed for most of 2026 — November 26, October 28, September 25 — because Service Canada moves the payment earlier whenever the usual late-month date would fall too close to the Christmas and New Year bank holidays. The next payment reverts to the normal pattern on January 27, 2027.',
+      },
+      {
+        question: 'When is the Canada Child Benefit paid in December 2026?',
+        answer:
+          "December 11, 2026 — a Friday, and the earliest CCB payment date of the year. Every other month in 2026 paid on or near the 20th (November 20, October 20, September 18). The CRA's own payment-dates page lists December 11 as the final 2026 instalment, before the schedule returns to its usual pattern in January 2027.",
+      },
+      {
+        question: 'What about the Canada Disability Benefit and the Ontario Trillium Benefit?',
+        answer:
+          'The Canada Disability Benefit is paid December 17, 2026, and the Ontario Trillium Benefit December 10, 2026 — both close to their usual day of the month, since neither normally falls late enough in December to collide with the holiday closures the way CPP, OAS and the CCB do.',
+      },
+      {
+        question: 'How much do CPP and OAS pay right now?',
+        answer:
+          "The CPP retirement pension starting at age 65 reaches as high as $1,507.65 a month (the average new CPP pension at 65 is $858.34). For the October-to-December 2026 quarter, OAS reaches as high as $762.50 a month for ages 65-74 and $838.75 for ages 75 and over — OAS is reviewed every quarter against the Consumer Price Index, so the January-to-March 2027 amount (covered in our [OAS January 2027 increase](/blog/oas-increase-january-2027) article) may differ slightly from the amount paid this December.",
+      },
+      {
+        question: 'Is the early December payment taxable, and does it change which tax year it counts in?',
+        answer:
+          "CPP and OAS are taxable income, and both are counted in the calendar year they are actually paid — so December 22, 2026 CPP/OAS counts as 2026 income exactly as it would on any other December date, with a T4A(P) and T4A(OAS) slip issued for 2026. The Canada Child Benefit, Canada Disability Benefit and Ontario Trillium Benefit are all tax-free, so the earlier date has no tax-year effect on them either.",
+      },
+      {
+        question: 'Does getting paid early mean I get more money, or is a payment being skipped?',
+        answer:
+          "Neither. It is the same monthly amount, just deposited on an earlier calendar date so it clears before holiday bank closures. No month is skipped and nothing is doubled up — the January 2027 payments return to their normal day of the month (January 27 for CPP/OAS).",
+      },
+    ],
+    content: `
+## Same money, nine days sooner
+
+Every December, several of the federal government's monthly benefit payments land earlier than the date they use the rest of the year. It happens again in 2026: four payments due this month move ahead of their usual spot on the calendar so the money clears bank accounts before the Christmas and New Year holiday closures slow down the banking system. None of this is new money or an extra payment — it is this month's regular amount, paid sooner.
+
+We checked the [Government of Canada's benefits payment calendar](https://www.canada.ca/en/services/benefits/calendar.html) and the [CRA's Canada Child Benefit payment-dates page](https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/payment-dates.html) directly for the confirmed December 2026 dates.
+
+### December 2026 payment dates, and how they compare to the usual pattern
+
+| Benefit | Usual 2026 pattern | December 2026 date | Shift |
+| --- | --- | --- | --- |
+| CPP (Canada Pension Plan) | Last week of month (Nov. 26, Oct. 28, Sep. 25) | **December 22** (Tue) | ~4-7 days earlier |
+| OAS (Old Age Security) | Same day as CPP | **December 22** (Tue) | ~4-7 days earlier |
+| Canada Child Benefit (CCB) | Around the 20th (Nov. 20, Oct. 20, Sep. 18) | **December 11** (Fri) | 9 days earlier |
+| Canada Disability Benefit (CDB) | Third Thursday of the month | **December 17** (Thu) | On the usual pattern |
+| Ontario Trillium Benefit (OTB) | Around the 10th | **December 10** (Thu) | On the usual pattern |
+
+CPP and OAS move the most because their usual slot — the third-to-last business day of the month — would otherwise fall around December 29 or 30, days when many banks are closing out the year. The CCB's usual slot near the 20th gets pulled forward to December 11, the earliest CCB date of any month in 2026, for the same reason. The Canada Disability Benefit and the Ontario Trillium Benefit already fall earlier in the month the rest of the year, so December needs little or no adjustment for them.
+
+### How much is actually landing
+
+These are the confirmed amounts behind each December payment:
+
+| Benefit | Amount | Source period |
+| --- | --- | --- |
+| CPP retirement pension (age 65) | $1,507.65/month at the top end; $858.34/month average | 2026 |
+| OAS (ages 65-74) | $762.50/month at the top end | Oct-Dec 2026 quarter |
+| OAS (ages 75+) | $838.75/month at the top end | Oct-Dec 2026 quarter |
+| CCB (child under 6) | $679.75/month at the top end ($8,157/year) | 2026-27 benefit year |
+| CCB (child aged 6-17) | $573.58/month at the top end ($6,883/year) | 2026-27 benefit year |
+| Canada Disability Benefit | $204.20/month at the top end | 2026-27 benefit year |
+
+CPP and OAS amounts depend on your own contribution history and age; most recipients get less than the maximum. OAS is reviewed every quarter against the Consumer Price Index, so the amount paid in the next quarter (January-March 2027) may be slightly higher — see our [OAS January 2027 increase](/blog/oas-increase-january-2027) coverage for the confirmed new figures.
+
+### One tax-year wrinkle worth knowing
+
+CPP and OAS are taxable income, and like all income they count in the calendar year they are actually deposited. Because this December's payment still lands on December 22, 2026, it counts as 2026 income exactly as it would on any other date this month — your T4A(P) and T4A(OAS) slips for the 2026 tax year will include it as usual. The Canada Child Benefit, Canada Disability Benefit and Ontario Trillium Benefit are all tax-free, so the earlier date changes nothing about how they're taxed either way — it only changes when the money shows up in your account.
+
+## What it means for your budget
+
+None of these are payroll changes — they land on top of whatever your paycheque already pays, and arriving a few days early can matter for timing bills around the holidays. If you want to see what your own paycheque keeps before any of these benefits are added, use the free [CanPay Insights take-home pay calculator](/) for your province or territory. For the 2027 versions of the amounts covered here, see [2027 Canada Child Benefit confirmed](/blog/canada-child-benefit-increase-2027) and [OAS rises for January 2027](/blog/oas-increase-january-2027).
+
+## Sources & disclaimer
+
+December 2026 payment dates for CPP, OAS, the Canada Disability Benefit and the Ontario Trillium Benefit are taken directly from the [Government of Canada's benefits payment calendar](https://www.canada.ca/en/services/benefits/calendar.html). The Canada Child Benefit's December 11, 2026 date, and the full list of 2026 CCB payment dates used for comparison, are taken from the [CRA's Canada Child Benefit payment-dates page](https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/payment-dates.html). CPP amounts are from the [Government of Canada's CPP payment amounts page](https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-benefit/amount.html); OAS amounts for the October-December 2026 quarter are from the [OAS payments page](https://www.canada.ca/en/services/benefits/publicpensions/cpp/old-age-security/payments.html). The Canada Disability Benefit maximum is from our earlier coverage of its [September 2026 changes](/blog/canada-disability-benefit-changes-september-2026), itself sourced to the program's regulations. Individual CPP and OAS amounts vary by contribution history, age and income; this is general information, not financial advice — confirm your own payment date and amount in your [My Service Canada Account](https://www.canada.ca/en/employment-social-development/services/my-account.html).
+`,
+  },
+  {
+    id: 'study-51',
+    slug: 'take-home-pay-90000-by-province-2026',
+    title: '$90,000 Salary: What You Actually Take Home, Province by Province (2026)',
+    subtitle:
+      'We ran a flat $90,000 salary through the same 2026 tax engine that is checked row-by-row against the CRA payroll deduction tables, in all 13 provinces and territories. Here is what is actually left to spend.',
+    excerpt:
+      'A $90,000 salary nets $69,404 a year in Nunavut but only $62,596 in Nova Scotia — a $6,808 gap, almost all of it provincial tax. Exact 2026 take-home pay, tax, and deductions for all 13 provinces and territories.',
+    metaTitle: 'Take-Home Pay on $90,000 by Province (2026)',
+    metaDescription:
+      'A $90,000 salary nets $62,596 to $69,404 depending on province in 2026, a $6,808 gap. Exact take-home pay, tax, and deductions for all 13.',
+    keywords: [
+      'take home pay 90000 canada',
+      '90000 salary after tax',
+      'take home pay by province 2026',
+      '90k salary canada tax',
+      'salary after tax canada province comparison',
+      'how much is 90000 after tax',
+    ],
+    category: 'news',
+    tags: ['Take-Home Pay', 'Provinces', 'Tax Engine', '2026'],
+    publishedAt: '2026-12-24',
+    readTime: 6,
+    imageUrl: '/blog/covers/take-home-pay-90000-by-province-2026.png',
+    directAnswer:
+      'A $90,000 salary nets between $62,596 (Nova Scotia) and $69,404 (Nunavut) after federal tax, provincial tax, CPP/QPP, and EI in 2026 — a $6,808 gap driven almost entirely by provincial income tax. Ontario nets $67,197 a year ($5,600 a month), British Columbia $68,193, Alberta $67,509, and Quebec $63,235. These are CanPay Insights’ own 2026 calculations, from the same tax engine checked row by row against the CRA’s payroll deduction tables.',
+    faq: [
+      {
+        question: 'How much is $90,000 after tax in Ontario?',
+        answer:
+          'A $90,000 salary nets $67,197 a year in Ontario in 2026, or $5,600 a month, after federal tax, Ontario tax, CPP, and EI — an effective deduction rate of 25.3%.',
+      },
+      {
+        question: 'Which province keeps the most of a $90,000 salary?',
+        answer:
+          'Nunavut. A $90,000 salary there nets $69,404 a year, a 22.9% effective deduction rate, the lowest in the country, because the territory has the lowest provincial/territorial tax rates in Canada.',
+      },
+      {
+        question: 'Which province takes the most tax from a $90,000 salary?',
+        answer:
+          'Nova Scotia. The same $90,000 salary nets just $62,596 there, a 30.4% effective deduction rate, the highest of any province or territory in 2026.',
+      },
+      {
+        question: 'How much CPP and EI do I pay on a $90,000 salary?',
+        answer:
+          'CPP and EI together come to $5,770 a year in every province except Quebec, where CPP is replaced by the Quebec Pension Plan and QPIP, totalling $6,178 — the extra $408 is Quebec’s own parental insurance premium, which the rest of Canada does not pay. At $90,000, earnings above the CPP ceiling ($74,600) and CPP2 ceiling ($85,000) no longer attract CPP, so the CPP/QPP + EI figure here is already at its 2026 maximum, the same as it would be at any higher salary.',
+      },
+      {
+        question: 'Why is federal tax lower in Quebec but take-home pay still the lowest-but-one?',
+        answer:
+          'Quebec residents get a federal tax abatement worth $1,905 on a $90,000 salary, so federal tax is $9,347 instead of $11,252 everywhere else. But Quebec’s own provincial tax on that salary is $11,240, the highest in Canada, which more than cancels out the abatement, leaving Quebec with the second-lowest take-home pay in the country.',
+      },
+      {
+        question: 'What is the gap between the best and worst province on the same salary?',
+        answer:
+          '$6,808 a year, or about $567 a month, between Nunavut ($69,404) and Nova Scotia ($62,596) on an identical $90,000 salary — almost entirely explained by provincial tax, since federal tax and CPP/EI are nearly the same everywhere.',
+      },
+    ],
+    content: `
+## A $90,000 salary is not the same paycheque everywhere
+
+Gross pay of $90,000 looks identical on an offer letter no matter where in Canada the job is. What lands in the bank account does not. We ran that exact salary — single filer, no other income, bi-weekly pay — through the CanPay Insights tax engine for all 13 provinces and territories, the same engine checked row by row against the CRA's T4032 payroll deduction tables before every release.
+
+## 2026 take-home pay on $90,000, every province and territory
+
+| Rank | Province | Take-home / year | Take-home / month | Federal tax | Provincial tax | CPP/QPP + EI | Total deductions | Effective rate |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Nunavut | **$69,404** | $5,784 | $11,252 | $3,575 | $5,770 | $20,596 | 22.9% |
+| 2 | British Columbia | **$68,193** | $5,683 | $11,252 | $4,786 | $5,770 | $21,807 | 24.2% |
+| 3 | Northwest Territories | **$68,114** | $5,676 | $11,252 | $4,864 | $5,770 | $21,886 | 24.3% |
+| 4 | Yukon | **$67,948** | $5,662 | $11,252 | $5,031 | $5,770 | $22,052 | 24.5% |
+| 5 | Alberta | **$67,509** | $5,626 | $11,252 | $5,470 | $5,770 | $22,491 | 25.0% |
+| 6 | Ontario | **$67,197** | $5,600 | $11,252 | $5,782 | $5,770 | $22,803 | 25.3% |
+| 7 | Saskatchewan | **$65,588** | $5,466 | $11,252 | $7,391 | $5,770 | $24,412 | 27.1% |
+| 8 | Manitoba | **$64,770** | $5,397 | $11,252 | $8,209 | $5,770 | $25,230 | 28.0% |
+| 9 | New Brunswick | **$64,665** | $5,389 | $11,252 | $8,314 | $5,770 | $25,335 | 28.2% |
+| 10 | Newfoundland and Labrador | **$64,227** | $5,352 | $11,252 | $8,752 | $5,770 | $25,773 | 28.6% |
+| 11 | Prince Edward Island | **$63,499** | $5,292 | $11,252 | $9,480 | $5,770 | $26,501 | 29.4% |
+| 12 | Quebec | **$63,235** | $5,270 | $9,347 | $11,240 | $6,178 | $26,765 | 29.7% |
+| 13 | Nova Scotia | **$62,596** | $5,216 | $11,252 | $10,383 | $5,770 | $27,404 | 30.4% |
+
+The spread between the best and worst outcome on an identical salary is **$6,808 a year** — about $567 a month — between Nunavut and Nova Scotia.
+
+## Why the gap is almost all provincial tax
+
+Look down the federal tax column and it barely moves: **$11,252** in every province except Quebec. CPP and EI barely move either, at **$5,770** everywhere except Quebec. The entire $6,808 spread between the best and worst province comes from provincial income tax, which ranges from **$3,575** in Nunavut to **$11,240** in Quebec — more than a threefold difference on the same income.
+
+The three territories and British Columbia take the least, because their tax brackets and basic personal amounts are more generous at this income level. Quebec and Atlantic Canada take the most, because their provincial brackets climb faster.
+
+## Quebec is a special case
+
+Quebec workers pay **$1,905 less federal tax** on $90,000 than everyone else ($9,347 instead of $11,252) — the federal abatement that exists because Quebec runs its own parental insurance (QPIP) and collects its own pension contributions (QPP) instead of relying entirely on federal programs. Quebec residents also pay **$408 more** into CPP/QPP and QPIP combined than the rest of Canada ($6,178 versus $5,770).
+
+That federal break isn't enough: **provincial tax in Quebec is the highest in the country** at $11,240 on a $90,000 salary, more than cancelling out the federal abatement. Net result: $63,235 take-home — second-lowest in Canada, just ahead of Nova Scotia.
+
+## What this does and doesn't tell you
+
+This is a single, deliberately plain scenario — one income, no RRSP contribution, no dependents, no other credits — so the 13 numbers are directly comparable to each other and to the [$75k](/blog/take-home-pay-75000-by-province-2026), [$85k](/blog/take-home-pay-85000-by-province-2026), [$100k](/blog/take-home-pay-100000-by-province-2026), and [$120k](/blog/take-home-pay-120000-by-province-2026) versions of this same study. Your own take-home pay will differ if you contribute to an RRSP, claim other credits, or have a different pay frequency. Cost of living also varies enormously between, say, Nunavut and Nova Scotia, so the province that keeps the most of your paycheque is not automatically the one where it goes furthest.
+
+## How we calculated this
+
+Every figure above comes from CanPay Insights' own 2026 tax engine — the same engine whose output is checked, row by row, against the CRA's T4032 payroll deduction tables (claim code 1, bi-weekly) for all 13 jurisdictions, plus the CRA's CPP/EI tables and Revenu Québec's source deduction tables, before any release. Figures are rounded to the nearest dollar. To see your own numbers with your actual salary, deductions, and pay frequency, use the [free take-home pay calculator](/), or jump straight to your own province: [Ontario](/ontario-paycheck-calculator), [British Columbia](/bc-paycheck-calculator), [Alberta](/alberta-paycheck-calculator), [Quebec](/quebec-paycheck-calculator), [Manitoba](/manitoba-paycheck-calculator), [Saskatchewan](/saskatchewan-paycheck-calculator), [Nova Scotia](/nova-scotia-paycheck-calculator), [New Brunswick](/new-brunswick-paycheck-calculator), [Newfoundland and Labrador](/newfoundland-paycheck-calculator), [Prince Edward Island](/pei-paycheck-calculator), [Yukon](/yukon-paycheck-calculator), [Northwest Territories](/northwest-territories-paycheck-calculator), or [Nunavut](/nunavut-paycheck-calculator). For the same comparison at other salaries, see [$75k by province](/blog/take-home-pay-75000-by-province-2026), [$85k by province](/blog/take-home-pay-85000-by-province-2026), [$100k by province](/blog/take-home-pay-100000-by-province-2026), and [$120k by province](/blog/take-home-pay-120000-by-province-2026). For a breakdown of CPP and EI specifically, see the [CPP/EI calculator](/cpp-ei-calculator) and [EI Premium Rate for 2027](/blog/ei-premium-rate-2027). This is general information, not financial advice.
+`,
+  },
+  {
+    id: 'study-52',
+    slug: 'qpp-qpip-rates-2027-confirmed',
+    title: "Quebec's 2027 QPP and QPIP Confirmed: Your Max Deduction Rises $157, While CPP Falls Everywhere Else",
+    subtitle:
+      "Revenu Québec and Retraite Québec have posted Quebec's 2027 payroll numbers: the QPP ceiling rises to $76,700 and the parental insurance (QPIP) ceiling to $106,000. Quebec's own rate cut already happened in 2026, so there's no second cut to offset the higher ceilings this year — unlike the rest of Canada's CPP, which falls under a separate federal cut taking effect the same month.",
+    excerpt:
+      "Quebec's 2027 QPP and QPIP numbers are confirmed: the QPP earnings ceiling rises to $76,700 and the QPIP insurable-earnings ceiling to $106,000, pushing a Quebec worker's maximum combined deduction up $157.20, to $5,495.40. Outside Quebec, the CPP maximum is actually falling $9.45 in 2027 — Quebec's own rate cut already happened in 2026, so it gets none of that offset.",
+    metaTitle: "Quebec's 2027 QPP Max Rises $157 as CPP Falls",
+    metaDescription:
+      "Revenu Québec confirms 2027 QPP and QPIP ceilings rise to $76,700 and $106,000. A Quebec worker's max deduction rises $157.20 in 2027, to $5,495.40.",
+    keywords: [
+      'qpp 2027',
+      'qpip 2027 quebec',
+      'quebec pension plan 2027',
+      'quebec parental insurance plan 2027',
+      'qpp maximum contribution 2027',
+      'quebec payroll deductions 2027',
+    ],
+    category: 'news',
+    tags: ['QPP', 'QPIP', 'Quebec', 'Payroll Deductions', '2027'],
+    publishedAt: '2026-12-28',
+    readTime: 7,
+    imageUrl: '/blog/covers/qpp-qpip-rates-2027-confirmed.png',
+    directAnswer:
+      "Quebec's 2027 payroll numbers are confirmed: the Quebec Pension Plan (QPP) earnings ceiling rises to $76,700 (from $74,600) and the Québec Parental Insurance Plan (QPIP) maximum insurable earnings rises to $106,000 (from $103,000), both effective January 1, 2027. Because Quebec's QPP contribution rate already fell in 2026 and holds flat for 2027 — unlike the rest of Canada's CPP, which gets its own rate cut this year — the maximum combined QPP + QPIP deduction for a Quebec worker actually rises $157.20 in 2027, to $5,495.40, even as the maximum CPP deduction outside Quebec falls $9.45, to $4,637.00.",
+    faq: [
+      {
+        question: 'What is the 2027 QPP earnings ceiling?',
+        answer:
+          "$76,700, up from $74,600 in 2026 — confirmed on Retraite Québec's Québec Pension Plan figures page and Revenu Québec's 2027 principal-changes page, a $2,100 increase that matches the federal CPP's own ceiling increase for the same year. The basic exemption stays at $3,500, and the upper ceiling (QPP's own version of CPP2) climbs to $87,400 in 2027, from $85,000.",
+      },
+      {
+        question: "Why does Quebec's maximum QPP deduction go up in 2027 when CPP's maximum is going down?",
+        answer:
+          "Because only one of the two inputs moved for Quebec. Quebec cut its QPP contribution rate once already, from 10.8% to 10.6% combined (5.3% employee), effective January 1, 2026 — so there is no second cut scheduled for 2027. The federal CPP rate, by contrast, gets cut specifically for 2027 (from 5.95% to 5.75% on the employee side) under Bill C-30, covered in our [CPP 2027 ceiling piece](/blog/cpp-2027-ceiling-confirmed). With Quebec's rate flat and its ceiling rising $2,100, the maximum QPP contribution rises; with CPP's rate falling by more than its ceiling rose, the federal maximum actually falls.",
+      },
+      {
+        question: 'How much is the maximum QPP contribution in 2027?',
+        answer:
+          '$5,039.60 for an employee at or above the top ceiling — up $144.30 from $4,895.30 in 2026. That is made up of $4,611.60 on the base-plus-first-additional portion (6.3% of the $73,200 between the $3,500 exemption and the $76,700 ceiling) plus $428.00 on the second-additional portion (4% of the $10,700 between $76,700 and $87,400).',
+      },
+      {
+        question: 'What is the 2027 QPIP (parental insurance) maximum?',
+        answer:
+          'The maximum covered earnings for QPIP rise to $106,000 in 2027, from $103,000. The employee premium rate holds at 0.430%, which pushes the maximum employee QPIP premium to $455.80 in 2027. The employer rate also holds, at 0.602%, for a maximum employer premium of $638.12 in 2027.',
+      },
+      {
+        question: "What's the combined hit to a Quebec worker's paycheque in 2027?",
+        answer:
+          'QPP and QPIP together, a Quebec worker at or above both ceilings pays a maximum of $5,495.40 in 2027. That is up $157.20 from the combined maximum the year before. Quebec workers also pay federal EI at a separately reduced rate — confirmed at $913.32 maximum for 2027 — covered in our [EI Premium Rate for 2027](/blog/ei-premium-rate-2027) piece.',
+      },
+      {
+        question: 'Does this affect my 2026 paycheque right now?',
+        answer:
+          'No. Every figure here takes effect with pay dated January 1, 2027 or later. Your 2026 QPP deduction stays at 6.3% up to $74,600 plus 4% up to $85,000, and your 2026 QPIP premium stays at 0.430% up to $103,000, exactly as it has been all year.',
+      },
+    ],
+    content: `
+## Quebec's own 2027 numbers, confirmed separately from the rest of Canada's
+
+Quebec runs its own payroll system alongside the federal one — the Quebec Pension Plan (QPP) instead of CPP, and the Québec Parental Insurance Plan (QPIP) layered on top of a reduced federal EI rate. Retraite Québec and Revenu Québec have now posted the confirmed 2027 figures for both, and they tell a different story than the rest of Canada's.
+
+**Pension plan contributions**
+
+| Figure | 2026 | 2027 | Change |
+| --- | --- | --- | --- |
+| Earnings ceiling | $74,600 | **$76,700** | +$2,100 |
+| Upper earnings ceiling | $85,000 | **$87,400** | +$2,400 |
+| Basic exemption | $3,500 | $3,500 | No change |
+| Rate on earnings up to the ceiling (employee) | 6.3% | 6.3% | No change |
+| Rate on earnings in the upper band (employee) | 4% | 4% | No change |
+| **Max contribution (employee)** | $4,895.30 | **$5,039.60** | **+$144.30** |
+
+**Parental leave premiums**
+
+| Figure | 2026 | 2027 | Change |
+| --- | --- | --- | --- |
+| Maximum covered earnings | $103,000 | **$106,000** | +$3,000 |
+| Employee premium rate | 0.430% | 0.430% | No change |
+| **Max premium (employee)** | $442.90 | **$455.80** | **+$12.90** |
+| Employer premium rate | 0.602% | 0.602% | No change |
+| **Max premium (employer)** | $620.06 | **$638.12** | **+$18.06** |
+
+**Combined**
+
+| | 2026 | 2027 | Change |
+| --- | --- | --- | --- |
+| **Combined max, both programs (employee)** | $5,338.20 | **$5,495.40** | **+$157.20** |
+
+## Why Quebec's maximum rises while CPP's falls
+
+Everywhere else in Canada, the maximum CPP deduction is actually *falling* for 2027 — from $4,646.45 to $4,637.00, a $9.45 drop — because a legislated rate cut (Bill C-30, 5.95% to 5.75% on the employee side) outweighs the usual ceiling increase. We covered that in detail in [CPP's 2027 ceiling confirmed](/blog/cpp-2027-ceiling-confirmed).
+
+Quebec doesn't get that offset in 2027, because it already used its own rate cut the year before: Quebec dropped the combined QPP rate from 10.8% to 10.6% (5.3% employee) effective January 1, 2026. With that cut already banked and no second one scheduled for 2027, only the usual indexed ceiling increase applies — and a higher ceiling with a flat rate simply means a bigger maximum deduction, the normal pattern CPP itself followed in every year before this one.
+
+## What the QPP ceiling increase means by salary
+
+Because the *rate* itself didn't change, most incomes see no change at all in 2027 — only earnings above the old $74,600 ceiling feel it:
+
+| Annual salary | 2026 | 2027 | Change |
+| --- | --- | --- | --- |
+| $40,000 | $2,299.50 | $2,299.50 | $0.00 |
+| $60,000 | $3,559.50 | $3,559.50 | $0.00 |
+| $74,600 | $4,479.30 | $4,479.30 | $0.00 |
+| $76,700 | $4,563.30 | $4,611.60 | +$48.30 |
+| $85,000 | $4,895.30 | $4,943.60 | +$48.30 |
+| $87,400 or more | $4,895.30 | $5,039.60 | +$144.30 |
+
+*Figures assume a single employment income with no other exempt periods. The earlier maximum is reached at $85,000 of earnings; the later one at $87,400.*
+
+## QPIP: the same pattern, a smaller number
+
+The companion program layered on top works the same way — a flat rate up to an earnings ceiling, no basic exemption. The rate itself is unchanged for 2027; only the ceiling increase moves the maximum:
+
+| Annual salary | 2026 | 2027 | Change |
+| --- | --- | --- | --- |
+| $40,000 | $172.00 | $172.00 | $0.00 |
+| $80,000 | $344.00 | $344.00 | $0.00 |
+| $103,000 | $442.90 | $442.90 | $0.00 |
+| $106,000 or more | $442.90 | $455.80 | +$12.90 |
+
+## The combined picture for a Quebec worker at the top
+
+Stack QPP and QPIP together, and a Quebec worker earning $106,000 or more pays a maximum of **$5,495.40** toward these two programs alone in 2027. That is **$157.20** more than the combined maximum paid the year before. Quebec workers also pay federal EI, but at a separately reduced rate — confirmed at a $913.32 maximum for 2027 — rather than the regular EI rate everyone else pays; see [EI Premium Rate for 2027](/blog/ei-premium-rate-2027) for that figure and how it's calculated.
+
+## None of this touches a 2026 paycheque
+
+Every figure above takes effect with pay dated January 1, 2027 or later. Your 2026 QPP deduction stays at 6.3% up to $74,600 plus 4% up to $85,000, and your 2026 QPIP premium stays at 0.430% up to $103,000, exactly as it has been all year.
+
+## See it against your own paycheque
+
+For your exact 2026 take-home pay under today's Quebec rules, use the [free take-home pay calculator](/) or the dedicated [Quebec paycheck calculator](/quebec-paycheck-calculator), or break out CPP/QPP and EI on their own with the [CPP & EI calculator](/cpp-ei-calculator).
+
+## Sources & disclaimer
+
+The 2026 Quebec Pension Plan figures (maximum pensionable earnings $74,600, basic exemption $3,500, upper ceiling $85,000, combined base-plus-first-additional rate 6.3%, second-additional rate 4%, and the resulting $4,895 maximum employee contribution) are quoted directly from Retraite Québec's [Québec Pension Plan figures](https://www.retraitequebec.gouv.qc.ca/en/programs/quebec-pension-plan/quebec-pension-plan-figures) page. The confirmed 2027 figures (QPP ceiling $76,700, upper ceiling $87,400, QPIP maximum covered earnings $106,000, and the unchanged QPP and QPIP rates) are from Revenu Québec's ["Principal Changes for 2027"](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2027/) page. That page states it covers tax changes announced before December 11, 2026. The 2026 QPIP maximum covered earnings ($103,000) and employee premium rate (0.430%) are from Revenu Québec's [QPIP maximum insurable earnings and premium rate](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/qpip-premiums/maximum-insurable-earnings-and-premium-rate/) page. The federal CPP comparison figures are from our prior reporting in [CPP's 2027 ceiling confirmed](/blog/cpp-2027-ceiling-confirmed), itself sourced to the CRA. The Quebec EI rate figure is from [EI Premium Rate for 2027](/blog/ei-premium-rate-2027), sourced to the Canada Employment Insurance Commission. All dollar maximums by salary band are CanPay Insights' own arithmetic applying the confirmed rates and ceilings; this is general information, not tax advice.
+`,
+  },
 ];
