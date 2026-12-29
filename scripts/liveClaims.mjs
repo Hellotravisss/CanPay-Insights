@@ -141,12 +141,13 @@ const LIVE_CHECKS = {
 };
 
 // ── run ──────────────────────────────────────────────────────────────────
+// The rankings page is rebuilt from a dated snapshot, so its counts move too.
 // The research page renders live counts that change with every calculation;
 // audit:live already checks them against the page's own JSON. There, numbers
 // and dates are matched as placeholders so the wording is still reviewed but
 // a new count is not a new sentence. Everywhere else a changed number is a
 // changed claim and must be looked at again.
-const LIVE_FIGURE_PAGES = new Set(['/research/pay-calculator-behaviour']);
+const LIVE_FIGURE_PAGES = new Set(['/research/pay-calculator-behaviour', '/rankings/canada-2026']);
 const MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December';
 const keyOf = (page, text) => page + '\u0000' + (LIVE_FIGURE_PAGES.has(page)
   ? text.replace(new RegExp(`(${MONTHS}) \\d{1,2}, \\d{4}`, 'g'), '<date>').replace(/\d[\d,.]*/g, '#')
