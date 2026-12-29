@@ -112,6 +112,9 @@ export function calendarCard(table: TakeHomeTable, place: Place, lang: CardLang,
   };
 }
 
+/** Chinese next to Latin letters takes a space: "比 BC 省", not "比BC 省". */
+const spaced = (s: string): string => s.replace(/([\u4e00-\u9fff])([A-Za-z])/g, '$1 $2');
+
 /** Two places on the same example salary; the one that gets there first is on the left. */
 export function versusCard(table: TakeHomeTable, one: Place, two: Place, lang: CardLang): VersusCard {
   const zh = lang === 'zh';
@@ -126,7 +129,7 @@ export function versusCard(table: TakeHomeTable, one: Place, two: Place, lang: C
   return {
     kind: 'versus', lang, tag: String(YEAR), diff,
     pre: zh
-      ? [`同样年薪 ${salary}，`, diff ? `${bn}比${an}晚` : `${an}和${bn}差`]
+      ? [`同样年薪 ${salary}，`, spaced(diff ? `${bn}比${an}晚` : `${an}和${bn}差`)]
       : [`Same ${salary} salary.`, diff ? `In ${bn} it takes` : `${an} and ${bn}:`],
     side: zh
       ? (diff ? ['天，才开始', '给自己挣钱'] : ['天，同一天', '开始给自己挣钱'])
@@ -141,7 +144,7 @@ export function versusCard(table: TakeHomeTable, one: Place, two: Place, lang: C
       : `Same ${salary} salary: in ${an} pay is yours from ${formatDay(a.d, lang)} and you keep ${formatMoney(a.d.net)} a year; in ${bn}, from ${formatDay(b.d, lang)} and ${formatMoney(b.d.net)}.`,
     file: `canpay-${YEAR}-${a.p.slug}-vs-${b.p.slug}.png`,
     caption: zh
-      ? (diff ? `同样年薪 ${salary}，${bn}比${an}晚 ${diff} 天才开始给自己挣钱。你和朋友差几天？` : `同样年薪 ${salary}，${an}和${bn}同一天开始给自己挣钱。你和朋友差几天？`)
+      ? spaced(diff ? `同样年薪 ${salary}，${bn}比${an}晚 ${diff} 天才开始给自己挣钱。你和朋友差几天？` : `同样年薪 ${salary}，${an}和${bn}同一天开始给自己挣钱。你和朋友差几天？`)
       : (diff ? `Same ${salary} salary: ${bn} takes ${days} more than ${an} to start earning for yourself. How far apart are you and a friend?` : `Same ${salary} salary: ${an} and ${bn} start earning for themselves on the same day. How far apart are you and a friend?`),
   };
 }
