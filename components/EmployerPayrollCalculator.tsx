@@ -157,7 +157,7 @@ export default function EmployerPayrollCalculator() {
       )}
 
       <p className="mt-4 text-xs leading-5 text-mute">
-        2026 rates, basic personal amounts (TD1 claim code 1), nothing deducted yet this year. Not included: provincial
+        2027 rates, basic personal amounts (TD1 claim code 1), nothing deducted yet this year. Not included: provincial
         employer health taxes, Quebec HSF and CNESST, workers&apos; compensation, vacation pay, benefits.
       </p>
     </div>

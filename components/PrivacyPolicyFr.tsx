@@ -13,7 +13,7 @@ const PrivacyPolicyFr: React.FC = () => {
     <LegalChrome
       lang="fr"
       backLabel="Retour à l’accueil"
-      footnote="Les calculs sont des estimations fondées sur les tranches d’imposition 2026 et les normes du travail provinciales."
+      footnote="Les calculs sont des estimations fondées sur les tranches d’imposition 2027 et les normes du travail provinciales."
       title="Politique de confidentialité de CanPay Insights"
       effective="En vigueur le 8 octobre 2026 (remplace la version du 7 octobre 2026)"
       links={[

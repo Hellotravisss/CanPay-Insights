@@ -10,7 +10,7 @@ import { WageHeader, WageFooter, chipClass } from './WageChrome';
 import { PageHero, Card } from '@/components/site/ui';
 
 export const metadata: Metadata = {
-  title: `Canadian Wages by Industry and Province (${WAGE_DATA_YEAR} data) — Take-Home Pay at 2026 Rates`,
+  title: `Canadian Wages by Industry and Province (${WAGE_DATA_YEAR} data) — Take-Home Pay at 2027 Rates`,
   description: `Median full-time wages for 17 industries across every Canadian province, from Statistics Canada — plus what each one leaves after federal tax, provincial tax, CPP and EI.`,
   alternates: { canonical: 'https://canpayinsights.ca/wages' },
 };
@@ -39,7 +39,7 @@ export default function WagesIndex() {
             <>
               Statistics Canada publishes what each industry pays. It does not tell you what you keep.
               These pages put the two together: the official median wage for {industries.length}{' '}
-              industries in every province, and the take-home pay it produces under the 2026 tax rules.
+              industries in every province, and the take-home pay it produces under the 2027 tax rules.
             </>
           }
         />
@@ -103,7 +103,7 @@ export default function WagesIndex() {
         <p className="mt-10 max-w-3xl text-xs leading-5 text-mute">
           Source: Statistics Canada, Table 14-10-0064-01, “Employee wages by industry, annual”, median
           hourly wage of full-time employees, {WAGE_DATA_YEAR}. Annualised at 2,080 hours. Take-home
-          figures on each page are computed with the CanPay Insights 2026 tax engine. The three
+          figures on each page are computed with the CanPay Insights 2027 tax engine. The three
           territories are not published separately in this table.
         </p>
       </main>

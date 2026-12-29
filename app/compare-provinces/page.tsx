@@ -1,50 +1,51 @@
 import type { Metadata } from 'next';
+import { TAX_YEAR } from '../../constants';
 import ProvinceComparisonClient from './ProvinceComparisonClient';
 import SiteHeader from '../../components/site/SiteHeader';
 import SiteFooter from '../../components/site/SiteFooter';
+import { getSalaryFigures, PROVINCE_SEO_CONFIGS } from '../../lib/salaryFigures';
 
 export const metadata: Metadata = {
-  title: 'Compare Canadian Provinces — Tax & Salary 2026',
+  title: 'Compare Canadian Provinces — Tax & Salary 2027',
   description:
-    'Compare take-home pay, tax rates, and salary benchmarks across all Canadian provinces side by side for 2026.',
+    'Compare take-home pay, tax rates, and salary benchmarks across all Canadian provinces side by side for 2027.',
   alternates: {
     canonical: 'https://canpayinsights.ca/compare-provinces',
   },
 };
 
-// 2026 take-home on an $80,000 salary, single employee, computed from the
-// CanPay Insights rules engine. Sorted highest take-home first.
-const COMPARISON_2026 = [
-  { prov: 'Nunavut', net: '$62,299', mo: '$5,192', ded: '$17,701', rate: '22.1%' },
-  { prov: 'Northwest Territories', net: '$61,166', mo: '$5,097', ded: '$18,834', rate: '23.5%' },
-  { prov: 'British Columbia', net: '$61,157', mo: '$5,096', ded: '$18,843', rate: '23.6%' },
-  { prov: 'Yukon', net: '$61,039', mo: '$5,087', ded: '$18,961', rate: '23.7%' },
-  { prov: 'Alberta', net: '$60,698', mo: '$5,058', ded: '$19,302', rate: '24.1%' },
-  { prov: 'Ontario', net: '$60,303', mo: '$5,025', ded: '$19,697', rate: '24.6%' },
-  { prov: 'Saskatchewan', net: '$59,022', mo: '$4,918', ded: '$20,978', rate: '26.2%' },
-  { prov: 'New Brunswick', net: '$58,246', mo: '$4,854', ded: '$21,754', rate: '27.2%' },
-  { prov: 'Manitoba', net: '$58,228', mo: '$4,852', ded: '$21,772', rate: '27.2%' },
-  { prov: 'Newfoundland and Labrador', net: '$57,857', mo: '$4,821', ded: '$22,143', rate: '27.7%' },
-  { prov: 'Quebec', net: '$57,012', mo: '$4,751', ded: '$22,988', rate: '28.7%' },
-  { prov: 'Prince Edward Island', net: '$57,335', mo: '$4,778', ded: '$22,665', rate: '28.3%' },
-  { prov: 'Nova Scotia', net: '$56,439', mo: '$4,703', ded: '$23,561', rate: '29.5%' },
-];
+// Take-home on an $80,000 salary, single employee, computed and sorted by the engine
+// so the table and the sentences around it cannot fall behind a rate change.
+const usd = (n: number) => '$' + Math.round(n).toLocaleString('en-CA');
+const RANKED = PROVINCE_SEO_CONFIGS
+  .map((c) => ({ slug: c.slug, prov: c.name, f: getSalaryFigures(80000, c.slug) }))
+  .sort((a, b) => b.f.netAnnual - a.f.netAnnual);
+const COMPARISON = RANKED.map(({ prov, f }) => ({
+  prov, net: usd(f.netAnnual), mo: usd(f.netMonthly), ded: usd(f.totalDeductions), rate: `${(f.totalDeductionRate * 100).toFixed(1)}%`,
+}));
+const [first, second, third] = COMPARISON;
+const last = COMPARISON[COMPARISON.length - 1];
+const last2 = COMPARISON[COMPARISON.length - 2];
+const last3 = COMPARISON[COMPARISON.length - 3];
+const SPREAD = RANKED[0].f.netAnnual - RANKED[RANKED.length - 1].f.netAnnual;
+const spreadYear = usd(Math.round(SPREAD / 100) * 100);
+const spreadMonth = usd(Math.round(SPREAD / 12 / 10) * 10);
 
 const compareFaq = [
   {
-    question: 'Which Canadian province has the highest take-home pay in 2026?',
+    question: 'Which Canadian province has the highest take-home pay in 2027?',
     answer:
-      'On an $80,000 salary in 2026, Nunavut has the highest take-home pay at about $62,299 a year, followed by the Northwest Territories (about $61,166) and British Columbia (about $61,157) — nine dollars apart. The territories and BC keep the most because of lower provincial and territorial tax rates.',
+      `On an $80,000 salary in ${TAX_YEAR}, ${first.prov} has the highest take-home pay at about ${first.net} a year, followed by ${second.prov} (about ${second.net}) and ${third.prov} (about ${third.net}). The territories and BC keep the most because of lower provincial and territorial tax rates.`,
   },
   {
     question: 'Which province has the lowest take-home pay?',
     answer:
-      'On the same $80,000 salary, Nova Scotia has the lowest take-home pay at about $56,439 a year, with Prince Edward Island (about $57,335) and Quebec (about $57,012) close behind. The gap between the highest and lowest province is nearly $5,900 a year for the same gross salary.',
+      `On the same $80,000 salary, ${last.prov} has the lowest take-home pay at about ${last.net} a year, below ${last2.prov} (about ${last2.net}) and ${last3.prov} (about ${last3.net}). The gap between the highest and lowest is about ${spreadYear} a year for the same gross salary.`,
   },
   {
     question: 'How much does take-home pay vary between provinces?',
     answer:
-      'For an $80,000 salary in 2026, take-home pay ranges from about $56,439 (Nova Scotia) to $62,299 (Nunavut) — a spread of about $5,900 a year, or roughly $490 a month, on identical gross pay. Federal tax is the same everywhere; the difference is entirely provincial and territorial tax.',
+      `For an $80,000 salary in ${TAX_YEAR}, take-home pay ranges from about ${last.net} (${last.prov}) to ${first.net} (${first.prov}): a spread of about ${spreadYear} a year, or roughly ${spreadMonth} a month, on identical gross pay. Federal tax rules are the same everywhere except Quebec, which has a 16.5% federal abatement; most of the difference is provincial and territorial tax.`,
   },
 ];
 
@@ -73,15 +74,14 @@ export default function CompareProvincesPage() {
         <section className="border-t border-line py-12 md:py-16">
           <div className="max-w-3xl">
             <h2 className="mb-3 font-display text-2xl font-semibold leading-tight text-ink md:text-[2rem]">
-              Take-home pay by province in 2026: an $80,000 salary compared
+              Take-home pay by province in 2027: an $80,000 salary compared
             </h2>
             <p className="mb-6 leading-7 text-ink-2">
-              On an $80,000 salary in 2026, take-home pay ranges from about $56,439 a year in Nova
-              Scotia to about $62,299 in Nunavut — a spread of nearly $5,900 a year, or about $490 a
-              month, on the exact same gross salary. Federal tax is identical across Canada; the entire
-              difference comes from provincial and territorial income tax. The table below ranks all 13
-              provinces and territories by annual take-home pay (single employee, after federal and
-              provincial tax, CPP/CPP2, and EI).
+              On an $80,000 salary in {TAX_YEAR}, take-home pay ranges from about {last.net} a year in {last.prov} to
+              about {first.net} in {first.prov}: a spread of about {spreadYear} a year, or {spreadMonth} a month, on the
+              same gross salary. Most of the difference is provincial and territorial income tax. The table ranks all 13
+              provinces and territories by annual take-home pay (single employee, after federal and provincial tax,
+              CPP/CPP2, and EI).
             </p>
           </div>
           <div className="overflow-x-auto rounded-2xl border border-line bg-white">
@@ -96,7 +96,7 @@ export default function CompareProvincesPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-line text-ink-2">
-                {COMPARISON_2026.map((row) => (
+                {COMPARISON.map((row) => (
                   <tr key={row.prov}>
                     <td className="px-4 py-3 font-medium text-ink">{row.prov}</td>
                     <td className="px-4 py-3 text-right font-semibold text-red-600">{row.net}</td>
@@ -109,7 +109,7 @@ export default function CompareProvincesPage() {
             </table>
           </div>
           <p className="mt-3 max-w-3xl text-xs leading-5 text-mute">
-            2026 estimates for employment income, single with no additional credits, from the CanPay
+            2027 estimates for employment income, single with no additional credits, from the CanPay
             Insights rules engine using CRA and provincial/territorial rates. Use the interactive tool
             above to compare your own salary across provinces.
           </p>

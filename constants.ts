@@ -28,6 +28,10 @@ export const FEDERAL_BRACKETS = [
   { threshold: Infinity, rate: 0.33 },
 ];
 
+// Indexation applied to the federal brackets and credits for this tax year (CRA, 2027: 2.6%).
+// Not used by the engine; the site quotes it and audit:numbers checks the quote.
+export const FEDERAL_INDEXATION = 0.026;
+
 // Federal Basic Personal Amount (2027) — max; BPA is a 14% tax CREDIT
 export const FEDERAL_BASIC_PERSONAL_AMOUNT = 16879; // 2027 maximum BPAF (T4127 124th ed.)
 

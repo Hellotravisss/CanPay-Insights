@@ -49,7 +49,7 @@ export default function SiteFooter({ lang = 'en', note }: { lang?: 'en' | 'fr' |
             <Wordmark size="sm" />
           </a>
           <p className="mt-4 max-w-xs text-sm leading-6 text-mute">
-            {note ?? 'Free Canadian take-home pay calculator. 2026 rates, checked line by line against the CRA payroll tables.'}
+            {note ?? 'Free Canadian take-home pay calculator. 2027 rates, checked line by line against the CRA payroll tables.'}
           </p>
           <p className="mt-4 text-sm text-mute">© CanPay Insights · <AvowdCredit lang={lang} /></p>
         </div>

@@ -7,7 +7,7 @@ import SiteHeader from './site/SiteHeader';
 import SiteFooter from './site/SiteFooter';
 import { PageHero, Card, Eyebrow, Stat } from './site/ui';
 
-// Illustrative slice of the full 455-row dataset (net take-home at $80,000, 2026).
+// Illustrative slice of the full 455-row dataset (net take-home at $80,000, current tax year).
 // Computed by the engine, not typed: no gate can check a figure typed into a table
 // whose salary appears only in a comment (review 2026-10-26).
 const PREVIEW_SALARY = 80000;
@@ -29,7 +29,7 @@ const DataPage: React.FC = () => {
 
       <main className="mx-auto max-w-5xl px-4" role="main">
         <PageHero
-          title="Open dataset: Canadian take-home pay 2026"
+          title="Open dataset: Canadian take-home pay 2027"
           lead={<>Net pay, federal &amp; provincial tax, CPP/CPP2, and EI for every province and territory — free to download and cite under CC BY 4.0.</>}
         />
 
@@ -44,12 +44,12 @@ const DataPage: React.FC = () => {
             <h2 className="mt-2 font-display text-xl font-semibold leading-snug text-ink">Take-home pay, every province</h2>
             <p className="mt-2 flex-1 text-sm leading-6 text-ink-3">
               We compute take-home pay for <strong className="text-ink">13 provinces and territories × 35 income levels ($30,000–$200,000) =
-              455 rows</strong> straight from our open 2026 calculation engine, and publish the full result as a
+              455 rows</strong> straight from our open 2027 calculation engine, and publish the full result as a
               machine-readable dataset. Journalists, bloggers, and researchers are welcome to use it.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
-              <a href="/data/canpay-take-home-2026.csv" download className={BTN_PRIMARY}>Download CSV</a>
-              <a href="/data/canpay-take-home-2026.json" download className={BTN_SECONDARY}>Download JSON</a>
+              <a href="/data/canpay-take-home-2027.csv" download className={BTN_PRIMARY}>Download CSV</a>
+              <a href="/data/canpay-take-home-2027.json" download className={BTN_SECONDARY}>Download JSON</a>
             </div>
           </Card>
 
@@ -165,7 +165,7 @@ const DataPage: React.FC = () => {
 
         <Card as="details" className="mb-10 p-6 md:p-8">
           <summary className="cursor-pointer font-display text-xl font-semibold text-ink marker:text-ink-4">Preview and methodology — take-home dataset</summary>
-          <h2 className="mb-3 mt-6 font-display text-lg font-semibold text-ink">Preview — take-home on an $80,000 salary (2026)</h2>
+          <h2 className="mb-3 mt-6 font-display text-lg font-semibold text-ink">Preview — take-home on an $80,000 salary (2027)</h2>
           <div className="mb-3 overflow-hidden rounded-xl border border-line">
             <table className="min-w-full border-collapse">
               <thead>
@@ -189,13 +189,13 @@ const DataPage: React.FC = () => {
           </p>
           <h2 className="mb-3 font-display text-lg font-semibold text-ink">Methodology</h2>
           <p className="mb-3 text-sm leading-6 text-ink-3">
-            Figures are verified against published 2026 rates from the Canada Revenue Agency (CRA), Revenu Québec, and
+            Figures are verified against published 2027 rates from the Canada Revenue Agency (CRA), Revenu Québec, and
             each provincial government, and apply:
           </p>
           <ul className="list-disc space-y-2 pl-5 text-sm leading-6 text-ink-3 marker:text-ink-5">
-            <li>Federal income tax — lowest bracket cut to 14% for 2026 — plus each province/territory&apos;s own brackets.</li>
-            <li>CPP at 5.95% to the YMPE (~$74,600) and CPP2 (extra 4%) to the YAMPE (~$85,000); QPP/QPIP for Quebec.</li>
-            <li>EI at 1.63% to the maximum insurable earnings ($68,900); Quebec uses the lower 1.30% rate.</li>
+            <li>Federal income tax — lowest bracket 14% — plus each province/territory&apos;s own brackets.</li>
+            <li>CPP at 5.75% to the YMPE (~$76,700) and CPP2 (extra 4%) to the YAMPE (~$87,400); QPP/QPIP for Quebec.</li>
+            <li>EI at 1.64% to the maximum insurable earnings ($70,800); Quebec uses the lower 1.29% rate.</li>
             <li>The basic personal amount only (no other credits or deductions), so figures are a clean, comparable baseline.</li>
           </ul>
         </Card>
@@ -204,8 +204,8 @@ const DataPage: React.FC = () => {
           <h2 className={`${H2} mb-4`}>Cite this dataset</h2>
           <div className="mb-6 rounded-2xl border border-line bg-white p-5 md:p-6" style={{ boxShadow: 'inset 3px 0 0 #15171C' }}>
             <p className="text-sm leading-6 text-ink-2">
-              CanPay Insights, <em>Canadian Take-Home Pay &amp; Payroll Deductions 2026</em> (open dataset), Vancouver,
-              Canada. Version {DATASET_VERSION} (2026 tax year). Licensed under{' '}
+              CanPay Insights, <em>Canadian Take-Home Pay &amp; Payroll Deductions 2027</em> (open dataset), Vancouver,
+              Canada. Version {DATASET_VERSION} (2027 tax year). Licensed under{' '}
               <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" className={LINK}>CC BY 4.0</a>.
               Retrieved from canpayinsights.ca/data.
             </p>
@@ -224,8 +224,13 @@ const DataPage: React.FC = () => {
             </h3>
             <ul className="divide-y divide-line text-sm leading-6 text-ink-3">
               <li className="py-2.5 first:pt-0">
-                <strong className="text-ink">Current version:</strong> {DATASET_VERSION}, covering the 2026
+                <strong className="text-ink">Current version:</strong> {DATASET_VERSION}, covering the 2027
                 tax year. Cite the version — figures change when rates do.
+              </li>
+              <li className="py-2.5">
+                <strong className="text-ink">Previous year:</strong> 2026,{' '}
+                <a href="/data/canpay-take-home-2026.csv" download className={LINK}>CSV</a> ·{' '}
+                <a href="/data/canpay-take-home-2026.json" download className={LINK}>JSON</a>
               </li>
               <li className="py-2.5">
                 <strong className="text-ink">Re-checked quarterly</strong> (January, April,
@@ -255,7 +260,7 @@ const DataPage: React.FC = () => {
         </section>
       </main>
 
-      <SiteFooter lang="en" note="Figures are estimates based on 2026 tax brackets and a basic-personal-amount baseline." />
+      <SiteFooter lang="en" note="Figures are estimates based on 2027 tax brackets and a basic-personal-amount baseline." />
     </div>
   );
 };

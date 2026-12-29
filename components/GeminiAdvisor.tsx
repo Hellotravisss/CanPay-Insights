@@ -955,7 +955,7 @@ const GeminiAdvisor: React.FC<Props> = ({ results, inputs, onReportOpen }) => {
                   <span className="font-brand font-extrabold tracking-tight">CanPay</span> <span className="font-brand font-normal tracking-tight text-red-600">Insights</span>
                 </h1>
               </div>
-              <p className="text-[#5E6270] text-2xl font-medium">2026 Tax Report</p>
+              <p className="text-[#5E6270] text-2xl font-medium">2027 Tax Report</p>
             </div>
             <div className="flex gap-12 text-right">
               <div>

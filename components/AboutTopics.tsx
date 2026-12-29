@@ -12,17 +12,17 @@ export const homeFaqJsonLd = {
     {
       '@type': 'Question',
       name: 'How much tax do I pay in Canada?',
-      acceptedAnswer: { '@type': 'Answer', text: 'In Canada, income tax is calculated at both federal and provincial levels. On a $65,000 salary in Ontario in 2026, you keep about $50,556 in take-home pay (roughly $4,213 a month) after federal tax, provincial tax, CPP, and EI. Use our free calculator to get exact numbers for your province and income.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'In Canada, income tax is calculated at both federal and provincial levels. On a $65,000 salary in Ontario in 2027, you keep about $50,874 in take-home pay (roughly $4,240 a month) after federal tax, provincial tax, CPP, and EI. Use our free calculator to get exact numbers for your province and income.' },
     },
     {
       '@type': 'Question',
-      name: 'How is CPP calculated in 2026?',
-      acceptedAnswer: { '@type': 'Answer', text: 'CPP is 5.95% of your earnings between $3,500 and the first ceiling (YMPE, about $74,600 in 2026). Higher earners also pay CPP2 — an extra 4% between the first ceiling and a second ceiling (YAMPE, about $85,000). You and your employer contribute equally.' },
+      name: 'How is CPP calculated in 2027?',
+      acceptedAnswer: { '@type': 'Answer', text: 'CPP is 5.75% of your earnings between $3,500 and the first ceiling (YMPE, about $76,700 in 2027). Higher earners also pay CPP2 — an extra 4% between the first ceiling and a second ceiling (YAMPE, about $87,400). You and your employer contribute equally.' },
     },
     {
       '@type': 'Question',
       name: 'What is the EI deduction in Canada?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Employment Insurance (EI) is deducted at 1.63% of insurable earnings in 2026, up to a yearly maximum of about $1,123. Quebec workers pay a lower EI rate because the province runs its own parental insurance plan (QPIP).' },
+      acceptedAnswer: { '@type': 'Answer', text: 'Employment Insurance (EI) is deducted at 1.64% of insurable earnings in 2027, up to a yearly maximum of about $1,161. Quebec workers pay a lower EI rate because the province runs its own parental insurance plan (QPIP).' },
     },
     {
       '@type': 'Question',
@@ -32,12 +32,12 @@ export const homeFaqJsonLd = {
     {
       '@type': 'Question',
       name: 'How do I calculate my take-home pay in Canada?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Start with gross income, then subtract federal tax (14% on the first bracket in 2026, up to 33%), provincial tax, CPP/CPP2 contributions, and EI premiums. CanPay Insights gives an instant, accurate result for your province and pay frequency.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'Start with gross income, then subtract federal tax (14% on the first bracket in 2027, up to 33%), provincial tax, CPP/CPP2 contributions, and EI premiums. CanPay Insights gives an instant, accurate result for your province and pay frequency.' },
     },
     {
       '@type': 'Question',
-      name: 'What is the RRSP contribution limit for 2026?',
-      acceptedAnswer: { '@type': 'Answer', text: 'The RRSP contribution limit for 2026 is 18% of your earned income, up to a maximum of $33,810. Unused room carries forward. RRSP contributions reduce your taxable income dollar-for-dollar, lowering your federal and provincial tax.' },
+      name: 'What is the RRSP contribution limit for 2027?',
+      acceptedAnswer: { '@type': 'Answer', text: 'The RRSP contribution limit for 2027 is 18% of your earned income, up to a maximum of $35,390. Unused room carries forward. RRSP contributions reduce your taxable income dollar-for-dollar, lowering your federal and provincial tax.' },
     },
   ],
 };
@@ -59,7 +59,7 @@ export default function AboutTopics() {
             <p className="pb-5 leading-7 text-ink-2">
               CanPay Insights is a free take-home pay calculator for people who work in Canada. Enter
             your salary or hourly wage and your province, and it shows exactly how much you keep after
-            federal and provincial income tax, CPP/CPP2, and EI for the 2026 tax year. It is a
+            federal and provincial income tax, CPP/CPP2, and EI for the 2027 tax year. It is a
             paycheck calculator for employees and hourly workers — not a payroll service, a payment
             processor, or a merchant-services provider. No signup and no spreadsheet, in ten
             languages: English, French, Chinese, Punjabi, Hindi, Tagalog, Spanish, Ukrainian,
@@ -74,14 +74,14 @@ export default function AboutTopics() {
           <details className="group border-t border-line">
             <summary className="cursor-pointer list-none py-4 text-[15px] font-medium text-ink marker:content-none [&::-webkit-details-marker]:hidden flex items-center gap-3">
               <Icon name="bank" size={22} />
-              <span>How CPP deductions work in 2026</span>
+              <span>How CPP deductions work in 2027</span>
               <span className="ml-auto flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-pearl text-mute transition-transform group-open:rotate-90" aria-hidden="true">›</span>
             </summary>
             <p className="pb-5 leading-7 text-ink-2">
-              The Canada Pension Plan (CPP) takes 5.95% of your earnings between the $3,500 basic
-              exemption and the yearly maximum ($74,600 in 2026), for a maximum employee contribution
-              of about $4,230. Higher earners also pay CPP2 — an extra 4% on income between $74,600 and
-              $85,000. You and your employer contribute the same amount. Our calculator applies
+              The Canada Pension Plan (CPP) takes 5.75% of your earnings between the $3,500 basic
+              exemption and the yearly maximum ($76,700 in 2027), for a maximum employee contribution
+              of about $4,209. Higher earners also pay CPP2 — an extra 4% on income between $76,700 and
+              $87,400. You and your employer contribute the same amount. Our calculator applies
               these brackets automatically for every province and territory.
             </p>
           </details>
@@ -93,8 +93,8 @@ export default function AboutTopics() {
               <span className="ml-auto flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-pearl text-mute transition-transform group-open:rotate-90" aria-hidden="true">›</span>
             </summary>
             <p className="pb-5 leading-7 text-ink-2">
-              Employment Insurance (EI) is deducted at 1.63% of insurable earnings in 2026, up to a
-              maximum of about $1,123 per year. Quebec uses a lower EI rate because it runs its own
+              Employment Insurance (EI) is deducted at 1.64% of insurable earnings in 2027, up to a
+              maximum of about $1,161 per year. Quebec uses a lower EI rate because it runs its own
               parental insurance plan (QPIP) separately. CanPay Insights applies the correct EI and
               QPIP rates based on the province you select.
             </p>
@@ -111,7 +111,7 @@ export default function AboutTopics() {
               amount in Alberta, Ontario, BC, or Quebec, because each province sets its own tax
               brackets and basic personal amount. Alberta has the highest basic personal amount and no
               provincial sales tax, while Quebec runs its own system with QPP and QPIP. Use the
-              calculator above to compare your real take-home pay by province in 2026.
+              calculator above to compare your real take-home pay by province in 2027.
             </p>
           </details>
         </div>
@@ -120,13 +120,13 @@ export default function AboutTopics() {
           <details className="group border-t border-line">
             <summary className="cursor-pointer list-none py-4 text-[15px] font-medium text-ink marker:content-none [&::-webkit-details-marker]:hidden flex items-center gap-3">
               <Icon name="chart" size={22} />
-              <span>2026 take-home pay by province: an $80,000 salary compared</span>
+              <span>2027 take-home pay by province: an $80,000 salary compared</span>
               <span className="ml-auto flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-pearl text-mute transition-transform group-open:rotate-90" aria-hidden="true">›</span>
             </summary>
             <div className="pb-5">
           <p className="mb-6 leading-7 text-ink-2">
-            On an $80,000 salary in 2026, your take-home pay ranges from about $56,439 in Nova
-            Scotia to about $61,157 in British Columbia — a gap of nearly $4,800 a year on the exact
+            On an $80,000 salary in 2027, your take-home pay ranges from about $56,787 in Nova
+            Scotia to about $61,370 in British Columbia — a gap of nearly $4,600 a year on the exact
             same gross salary, simply because of where you live. The table below shows the annual take-home,
             monthly pay, and total deductions (federal tax, provincial tax, CPP/CPP2, and EI) for a
             single employee in six provinces.
@@ -142,17 +142,17 @@ export default function AboutTopics() {
                 </tr>
               </thead>
               <tbody className="text-ink-2">
-                <tr className="border-b border-line"><td className="py-2 pr-4 font-medium text-ink">British Columbia</td><td className="py-2 pr-4">$61,157</td><td className="py-2 pr-4">$5,096</td><td className="py-2">$18,843</td></tr>
-                <tr className="border-b border-line"><td className="py-2 pr-4 font-medium text-ink">Alberta</td><td className="py-2 pr-4">$60,698</td><td className="py-2 pr-4">$5,058</td><td className="py-2">$19,302</td></tr>
-                <tr className="border-b border-line"><td className="py-2 pr-4 font-medium text-ink">Ontario</td><td className="py-2 pr-4">$60,303</td><td className="py-2 pr-4">$5,025</td><td className="py-2">$19,697</td></tr>
-                <tr className="border-b border-line"><td className="py-2 pr-4 font-medium text-ink">Manitoba</td><td className="py-2 pr-4">$58,228</td><td className="py-2 pr-4">$4,852</td><td className="py-2">$21,772</td></tr>
-                <tr className="border-b border-line"><td className="py-2 pr-4 font-medium text-ink">Quebec</td><td className="py-2 pr-4">$57,012</td><td className="py-2 pr-4">$4,751</td><td className="py-2">$22,988</td></tr>
-                <tr><td className="py-2 pr-4 font-medium text-ink">Nova Scotia</td><td className="py-2 pr-4">$56,439</td><td className="py-2 pr-4">$4,703</td><td className="py-2">$23,561</td></tr>
+                <tr className="border-b border-line"><td className="py-2 pr-4 font-medium text-ink">British Columbia</td><td className="py-2 pr-4">$61,370</td><td className="py-2 pr-4">$5,114</td><td className="py-2">$18,630</td></tr>
+                <tr className="border-b border-line"><td className="py-2 pr-4 font-medium text-ink">Alberta</td><td className="py-2 pr-4">$60,970</td><td className="py-2 pr-4">$5,081</td><td className="py-2">$19,030</td></tr>
+                <tr className="border-b border-line"><td className="py-2 pr-4 font-medium text-ink">Ontario</td><td className="py-2 pr-4">$60,575</td><td className="py-2 pr-4">$5,048</td><td className="py-2">$19,425</td></tr>
+                <tr className="border-b border-line"><td className="py-2 pr-4 font-medium text-ink">Manitoba</td><td className="py-2 pr-4">$58,438</td><td className="py-2 pr-4">$4,870</td><td className="py-2">$21,562</td></tr>
+                <tr className="border-b border-line"><td className="py-2 pr-4 font-medium text-ink">Quebec</td><td className="py-2 pr-4">$57,253</td><td className="py-2 pr-4">$4,771</td><td className="py-2">$22,747</td></tr>
+                <tr><td className="py-2 pr-4 font-medium text-ink">Nova Scotia</td><td className="py-2 pr-4">$56,787</td><td className="py-2 pr-4">$4,732</td><td className="py-2">$23,213</td></tr>
               </tbody>
             </table>
           </div>
           <p className="mt-3 text-xs leading-5 text-mute">
-            2026 estimates for employment income, single with no additional credits, from the CanPay
+            2027 estimates for employment income, single with no additional credits, from the CanPay
             Insights rules engine using CRA and provincial rates. Your own result will vary with RRSP
             contributions, dependants, and other credits.
           </p>
@@ -168,7 +168,7 @@ export default function AboutTopics() {
             <div className="pb-5">
           <p className="mb-6 leading-7 text-ink-2">
             Canada uses progressive tax brackets, so each extra dollar is taxed at a higher rate and a
-            larger salary keeps a smaller share. Here is the 2026 annual take-home pay at three income
+            larger salary keeps a smaller share. Here is the 2027 annual take-home pay at three income
             levels in the four largest provinces.
           </p>
           <div className="overflow-x-auto">
@@ -183,9 +183,9 @@ export default function AboutTopics() {
                 </tr>
               </thead>
               <tbody className="text-ink-2">
-                <tr className="border-b border-line"><td className="py-2 pr-4 font-medium text-ink">$50,000</td><td className="py-2 pr-4">$40,574</td><td className="py-2 pr-4">$40,145</td><td className="py-2 pr-4">$40,541</td><td className="py-2">$38,824</td></tr>
-                <tr className="border-b border-line"><td className="py-2 pr-4 font-medium text-ink">$75,000</td><td className="py-2 pr-4">$57,711</td><td className="py-2 pr-4">$56,926</td><td className="py-2 pr-4">$57,362</td><td className="py-2">$53,965</td></tr>
-                <tr><td className="py-2 pr-4 font-medium text-ink">$100,000</td><td className="py-2 pr-4">$75,373</td><td className="py-2 pr-4">$74,206</td><td className="py-2 pr-4">$74,459</td><td className="py-2">$69,585</td></tr>
+                <tr className="border-b border-line"><td className="py-2 pr-4 font-medium text-ink">$50,000</td><td className="py-2 pr-4">$40,710</td><td className="py-2 pr-4">$40,295</td><td className="py-2 pr-4">$40,712</td><td className="py-2">$38,973</td></tr>
+                <tr className="border-b border-line"><td className="py-2 pr-4 font-medium text-ink">$75,000</td><td className="py-2 pr-4">$57,952</td><td className="py-2 pr-4">$57,227</td><td className="py-2 pr-4">$57,661</td><td className="py-2">$54,253</td></tr>
+                <tr><td className="py-2 pr-4 font-medium text-ink">$100,000</td><td className="py-2 pr-4">$75,517</td><td className="py-2 pr-4">$74,437</td><td className="py-2 pr-4">$74,664</td><td className="py-2">$69,765</td></tr>
               </tbody>
             </table>
           </div>

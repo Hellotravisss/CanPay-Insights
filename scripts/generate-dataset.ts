@@ -1,5 +1,5 @@
 /**
- * Generates the downloadable CanPay open dataset (CSV + JSON) from the live 2026
+ * Generates the downloadable CanPay open dataset (CSV + JSON) from the live
  * tax engine, so the Dataset schema's `distribution` points at a real, citable file.
  * Run:  npx tsx scripts/generate-dataset.ts          (rewrite the files)
  *       npx tsx scripts/generate-dataset.ts --check  (build gate: fail if stale)
@@ -10,9 +10,13 @@
  * version date moves with every correction.
  */
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'fs';
+import * as C from '../constants';
 import { getSalaryFigures, PROVINCE_SEO_CONFIGS } from '../lib/salaryFigures';
 
-const YEAR = 2026;
+const YEAR = C.TAX_YEAR as number;
+// One file per tax year. A past year's file is a published record: check it with
+// `node scripts/runForYear.mjs <year> scripts/generate-dataset.ts --check`, never rewrite it.
+const CURRENT = !process.argv[1].includes('.run-for-year-');
 
 const incomes: number[] = [];
 for (let g = 30000; g <= 200000; g += 5000) incomes.push(g);
@@ -41,22 +45,24 @@ for (const p of PROVINCE_SEO_CONFIGS) {
   }
 }
 
-const JSON_PATH = 'public/data/canpay-take-home-2026.json';
+const BASE = `public/data/canpay-take-home-${YEAR}`;
+const JSON_PATH = `${BASE}.json`;
 const previous = existsSync(JSON_PATH) ? JSON.parse(readFileSync(JSON_PATH, 'utf8')) : null;
 const changed = !previous || JSON.stringify(previous.rows) !== JSON.stringify(rows);
 if (process.argv.includes('--check')) {
   if (changed) {
-    console.error('DATASET AUDIT FAIL — public/data/canpay-take-home-2026.* no longer matches the engine. Run: npx tsx scripts/generate-dataset.ts');
+    console.error(`DATASET AUDIT FAIL — ${BASE}.* no longer matches the engine. Run: npx tsx scripts/generate-dataset.ts`);
     process.exit(1);
   }
   const v = readFileSync('lib/datasetVersion.ts', 'utf8').match(/'([\d-]+)'/)?.[1];
-  if (v !== previous.generated) {
+  if (CURRENT && v !== previous.generated) {
     console.error(`DATASET AUDIT FAIL — lib/datasetVersion.ts says ${v}, the dataset says ${previous.generated}. Run: npx tsx scripts/generate-dataset.ts`);
     process.exit(1);
   }
-  console.log(`DATASET AUDIT PASS — ${rows.length} open-dataset rows match the engine (version ${previous.generated}).`);
+  console.log(`DATASET AUDIT PASS — ${rows.length} open-dataset rows for ${YEAR} match the engine (version ${previous.generated}).`);
   process.exit(0);
 }
+if (!CURRENT) throw new Error(`${YEAR} is a past year: its published file is not rewritten`);
 const GENERATED = changed
   ? new Date().toLocaleDateString('en-CA', { timeZone: 'America/Vancouver' })
   : previous.generated;
@@ -71,19 +77,19 @@ const headers = [
 const csv = [headers.join(',')]
   .concat(rows.map((r) => headers.map((h) => r[h]).join(',')))
   .join('\n');
-writeFileSync('public/data/canpay-take-home-2026.csv', csv + '\n');
+writeFileSync(`${BASE}.csv`, csv + '\n');
 
 writeFileSync(
   JSON_PATH,
   JSON.stringify(
     {
-      name: 'Canadian Take-Home Pay & Payroll Deductions 2026',
+      name: `Canadian Take-Home Pay & Payroll Deductions ${YEAR}`,
       year: YEAR,
       generated: GENERATED,
       license: 'https://creativecommons.org/licenses/by/4.0/',
       attribution: 'CanPay Insights — https://canpayinsights.ca',
       methodology:
-        'Computed from the CanPay Insights open rules engine applying published CRA, Revenu Québec, and provincial/territorial 2026 rates (federal lowest rate 14%, CPP YMPE $74,600, CPP2 YAMPE $85,000, EI 1.63%/MIE $68,900). Basic personal amount only; excludes RRSP, benefits, and other credits.',
+        `Computed from the CanPay Insights open rules engine applying published CRA, Revenu Québec, and provincial/territorial ${YEAR} rates (federal lowest rate ${Math.round(C.FEDERAL_BRACKETS[0].rate * 100)}%, CPP YMPE $${C.CPP_MAX_PENSIONABLE_EARNINGS.toLocaleString('en-CA')}, CPP2 YAMPE $${C.CPP2_MAX_PENSIONABLE_EARNINGS.toLocaleString('en-CA')}, EI ${(C.EI_RATE * 100).toFixed(2)}%/MIE $${C.EI_MAX_INSURABLE_EARNINGS.toLocaleString('en-CA')}). Basic personal amount only; excludes RRSP, benefits, and other credits.`,
       fields: headers,
       rows,
     },
@@ -95,4 +101,4 @@ writeFileSync(
 writeFileSync('lib/datasetVersion.ts',
   `// Written by scripts/generate-dataset.ts. Do not edit: the date moves when the dataset's rows change.\nexport const DATASET_VERSION = '${GENERATED}';\n`);
 
-console.log(`Wrote ${rows.length} rows (${incomes.length} incomes × ${PROVINCE_SEO_CONFIGS.length} jurisdictions) → public/data/canpay-take-home-2026.{csv,json}`);
+console.log(`Wrote ${rows.length} rows (${incomes.length} incomes × ${PROVINCE_SEO_CONFIGS.length} jurisdictions) → ${BASE}.{csv,json}`);

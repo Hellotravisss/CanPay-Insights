@@ -38,7 +38,7 @@ const DICT: Record<string, Record<string, string>> = {
     fullCalcInline: 'Overtime, RRSP, bonus or a pay stub breakdown? Use the full calculator →',
     qpp: 'QPP',
     qpip: 'QPIP',
-    rates: '2026 tax rates',
+    rates: '2027 tax rates',
     hours: 'Hourly pay × 2,080 hours a year (40 × 52)',
   },
   fr: {
@@ -59,7 +59,7 @@ const DICT: Record<string, Record<string, string>> = {
     fullCalcInline: 'Heures sup., REER, prime ou détail de la paie? Calculateur complet →',
     qpp: 'RRQ',
     qpip: 'RQAP',
-    rates: 'Taux d’imposition 2026',
+    rates: 'Taux d’imposition 2027',
     hours: 'Taux horaire × 2 080 heures par an (40 × 52)',
   },
   zh: {
@@ -80,7 +80,7 @@ const DICT: Record<string, Record<string, string>> = {
     fullCalcInline: '加班、RRSP、奖金或工资单明细？用完整计算器 →',
     qpp: 'QPP',
     qpip: 'QPIP',
-    rates: '2026 年税率',
+    rates: '2027 年税率',
     hours: '时薪 × 每年 2,080 小时（40 × 52）',
   },
 };

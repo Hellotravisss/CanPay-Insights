@@ -21,6 +21,16 @@ export const metadata: Metadata = {
 // page is the product's history, not a publishing log.
 const ENTRIES: { date: string; title: string; points: string[] }[] = [
   {
+    date: '2027-01-01',
+    title: 'The calculator is on 2027 rates',
+    points: [
+      'Federal, provincial and territorial income tax, CPP, EI, QPP and QPIP are all on their 2027 figures. The employee CPP rate drops from 5.95% to 5.75%; EI goes from 1.63% to 1.64%.',
+      'On a $65,000 salary, take-home rises in every province and territory: about $319 a year in Ontario, $258 in BC, $316 in Alberta, $320 in Quebec and $549 in Newfoundland and Labrador.',
+      'Before the switch, the engine was compared with the 2027 payroll tables of the Canada Revenue Agency and Revenu Québec: 10,313 rows, each within ten cents.',
+      'The open dataset has a 2027 file; the 2026 file stays available. Articles written in 2026 keep their 2026 figures.',
+    ],
+  },
+  {
     date: '2026-10-31',
     title: 'Under 18: no CPP',
     points: [

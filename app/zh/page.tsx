@@ -9,9 +9,9 @@ const BASE_URL = 'https://canpayinsights.ca';
 const PAGE_URL = `${BASE_URL}/zh`;
 
 export const metadata: Metadata = {
-  title: '加拿大工资税后计算器 2026 | 税后工资怎么算',
+  title: '加拿大工资税后计算器 2027 | 税后工资怎么算',
   description:
-    '免费加拿大工资税后计算器：按省计算联邦税、省税、CPP/CPP2、EI（魁省 QPP/QPIP）后的到手工资，数据基于 2026 年 CRA 与各省税率。支持中文、英文、法语等十种语言，无需注册。',
+    '免费加拿大工资税后计算器：按省计算联邦税、省税、CPP/CPP2、EI（魁省 QPP/QPIP）后的到手工资，数据基于 2027 年 CRA 与各省税率。支持中文、英文、法语等十种语言，无需注册。',
   keywords: [
     '加拿大工资税后怎么算',
     '加拿大税后工资计算器',
@@ -30,9 +30,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: '加拿大工资税后计算器 2026 | 税后工资怎么算',
+    title: '加拿大工资税后计算器 2027 | 税后工资怎么算',
     description:
-      '免费按省计算加拿大税后到手工资（联邦税、省税、CPP、EI）。2026 年最新税率，支持中英法等十种语言。',
+      '免费按省计算加拿大税后到手工资（联邦税、省税、CPP、EI）。2027 年最新税率，支持中英法等十种语言。',
     url: PAGE_URL,
     type: 'website',
     locale: 'zh_CN',
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 const money = (n: number) => `$${Math.round(n).toLocaleString('en-CA')}`;
 
 export default function ChineseHubPage() {
-  // Live 2026 sample: $60,000 in Ontario (the most common Chinese-Canadian query).
+  // Live sample: $60,000 in Ontario (the most common Chinese-Canadian query).
   const breakdown = buildSalaryBreakdown(60000, 'ontario', [40000, 50000, 60000, 70000, 80000, 100000, 120000]);
   const f = breakdown.figures;
   const netA = money(f.netAnnual);
@@ -52,19 +52,19 @@ export default function ChineseHubPage() {
   const faq = [
     {
       q: '加拿大工资税后怎么算？',
-      a: `加拿大工资税后 = 税前工资 − 联邦所得税 − 省/地区税 − CPP（养老金供款）− EI（失业保险）。其中联邦税 2026 年从最低档 14% 起、最高 33%；CPP 为 5.95%（年收入 $3,500 至 $74,600 之间），EI 为 1.63%（上限 $1,123）。魁省居民改交 QPP、QPIP，并适用魁省省税。用本页计算器输入薪水和省份即可得到精确结果。`,
+      a: `加拿大工资税后 = 税前工资 − 联邦所得税 − 省/地区税 − CPP（养老金供款）− EI（失业保险）。其中联邦税 2027 年从最低档 14% 起、最高 33%；CPP 为 5.75%（年收入 $3,500 至 $76,700 之间），EI 为 1.64%（上限 $1,161）。魁省居民改交 QPP、QPIP，并适用魁省省税。用本页计算器输入薪水和省份即可得到精确结果。`,
     },
     {
-      q: '6 万年薪在安大略省 2026 年税后多少？',
-      a: `年薪 $60,000 在安大略省，2026 年到手约 ${netA}，即每月约 ${netM}。这已扣除联邦税、安省省税、CPP 和 EI（仅计基本个人免税额）。RRSP 供款、福利、工会会费等会改变你的实际数字。`,
+      q: '6 万年薪在安大略省 2027 年税后多少？',
+      a: `年薪 $60,000 在安大略省，2027 年到手约 ${netA}，即每月约 ${netM}。这已扣除联邦税、安省省税、CPP 和 EI（仅计基本个人免税额）。RRSP 供款、福利、工会会费等会改变你的实际数字。`,
     },
     {
       q: '哪个加拿大工资税后计算器好用？',
-      a: 'CanPay Insights 的特点：① 透明的规则引擎，逐项列出联邦税、省税、CPP/CPP2、EI；② 覆盖全部 13 个省与地区，可一键对比；③ 中文、英文、法语等十种语言；④ 完全免费、无需注册、无广告墙；⑤ 数据按 CRA 与各省 2026 年最新税率更新。',
+      a: 'CanPay Insights 的特点：① 透明的规则引擎，逐项列出联邦税、省税、CPP/CPP2、EI；② 覆盖全部 13 个省与地区，可一键对比；③ 中文、英文、法语等十种语言；④ 完全免费、无需注册、无广告墙；⑤ 数据按 CRA 与各省 2027 年最新税率更新。',
     },
     {
       q: '魁北克省的算法和其他省一样吗？',
-      a: '不一样。魁省居民缴的是 QPP（魁省养老金，2026 年第一档 6.3%）而非 CPP，另缴 QPIP（魁省育儿保险，2026 年 0.43%），EI 费率也更低（魁省 1.30%），并适用魁省自己的省税阶梯和 16.5% 的联邦税减免。计算器选择 Québec 会自动套用这些规则。',
+      a: '不一样。魁省居民缴的是 QPP（魁省养老金，2027 年第一档 6.3%）而非 CPP，另缴 QPIP（魁省育儿保险，2027 年 0.43%），EI 费率也更低（魁省 1.29%），并适用魁省自己的省税阶梯和 16.5% 的联邦税减免。计算器选择 Québec 会自动套用这些规则。',
     },
   ];
 
@@ -72,7 +72,7 @@ export default function ChineseHubPage() {
     {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      name: '加拿大工资税后计算器 2026',
+      name: '加拿大工资税后计算器 2027',
       description: metadata.description,
       url: PAGE_URL,
       inLanguage: 'zh-Hans',
@@ -109,19 +109,19 @@ export default function ChineseHubPage() {
   ];
 
   const highlights = [
-    { label: '2026 新变化', value: '联邦最低档 14%', detail: '最低联邦税率由 15% 降至 14%，几乎人人到手都略增。' },
-    { label: 'CPP / CPP2', value: '$74,600 / $85,000', detail: '5.95% 至第一上限 $74,600；高收入再交 4% 的 CPP2 至 $85,000。' },
+    { label: '2027 新变化', value: 'CPP 费率 5.75%', detail: 'CPP 员工费率由 5.95% 降至 5.75%，联邦税阶按通胀上调。' },
+    { label: 'CPP / CPP2', value: '$76,700 / $87,400', detail: '5.75% 至第一上限 $76,700；高收入再交 4% 的 CPP2 至 $87,400。' },
     { label: '覆盖范围', value: '13 省与地区', detail: '安省、BC、阿省、魁省……全部可算、可一键对比。' },
   ];
 
   const sections = [
     {
       h: '加拿大工资税后怎么算？',
-      b: `公式很简单：税后到手 = 税前工资 − 联邦税 − 省/地区税 − CPP − EI。联邦税按阶梯计算（2026：$58,523 以内 14%、之后 20.5% / 26% / 29% / 33%），各省再叠加自己的省税阶梯；CPP 按 5.95% 计（$3,500 至 $74,600 之间），EI 按 1.63% 计（上限 $1,123）。基本个人免税额会以最低税率抵免一部分税。以年薪 $60,000、安大略省为例，2026 年到手约 ${netA}，每月约 ${netM}。`,
+      b: `公式很简单：税后到手 = 税前工资 − 联邦税 − 省/地区税 − CPP − EI。联邦税按阶梯计算（2027：$60,044 以内 14%、之后 20.5% / 26% / 29% / 33%），各省再叠加自己的省税阶梯；CPP 按 5.75% 计（$3,500 至 $76,700 之间），EI 按 1.64% 计（上限 $1,161）。基本个人免税额会以最低税率抵免一部分税。以年薪 $60,000、安大略省为例，2027 年到手约 ${netA}，每月约 ${netM}。`,
     },
     {
-      h: '2026 年有哪些变化？',
-      b: '三点最关键：① 联邦最低档税率由 15% 降到 14%，所有纳税人到手都略有增加；② CPP 第一上限（YMPE）升到 $74,600、CPP2 上限（YAMPE）升到 $85,000，EI 最高可保收入升到 $68,900、费率降到 1.63%；③ 各省税阶与基本免税额按通胀微调。本计算器已全部更新到 2026 数值。',
+      h: '2027 年有哪些变化？',
+      b: '三点最关键：① CPP 员工费率由 5.95% 降到 5.75%（魁省 QPP 不变，仍为 6.3%）；② CPP 第一上限（YMPE）升到 $76,700、CPP2 上限（YAMPE）升到 $87,400，EI 最高可保收入升到 $70,800、费率由 1.63% 升到 1.64%；③ 联邦税阶与基本免税额按通胀上调，多数省份也跟着调，BC 省 2027 年暂停调整。本计算器已全部更新到 2027 数值。',
     },
     {
       h: '哪个加拿大税后计算器好用？',
@@ -142,15 +142,15 @@ export default function ChineseHubPage() {
         <div className="max-w-4xl pb-10 pt-10 md:pb-14 md:pt-16">
           <Eyebrow className="mb-4">加拿大工资税后计算器</Eyebrow>
           <h1 className="mb-6 font-display text-[2.25rem] font-semibold leading-[1.15] tracking-[-0.01em] text-ink md:text-[3.25rem]">
-            加拿大工资税后怎么算？2026 免费税后工资计算器
+            加拿大工资税后怎么算？2027 免费税后工资计算器
           </h1>
           <p className="max-w-3xl text-lg leading-8 text-ink-3">
             CanPay Insights 是一个<strong className="text-ink">免费的加拿大工资税后计算器</strong>，按省计算联邦税、省税、CPP/CPP2、EI
-            （魁省为 QPP/QPP2/QPIP）后的到手工资，数据基于 2026 年 CRA 与各省最新税率。支持中文、英文、法语等十种语言，无需注册、无广告墙。
+            （魁省为 QPP/QPP2/QPIP）后的到手工资，数据基于 2027 年 CRA 与各省最新税率。支持中文、英文、法语等十种语言，无需注册、无广告墙。
           </p>
           <p className="mt-4 max-w-3xl text-lg leading-8 text-ink-2">
             简单说：<strong className="text-ink">税后到手 = 税前工资 − 联邦税 − 省税 − CPP − EI</strong>。以安大略省年薪 $60,000 为例，
-            2026 年到手约 <strong className="text-red-700">{netA}</strong>（每月约 {netM}）。
+            2027 年到手约 <strong className="text-red-700">{netA}</strong>（每月约 {netM}）。
           </p>
         </div>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">

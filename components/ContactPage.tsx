@@ -46,7 +46,7 @@ const ContactPage: React.FC = () => {
           </p>
         </article>
       </main>
-      <SiteFooter lang="en" note="Calculations are estimates based on 2026 tax brackets and provincial employment standards." />
+      <SiteFooter lang="en" note="Calculations are estimates based on 2027 tax brackets and provincial employment standards." />
     </div>
   );
 };

@@ -65,7 +65,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const hourly = PROVINCIAL_WAGES[combo.industry][combo.province];
   const annual = annualFromHourly(hourly);
   return {
-    title: `${industry} Salary in ${province} (${WAGE_DATA_YEAR} data): $${hourly.toFixed(2)}/hr, 2026 Take-Home`,
+    title: `${industry} Salary in ${province} (${WAGE_DATA_YEAR} data): $${hourly.toFixed(2)}/hr, 2027 Take-Home`,
     description: `The median full-time ${industry.toLowerCase()} wage in ${province} is $${hourly.toFixed(
       2
     )} an hour — about $${annual.toLocaleString('en-CA')} a year. See exactly what that leaves after federal tax, provincial tax, CPP and EI.`,
@@ -112,7 +112,7 @@ export default async function IndustryProvincePage({ params }: Props) {
       q: `What is the take-home pay on ${money(annual)} in ${province}?`,
       a: `About ${money(figures.netAnnual)} a year, or ${money(
         figures.netMonthly
-      )} a month, after federal tax, ${province} provincial tax, CPP/CPP2 and EI for the 2026 tax year.`,
+      )} a month, after federal tax, ${province} provincial tax, CPP/CPP2 and EI for the 2027 tax year.`,
     },
     {
       q: `Does ${industry.toLowerCase()} pay more in ${province} than elsewhere in Canada?`,
@@ -190,7 +190,7 @@ export default async function IndustryProvincePage({ params }: Props) {
         <p className="mt-3 leading-7 text-ink-3">
           Same job, same sector, different province — and different take-home pay, because each
           province sets its own tax brackets. This table takes the median full-time wage in each
-          province and runs it through the 2026 tax rules.
+          province and runs it through the 2027 tax rules.
         </p>
         <Card className="pc mt-6 overflow-x-auto px-3 py-2 sm:px-6">
           <table className="w-full border-collapse text-left text-[13px] sm:text-sm">
@@ -255,7 +255,7 @@ export default async function IndustryProvincePage({ params }: Props) {
           <h2 className="font-display text-xl font-semibold text-ink md:text-2xl">Calculate your own pay</h2>
           <p className="mt-2 text-sm leading-6 text-ink-3">
             These are medians — your own wage, overtime, RRSP contributions and benefits change the
-            result. The calculator does the 2026 numbers for any salary or hourly rate, in every
+            result. The calculator does the 2027 numbers for any salary or hourly rate, in every
             province and territory.
           </p>
           <ButtonLink href="/" className="mt-5">
@@ -279,7 +279,7 @@ export default async function IndustryProvincePage({ params }: Props) {
         <p className="mt-8 text-xs leading-5 text-mute">
           Wage figures: Statistics Canada, Table 14-10-0064-01, “Employee wages by industry, annual”,
           median hourly wage of full-time employees, {WAGE_DATA_YEAR}. Annualised at 2,080 hours.
-          Take-home figures computed with the CanPay Insights 2026 tax engine (federal and provincial
+          Take-home figures computed with the CanPay Insights 2027 tax engine (federal and provincial
           income tax, CPP/CPP2, EI) for a single employee with no additional credits.
         </p>
 
