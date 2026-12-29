@@ -7,6 +7,7 @@ import {
   CPP2_MAX_CONTRIBUTION,
   FEDERAL_BASIC_PERSONAL_AMOUNT,
   RRSP_DOLLAR_LIMIT,
+  TFSA_LIMIT,
 } from '../constants';
 
 export interface TaxOptimizationResult {
@@ -60,13 +61,13 @@ export interface TaxStrategy {
 // copy, $31,950, so the advisor told high earners they had $1,860 less room
 // than every other page on the site said (found 2026-09-22).
 
-// TFSA 2025 Limit
-// TFSA annual dollar limit. $7,000 for 2024, 2025 and 2026 (indexation has not
-// pushed it to the next $500 step). Cumulative room for someone eligible since
-// 2009 and never contributed: $109,000 as of 2026 ($102,000 through 2025 + $7,000).
-// Sources checked 2026-08-24: Fidelity Canada TFSA limit article; CRA TFSA pages.
-const TFSA_ANNUAL_LIMIT = 7000;
-const TFSA_LIFETIME_ROOM = 109_000;
+// TFSA annual dollar limit: constants.ts (a private copy here would have stayed at
+// $7,000 in 2027). Cumulative room for someone eligible since 2009 who never
+// contributed: $109,000 through 2026, plus this year's limit = $116,500 in 2027.
+// Source: CRA, "MP, DB, RRSP, DPSP, ALDA, TFSA limits", checked 2026-12-29.
+const TFSA_ANNUAL_LIMIT = TFSA_LIMIT;
+const TFSA_ROOM_THROUGH_2026 = 109_000;
+const TFSA_LIFETIME_ROOM = TFSA_ROOM_THROUGH_2026 + TFSA_LIMIT;
 
 // FHSA Limits
 const FHSA_ANNUAL_LIMIT = 8000;

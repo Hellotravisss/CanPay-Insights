@@ -655,15 +655,15 @@ if (process.argv.includes('--selftest')) {
   const cases: Array<[string, string]> = [
     ['CPP maxes out at about $4,341 for the year.', '$4,341'],
     ['The CPP contribution rate is 5.7% of pensionable earnings.', '5.7%'],
-    ['The EI maximum premium is $1,077.48 in 2026.', '$1,077.48'],
+    [`The EI maximum premium is $1,077.48 in ${CURRENT_YEAR}.`, '$1,077.48'],
     ['CPP2 applies between the first ceiling and $81,200.', '$81,200'],
-    ['EI is charged at a rate of 1.64% on insurable earnings.', '1.64%'],
+    ['EI is charged at a rate of 1.66% on insurable earnings.', '1.66%'],
     // EI benefits (2026-10-11): a wrong weekly benefit, and a wrong "20 extra weeks" value
     // in a sentence that also reads as a change — both slipped through before.
     ['At a $60,000 salary the weekly EI benefit is $655.', '$655'],
     ['At a $40,000 salary, the 20 extra weeks for long-tenured workers are worth $8,640.', '$8,640'],
     ['The CPP basic exemption is $3,800 a year.', '$3,800'],
-    ['The federal basic personal amount is $16,129 for 2026.', '$16,129'],
+    [`The federal basic personal amount is $16,129 for ${CURRENT_YEAR}.`, '$16,129'],
     ['The lowest federal tax rate is 15% on the first $58,523.', '15%'],
     ['Ontario’s basic personal amount is $12,747.', '$12,747'],
     ['The QPP rate in Quebec is 6.4% of pensionable earnings.', '6.4%'],

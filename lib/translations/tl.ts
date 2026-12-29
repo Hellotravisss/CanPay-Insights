@@ -292,7 +292,7 @@ export const main: Record<string, string> = {
   'rep.estRefund': 'Estimadong Tax Refund',
   'rep.biweeklyDeposit': 'Bi-weekly auto-deposit',
   'rep.tfsaStrategy': 'TFSA Strategy',
-  'rep.tfsaRoom2026': '2026 Contribution Room',
+  'rep.tfsaRoom2026': '{year} Contribution Room',
   'rep.lifetimeRoom': 'Available na Lifetime Room',
   'rep.tfsaNote': 'Buong tax-free ang lahat ng investment growth sa TFSA. Ideal para sa emergency fund o pangmatagalang paglago.',
   'rep.checklist': 'Action Checklist Mo',

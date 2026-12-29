@@ -292,7 +292,7 @@ export const main: Record<string, string> = {
   'rep.estRefund': 'Reembolso fiscal estimado',
   'rep.biweeklyDeposit': 'Depósito automático cada 2 semanas',
   'rep.tfsaStrategy': 'Estrategia de TFSA',
-  'rep.tfsaRoom2026': 'Espacio de aportación 2026',
+  'rep.tfsaRoom2026': 'Espacio de aportación {year}',
   'rep.lifetimeRoom': 'Espacio disponible de por vida',
   'rep.tfsaNote': 'Todo el crecimiento de inversión en el TFSA está completamente libre de impuestos. Ideal para fondos de emergencia o crecimiento a largo plazo.',
   'rep.checklist': 'Tu lista de acciones',

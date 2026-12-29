@@ -20,7 +20,7 @@
 import { readFileSync } from 'node:fs';
 import { calculateFromAnnualSalary } from '../utils/taxEngine';
 import { PayFrequency, Province } from '../types';
-import { TAX_YEAR } from '../constants';
+import { CPP_MAX_PENSIONABLE_EARNINGS, EI_MAX_INSURABLE_EARNINGS, TAX_YEAR } from '../constants';
 
 const P: Record<string, Province> = {
   AB: Province.AB, BC: Province.BC, MB: Province.MB, NB: Province.NB, NL: Province.NL, NS: Province.NS,
@@ -117,9 +117,9 @@ for (const [code, tables] of Object.entries(jan)) {
 // is a straight percentage; the ceilings themselves are covered by the tax
 // tables above, whose credits depend on the annual maximums.
 const contrib: [string, Row[] | undefined, Province, 'cppDeduction' | 'eiDeduction', number][] = [
-  ['CPP', fixture.contributions?.cpp, Province.ON, 'cppDeduction', 74600 / 26],
-  ['EI', fixture.contributions?.ei, Province.ON, 'eiDeduction', 68900 / 26],
-  ['EI (Quebec)', fixture.contributions?.ei_qc, Province.QC, 'eiDeduction', 68900 / 26],
+  ['CPP', fixture.contributions?.cpp, Province.ON, 'cppDeduction', CPP_MAX_PENSIONABLE_EARNINGS / 26],
+  ['EI', fixture.contributions?.ei, Province.ON, 'eiDeduction', EI_MAX_INSURABLE_EARNINGS / 26],
+  ['EI (Quebec)', fixture.contributions?.ei_qc, Province.QC, 'eiDeduction', EI_MAX_INSURABLE_EARNINGS / 26],
 ];
 for (const [label, rows, prov, field, cap] of contrib) {
   if (!rows?.length) { failures++; lines.push(`${label}: no rows in fixture`); continue; }

@@ -292,7 +292,7 @@ export const main: Record<string, string> = {
   'rep.estRefund': 'अनुमानित टैक्स रिफंड',
   'rep.biweeklyDeposit': 'हर 2 हफ्ते में ऑटो-डिपॉज़िट',
   'rep.tfsaStrategy': 'TFSA रणनीति',
-  'rep.tfsaRoom2026': '2026 योगदान की जगह',
+  'rep.tfsaRoom2026': '{year} योगदान की जगह',
   'rep.lifetimeRoom': 'लाइफटाइम उपलब्ध जगह',
   'rep.tfsaNote': 'TFSA में सारी निवेश वृद्धि पूरी तरह टैक्स-फ्री है। इमरजेंसी फंड या लॉन्ग-टर्म ग्रोथ के लिए आदर्श।',
   'rep.checklist': 'आपकी एक्शन चेकलिस्ट',

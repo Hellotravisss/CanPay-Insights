@@ -130,13 +130,13 @@ const NO_PENSION = { cpp1: 0, cpp2: 0, total: 0 };
 
 /**
  * Calculate CPP/QPP contributions (including CPP2/QPP2 for high earners)
- * 2026 CPP Structure:
- * - Tier 1: 5.95% on earnings between $3,500 and $74,600 (YMPE)
- * - Tier 2 (CPP2): 4.00% on earnings between $74,600 and $85,000 (YAMPE)
+ * 2027 CPP Structure:
+ * - Tier 1: 5.75% on earnings between $3,500 and $76,700 (YMPE)
+ * - Tier 2 (CPP2): 4.00% on earnings between $76,700 and $87,400 (YAMPE)
  *
- * 2026 QPP Structure (Quebec only):
- * - Tier 1: 6.3% on earnings between $3,500 and $74,600 (MPE)
- * - Tier 2 (QPP2): 4.00% on earnings between $74,600 and $85,000 (YAMPE)
+ * 2027 QPP Structure (Quebec only):
+ * - Tier 1: 6.3% on earnings between $3,500 and $76,700 (MPE)
+ * - Tier 2 (QPP2): 4.00% on earnings between $76,700 and $87,400 (YAMPE)
  */
 const calculateCPP = (annualGross: number, isQuebec: boolean = false): { cpp1: number; cpp2: number; total: number } => {
   if (isQuebec) {
@@ -187,8 +187,8 @@ const calculateQPIP = (annualGross: number): number => {
 
 /**
  * Calculate EI premiums
- * 2026 Federal: 1.63% on earnings up to $68,900
- * 2026 Quebec: 1.30% on earnings up to $68,900 (lower due to QPIP)
+ * 2027 Federal: 1.64% on earnings up to $70,800
+ * 2027 Quebec: 1.29% on earnings up to $70,800 (lower due to QPIP)
  */
 const calculateEI = (annualGross: number, isQuebec: boolean = false): number => {
   if (isQuebec) {

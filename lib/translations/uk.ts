@@ -292,7 +292,7 @@ export const main: Record<string, string> = {
   'rep.estRefund': 'Орієнтовне податкове відшкодування',
   'rep.biweeklyDeposit': 'Автоматичний внесок раз на 2 тижні',
   'rep.tfsaStrategy': 'Стратегія TFSA',
-  'rep.tfsaRoom2026': 'Ліміт внесків на 2026 рік',
+  'rep.tfsaRoom2026': 'Ліміт внесків на {year} рік',
   'rep.lifetimeRoom': 'Доступний довічний ліміт',
   'rep.tfsaNote': 'Весь інвестиційний дохід у TFSA повністю не оподатковується. Ідеально для резервного фонду чи довгострокового зростання.',
   'rep.checklist': 'Ваш чек-лист дій',

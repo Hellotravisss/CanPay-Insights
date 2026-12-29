@@ -11,13 +11,15 @@ which is exactly what the calculator models.
 Usage: python3 scripts/buildT4032Fixture.py <dir-with-txt> [year]
 
 The directory also needs cpp.txt, ei.txt, eiqc.txt (T4032 CPP/EI tables) and
-annexD.txt (Revenu Québec TP-1015.TI.26, downloadable from this Mac) — all via
+annexD.txt (Revenu Québec TP-1015.TI.26, French or English edition, downloadable
+from this Mac) — all via
 `pdftotext -layout`. Refresh every January and July edition, then run
 `npm run audit:engine`.
 """
 import json, re, sys, os, glob
 
 src = sys.argv[1]; year = int(sys.argv[2]) if len(sys.argv) > 2 else 2026
+yy = str(year)[2:]
 CODES = {'ab':'AB','bc':'BC','mb':'MB','nb':'NB','nl':'NL','ns':'NS','nt':'NT','nu':'NU','on':'ON','pe':'PE','qc':'QC','sk':'SK','yt':'YT'}
 ROW = re.compile(r'^\s*([\d,]+)\s+-\s+([\d,]+)\s+([\d,]*\.\d\d)\s+([\d,]*\.\d\d)')
 num = lambda s: float(s.replace(',', ''))
@@ -39,7 +41,7 @@ out = {'source': 'Canada Revenue Agency, T4032 Payroll Deductions Tables, bi-wee
        'year': year, 'editions': {}}
 for path in sorted(glob.glob(os.path.join(src, '*.txt'))):
     name = os.path.basename(path)
-    m = re.match(r't4032-?([a-z]{2})(-7)?-26pp-\d\d-eng\.txt$', name)
+    m = re.match(rf't4032-?([a-z]{{2}})(-7)?-26pp-{yy}-eng\.txt$', name)
     if not m or m.group(1) not in CODES: continue
     code = CODES[m.group(1)]; edition = 'july' if m.group(2) else 'january'
     t = parse(path)
@@ -62,13 +64,15 @@ for key, fname in [('cpp', 'cpp.txt'), ('ei', 'ei.txt'), ('ei_qc', 'eiqc.txt')]:
         out.setdefault('contributions', {})[key] = triples(path)
         print(key, len(out['contributions'][key]), 'sampled rows, up to', out['contributions'][key][-1][1])
 # Revenu Québec, TP-1015.TI.26 annexe D (26 pay periods), code A column, as
-# text from `pdftotext -layout` saved as annexD.txt. French number format.
+# text from `pdftotext -layout` saved as annexD.txt. French (1 234,56) or
+# English (1,234.56) number format, detected from the file.
 # Rows whose code-A cell is blank (pay below the basic amount) are skipped:
 # a blank column shifts every later token, so only complete rows are safe.
 rq = os.path.join(src, 'annexD.txt')
 if os.path.exists(rq):
-    MONEY = r'(?:\d{1,3} )?\d{1,3},\d{2}'
-    fr = lambda x: float(x.replace(' ', '').replace(',', '.'))
+    english = re.search(r'^\s*[\d,]+\.\d\d\s+–', open(rq, encoding='utf-8', errors='replace').read(), re.M)
+    MONEY = r'(?:\d{1,3},)?\d{1,3}\.\d{2}' if english else r'(?:\d{1,3} )?\d{1,3},\d{2}'
+    fr = num if english else lambda x: float(x.replace(' ', '').replace(',', '.'))
     qrows = []
     for line in open(rq, encoding='utf-8', errors='replace'):
         m = re.match(r'^\s*(' + MONEY + r')\s+–\s+(' + MONEY + r')\s+(.*)$', line.replace('\t', ' '))

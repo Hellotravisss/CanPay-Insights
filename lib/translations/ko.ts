@@ -292,7 +292,7 @@ export const main: Record<string, string> = {
   'rep.estRefund': '예상 세금 환급액',
   'rep.biweeklyDeposit': '격주 자동 이체',
   'rep.tfsaStrategy': 'TFSA 전략',
-  'rep.tfsaRoom2026': '2026년 납입 한도',
+  'rep.tfsaRoom2026': '{year}년 납입 한도',
   'rep.lifetimeRoom': '평생 이용 가능 한도',
   'rep.tfsaNote': 'TFSA 내 투자 수익은 전액 비과세입니다. 비상금이나 장기 자산 증식에 이상적입니다.',
   'rep.checklist': '실행 체크리스트',
