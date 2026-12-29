@@ -31,7 +31,9 @@ jobs:
               grep -o 'href="[^"]*\.pdf"' p2.html | sed 's/href="//;s/"$//' >> pdfs.txt || true
             done
           done < pages.txt
-          sort -u pdfs.txt | grep -i '26' | grep -iv 'fra\|f\.pdf' > want.txt || true
+          # 26-pay-period tables, the per-province guides (claim-code charts) and the EI tables, whatever the year
+          echo "all:"; sort -u pdfs.txt
+          sort -u pdfs.txt | grep -iE '26pp|-[0-9]{2}e\.pdf|t4032-?ei' | grep -iv 'fra\|f\.pdf' > want.txt || true
           echo "pdfs:"; cat want.txt
           while read -r f; do
             case "$f" in http*) url="$f";; *) url="$BASE$f";; esac
@@ -39,7 +41,16 @@ jobs:
           done < want.txt
           cp index.html pages.txt want.txt t4032/
           ls -la t4032
+      - name: Download the current TD1 forms (provincial spouse amounts)
+        run: |
+          set -euo pipefail
+          UA="Mozilla/5.0 (X11; Linux x86_64) CanPayInsights-golden-tests"
+          YY=$(ls t4032 | grep -oE '26pp-[0-9]{2}-eng' | head -1 | cut -d- -f2)
+          for f in td1 td1ab td1bc td1mb td1nb td1nl td1ns td1nt td1nu td1on td1pe td1sk td1yt; do
+            curl -fsSL -A "$UA" "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/$f/$f-${YY}e.pdf" -o "t4032/$f-${YY}e.pdf" || echo "failed $f"
+          done
+          ls t4032 | grep '^td1' || true
       - uses: actions/upload-artifact@v4
         with:
-          name: t4032-2026
+          name: t4032
           path: t4032
