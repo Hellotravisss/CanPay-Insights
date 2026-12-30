@@ -92,6 +92,7 @@ export function judgePage(w: MinWage, page: Page, today: string): Verdict[] {
       : [{ kind: 'BLOCKED', fails: true, msg: `bot challenge (HTTP ${page.status}) at ${url} — not a wage change; find a reachable government page` }];
   }
   if (page.status >= 500) return [{ kind: 'UNREADABLE', fails: true, msg: `HTTP ${page.status} at ${url} after 3 tries — server error; not a wage change; re-run, and fix the URL if it persists` }];
+  if (page.status === 429) return [{ kind: 'UNREADABLE', fails: true, msg: `HTTP 429 at ${url} after 3 tries — the site is limiting requests; not a wage change; re-run later` }];
   if (page.status >= 400) return [{ kind: 'UNREADABLE', fails: true, msg: `HTTP ${page.status} at ${url} — page moved or gone; not a wage change; fix the URL` }];
   if (!w.source.extract)
     return [{ kind: 'BLOCKED', fails: true, msg: `${url} now loads (HTTP ${page.status}) but has no extractor — the wall is gone: write source.extract in scripts/minWages.ts` }];
@@ -113,17 +114,24 @@ export function judgePage(w: MinWage, page: Page, today: string): Verdict[] {
 }
 
 // ── live ────────────────────────────────────────────────────────────────────
+/** Wait before try `attempt` (1 or 2), or null when the answer is final. A 429 needs longer than a server error. */
+export function retryDelay(status: number | null, attempt: number): number | null {
+  if (status === 429) return 20_000 * attempt;
+  return status === null || status >= 500 ? 5000 * attempt : null;
+}
+
 async function fetchPage(url: string): Promise<Page> {
   let last = '';
   // Government servers time out now and then (gov.nl.ca 503 and ece.gov.nt.ca
-  // 504 on the first live run): retry server errors, not challenges or 4xx.
+  // 504 on the first live run): retry server errors, not challenges or 4xx. The one 4xx
+  // retried is 429: legisquebec.gouv.qc.ca limits GitHub's runners (2026-12-22 and 12-29).
   let page: Page = { ok: false, error: 'not fetched' };
   for (let attempt = 0; attempt < 3; attempt++) {
-    if (attempt) await new Promise((res) => setTimeout(res, 5000 * attempt));
+    if (attempt) await new Promise((res) => setTimeout(res, retryDelay('error' in page ? null : page.status, attempt) ?? 0));
     try {
       const r = await fetch(url, { headers: { 'user-agent': UA, accept: 'text/html' }, redirect: 'follow', signal: AbortSignal.timeout(30_000) });
       page = { ok: true, status: r.status, html: await r.text() };
-      if (r.status < 500 || isChallenge(r.status, page.html)) return page;
+      if (retryDelay(r.status, 1) === null || isChallenge(r.status, page.html)) return page;
     } catch (e: any) {
       last = e?.cause?.code || e?.name || String(e);
       page = { ok: false, error: last };
@@ -193,6 +201,7 @@ function selftest() {
       expect(`${w.code} page redesigned (text gone)`, judgePage(asSaved, { ok: true, status: 200, html: '<html><body><h1>Minimum wage</h1><p>See our new page.</p></body></html>' }, m.fetched), 'UNREADABLE');
       expect(`${w.code} page 404`, judgePage(asSaved, { ok: true, status: 404, html: '<title>Not found</title>' }, m.fetched), 'UNREADABLE');
       expect(`${w.code} server error 504`, judgePage(asSaved, { ok: true, status: 504, html: '<title>Gateway Timeout</title>' }, m.fetched), 'UNREADABLE');
+      expect(`${w.code} still rate limited after the retries`, judgePage(asSaved, { ok: true, status: 429, html: '<title>Too Many Requests</title>' }, m.fetched), 'UNREADABLE');
       expect(`${w.code} network error`, judgePage(asSaved, { ok: false, error: 'ECONNRESET' }, m.fetched), 'UNREADABLE');
       const challenge = readFileSync(join(dir, 'PE-verifying.html'), 'utf8');
       const walled = judgePage(asSaved, { ok: true, status: 403, html: challenge }, m.fetched);
@@ -220,6 +229,12 @@ function selftest() {
   if (!judgePage(pe, { ok: true, status: 200, html: captcha }, '2026-11-15').some((v) => v.kind === 'BLOCKED')) { bad++; console.log('WRONG  PE captcha page not reported as BLOCKED'); }
   const ns = MIN_WAGES.find((w) => w.code === 'NS')!;
   expect('NS starts serving the Radware captcha page', judgePage(ns, { ok: true, status: 200, html: captcha }, '2026-11-10'), 'BLOCKED');
+
+  // What is tried again: a rate limit, a server error, a dropped connection. Not a page that is gone or refused.
+  for (const [status, again] of [[429, true], [503, true], [null, true], [200, false], [403, false], [404, false]] as const) {
+    cases++;
+    if ((retryDelay(status, 1) !== null) !== again) { bad++; console.log(`WRONG  status ${status}: retried ${!again}, want ${again}`); }
+  }
 
   // Date checks — the 2026-09-01 failure, replayed.
   const nu = MIN_WAGES.find((w) => w.code === 'NU')!;
