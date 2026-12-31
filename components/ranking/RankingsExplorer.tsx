@@ -5,10 +5,15 @@ import { HourDial, TakeHomeMap, WeekColumns } from './RankingVisuals';
 import UsageBoard from './UsageBoard';
 import PayCards from './PayCards';
 import NextYear from './NextYear';
+import RankInputs from './RankInputs';
+import { useMyRank } from './useMyRank';
+import { bracketIncome } from '../../lib/brackets';
+import type { NationalIncome } from '../../lib/incomePlace';
+import { standingText } from '../../lib/payCalendar';
 import { geoPlace } from '../../lib/geoPlace';
 import {
   BRACKETS, CALCULATOR_SLUG, DEFAULT_BRACKET, PROVINCES,
-  buildBoards, cityOptions, findCity, findingParts, findingSentence, leadFinding, formatBracket, formatInt, formatMoney, formatPct,
+  buildBoards, cityOptions, findCity, findingParts, findingSentence, leadFinding, formatInt, formatMoney, formatPct,
   isBracket, isProvinceCode, longDate, placeFindings, placeFor, provinceName, takeHomeBoard, takeHomeGap, takeHomeParts, takeHomeSentence,
   type BoardDef, type Bracket, type ProvinceCode, type TakeHomeTables, type Usage,
 } from '../../lib/usageRanking';
@@ -17,8 +22,8 @@ import {
  * First screen (title, picks, the rank as one very large red figure, money
  * line), the other ranks, in-page nav and all boards. The first render uses only initialPlace so it matches
  * the server HTML; the URL query or the approximate location is applied after
- * mount. Place picks go in the address; the pay range never does, and it is
- * never sent or stored. The saved picture (PayCards) can use it, without printing it.
+ * mount. Place picks go in the address; the pay and postal prefix never do, and
+ * they are never sent or stored. The saved picture (PayCards) can use them, without printing the pay.
  */
 
 const MAIN_PATH = '/rankings/canada-2026';
@@ -41,8 +46,9 @@ function WhenVisual({ usage }: { usage: Usage }) {
 }
 
 export default function RankingsExplorer({
-  usage, takeHome, initialPlace,
+  national, usage, takeHome, initialPlace,
 }: {
+  national: NationalIncome;
   usage: Usage;
   takeHome: TakeHomeTables;
   initialPlace?: { code: ProvinceCode; cityLabel?: string };
@@ -52,7 +58,10 @@ export default function RankingsExplorer({
 
   const [province, setProvince] = useState<ProvinceCode | ''>(initialPlace?.code ?? '');
   const [cityLabel, setCityLabel] = useState(initialPlace?.cityLabel ?? '');
-  const [pay, setPay] = useState<Bracket | ''>('');
+  const my = useMyRank(national);
+  const [picked, setPicked] = useState<Bracket | ''>('');
+  // A typed amount wins; a range picked at the picture card clears it.
+  const pay = my.income ? (bracketIncome(my.income) as Bracket) : picked;
   const [fromGeo, setFromGeo] = useState(false);
   const [copied, setCopied] = useState(false);
   const touched = useRef(false);
@@ -143,7 +152,8 @@ export default function RankingsExplorer({
   }
 
   function onPay(v: string) {
-    setPay(isBracket(v) ? v : '');
+    my.setAmount('');
+    setPicked(isBracket(v) ? v : '');
   }
 
   async function onShare() {
@@ -194,10 +204,12 @@ export default function RankingsExplorer({
 
   return (
     <>
-      <div className="grid gap-x-12 pt-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] md:grid-rows-[auto_auto_auto_1fr] md:pt-12">
+      <div className="grid gap-x-12 pt-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] md:grid-rows-[auto_auto_auto_auto_1fr] md:pt-12">
         <h1 className="font-display text-[1.75rem] font-semibold leading-[1.06] tracking-[-0.01em] text-ink [text-wrap:balance] md:text-[2.5rem] lg:text-[3.25rem]">{title}</h1>
 
-        <div className="mt-3 grid grid-cols-[1.25fr_1fr] gap-3 md:mt-7">
+        <div className="mt-4 md:mt-7"><RankInputs lang="en" id="top" state={my} /></div>
+
+        <div className="mt-4 grid grid-cols-[1.25fr_1fr] gap-3 max-md:order-last">
           <div className="min-w-0">
             <label htmlFor="pick-province" className={LABEL_CLASS}>Province</label>
             <select id="pick-province" className={SELECT_CLASS} value={province} onChange={(e) => onProvince(e.target.value)}>
@@ -220,10 +232,26 @@ export default function RankingsExplorer({
 
         <section
           aria-labelledby="you-title"
-          className="mt-3.5 flex flex-col justify-center rounded-2xl border border-line bg-white px-4 pb-4 pt-3 text-center md:col-start-2 md:row-span-4 md:row-start-1 md:mt-0 md:self-start md:px-8 md:py-8"
+          className="mt-3.5 flex flex-col justify-center rounded-2xl border border-line bg-white px-4 pb-4 pt-3 text-center md:col-start-2 md:row-span-5 md:row-start-1 md:mt-0 md:self-start md:px-8 md:py-8"
         >
           <h2 id="you-title" className="sr-only">Where you rank</h2>
-          {shown && (
+          {my.rank ? (
+            <div aria-live="polite" aria-atomic="true">
+              <div key={`${my.rank.national.kind} ${my.rank.national.pct}`} className="pay-figure pm-swap">
+                <p className="text-[15px] font-semibold text-ink md:text-xl">{my.rank.national.kind === 'top' ? 'You’re in the top' : 'You earn more than'}</p>
+                <p className="font-display text-[8.25rem] font-semibold leading-[8.25rem] tracking-[-0.05em] text-[#C8161A] md:text-[11rem] md:leading-[11.5rem] lg:text-[13.5rem] lg:leading-[14rem]">{my.rank.national.pct}<span className="text-[0.55em] leading-none">%</span></p>
+                <p className="text-[15px] font-semibold text-ink md:text-xl">of tax filers in Canada</p>
+              </div>
+              <p className="mt-2.5 border-t border-line pt-2.5 text-base leading-6 text-ink-2 [text-wrap:balance] md:mt-6 md:pt-5 md:text-lg">
+                {my.rank.local
+                  ? <>In {my.rank.fsa}: <span className="font-semibold text-ink">{standingText(my.rank.local, 'en')}</span>.</>
+                  : my.rank.fsa
+                    ? <>The CRA publishes no figures for {my.rank.fsa}.</>
+                    : <>Add your postal code to see your rank in your area.</>}
+              </p>
+              <p className="mt-2 text-xs leading-5 text-mute">CRA returns for {my.rank.year}, everyone who filed. Pay has gone up since, so you probably rank lower today.</p>
+            </div>
+          ) : shown && (
             <div aria-live="polite" aria-atomic="true">
               <div key={`${shown.who} ${shown.rank} ${shown.caption}`} className="pay-figure pm-swap">
                 <p className="text-[15px] font-semibold text-ink md:text-xl">{shown.who} ranks</p>
@@ -243,13 +271,13 @@ export default function RankingsExplorer({
               </p>
             </div>
           )}
-          {place ? (
+          {place || my.rank ? (
             <div className="mt-3 md:mt-5">
               <div className="flex flex-wrap justify-center gap-3">
                 <a href="#my-card" className="btn-brand-3d inline-flex flex-1 items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold text-white no-underline sm:flex-none">Get my picture</a>
-                <button type="button" onClick={onShare} className={`${BUTTON_CLASS} flex-1 whitespace-nowrap sm:flex-none`}>
+                {place && <button type="button" onClick={onShare} className={`${BUTTON_CLASS} flex-1 whitespace-nowrap sm:flex-none`}>
                   {copied ? 'Link copied' : 'Share link'}
-                </button>
+                </button>}
               </div>
               <span aria-live="polite" className="sr-only">{copied ? 'Link copied' : ''}</span>
             </div>
@@ -259,26 +287,12 @@ export default function RankingsExplorer({
         </section>
 
         <div className="mt-4">
-          <div className="flex items-center gap-3">
-            <label htmlFor="pick-pay" className="shrink-0 text-sm font-semibold text-ink">Your yearly pay</label>
-            <select
-              id="pick-pay"
-              className="h-11 min-w-0 flex-1 rounded-xl border border-ink-5 bg-white px-2 text-base text-ink"
-              value={pay}
-              onChange={(e) => onPay(e.target.value)}
-            >
-              <option value="">Choose a range</option>
-              {BRACKETS.map((b) => (
-                <option key={b} value={b}>{formatBracket(b)}</option>
-              ))}
-            </select>
-          </div>
-          {top && myTake && (
+          {(top || my.rank) && myTake && (
             <p className="mt-2 text-sm leading-6 text-ink-2">
-              On {salary} in {pName} you keep <span className="font-semibold tabular-nums text-ink">{formatMoney(myTake.net)}</span> a year, #{myTake.rank} of {table.rows.length}.
+              Example: on {salary} in {pName} you keep <span className="font-semibold tabular-nums text-ink">{formatMoney(myTake.net)}</span> a year, #{myTake.rank} of {table.rows.length}.
             </p>
           )}
-          {compare && (
+          {compare && !my.rank && (
             <p className="mt-2 text-sm leading-6 text-ink-2">
               {compare.top
                 ? 'You are in the top range.'
@@ -288,19 +302,19 @@ export default function RankingsExplorer({
             </p>
           )}
           <p className="mt-2 text-xs text-mute">
-            Your pay range stays on this page: it is not saved or sent.
+            Your pay and postal code stay on this page: they are not saved or sent.
             {fromGeo ? ' Place picked from your approximate location.' : ''}
           </p>
         </div>
 
         <p className="mt-4 text-sm leading-6 text-mute">
-          {formatInt(usage.visits)} visits to our pay calculator, {longDate(usage.window.from).replace(/, \d+$/, '')} to {longDate(usage.window.to)}. These are calculator visitors, not all Canadians.{' '}
+          The boards below count {formatInt(usage.visits)} visits to our pay calculator, {longDate(usage.window.from).replace(/, \d+$/, '')} to {longDate(usage.window.to)}. These are calculator visitors, not all Canadians.{' '}
           <a href="#method" className="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">How we counted</a>
         </p>
       </div>
 
       <div className="mt-8 md:mt-12">
-        <PayCards lang="en" takeHome={takeHome} province={province} onProvince={onProvince} pay={pay} onPay={onPay} place={place} />
+        <PayCards lang="en" my={my} national={national} takeHome={takeHome} province={province} onProvince={onProvince} pay={pay} onPay={onPay} place={place} />
         <p className="mt-3 text-sm text-mute"><a href="/zh/rankings/canada-2026" hrefLang="zh-Hans" lang="zh-Hans" className="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">中文版工资日历</a></p>
         <NextYear lang="en" href={cta.href} />
       </div>

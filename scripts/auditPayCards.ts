@@ -8,11 +8,15 @@
  *  5. Chinese next to Latin letters has a space in the headline and the caption.
  *  6. The Chinese font subset holds every character used, and every listed city has a Chinese name
  *     (a data refresh can add one: add it to CITY_ZH, then python3 scripts/buildCardFont.py).
+ *  6. The rank never flatters: a "top N%" is never smaller than the true share, a "higher than N%" never larger.
  */
 import { readFileSync } from 'node:fs';
 import { takeHomeTables } from '../lib/takeHomeRanking';
 import { BRACKETS, DEFAULT_BRACKET, PLACES, PROVINCES } from '../lib/usageRanking';
-import { calendarCard, payDays, placeLabelFor, versusCard, type CardLang, type PayCard } from '../lib/payCalendar';
+import table from '../public/data/fsa-income.json';
+import { nationalIncome } from '../lib/nationalIncome';
+import { rankIncome, shareBelow, type IncomeCounts, type Standing } from '../lib/incomePlace';
+import { calendarCard, payDays, placeLabelFor, rankCard, versusCard, type CardLang, type PayCard } from '../lib/payCalendar';
 import { fitsSpring } from '../lib/payCardCanvas';
 
 const bad: string[] = [];
@@ -53,5 +57,24 @@ for (const lang of ['en', 'zh'] as CardLang[]) {
     }
   }
 }
+const national = nationalIncome();
+const areas = Object.entries(table.fsa) as [string, IncomeCounts][];
+const honest = (s: Standing, below: number) =>
+  s.kind === 'top' ? s.pct >= 100 * (1 - below) - 1e-6 && s.pct <= 50 : s.pct <= 100 * below + 1e-6;
+let last = -1;
+for (const income of [1000, 9000, 25000, 38000, 41000, 45000, 60000, 75000, 100000, 149999, 200000, 250000, 900000]) {
+  const all = shareBelow(national, national.brackets, income)!;
+  if (all < last) bad.push(`$${income}: a higher income ranks lower`);
+  last = all;
+  for (const [fsa, rec] of [[null, null], ...areas] as [string | null, IncomeCounts | null][]) {
+    const r = rankIncome(national, income, fsa, rec)!;
+    const near = rec ? shareBelow(rec, national.brackets, income) : null;
+    if (!honest(r.national, all) || (r.local && !honest(r.local, near!))) bad.push(`$${income} ${fsa}: rank flatters`);
+    for (const lang of ['en', 'zh'] as CardLang[]) {
+      check(rankCard(r, lang), true);
+      if (!fsa) check(rankCard(r, lang, income), false);
+    }
+  }
+}
 if (bad.length) { console.error(`PAY CARDS AUDIT FAIL: ${bad.length}\n  ` + [...new Set(bad)].slice(0, 12).join('\n  ')); process.exit(1); }
-console.log(`PAY CARDS AUDIT PASS: ${cards} cards, dates match the take-home tables, no pay on own-range cards, no web address.`);
+console.log(`PAY CARDS AUDIT PASS: ${cards} cards, dates match the take-home tables, ranks never flatter, no pay on own-range cards, no web address.`);

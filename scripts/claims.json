@@ -2193,10 +2193,24 @@
   },
   {
    "page": "/rankings/canada-2026",
-   "text": "Your pay range stays on this page: it is not saved or sent.",
+   "text": "Your pay and postal code stay on this page: they are not saved or sent.",
    "backing": "manual",
-   "note": "Read 2026-12-22: RankingsExplorer.tsx keeps the pick in React state only; writeQuery sets p and c, onShare uses the default salary. PayCards.tsx draws the picture in the browser; audit:paycards fails if an own-range card prints pay. Checked in a browser: 0 of 34 requests carried the range.",
-   "reviewed": "2026-12-22"
+   "note": "Read 2026-12-31: useMyRank.ts keeps the amount and the postal prefix in React state only and fetches the whole fsa-income.json, so the request does not name the area; writeQuery sets p and c only; audit:paycards fails if an own-pay card prints an amount. Checked in a browser with 6 typed cases: no request, address or localStorage entry held either value.",
+   "reviewed": "2026-12-31"
+  },
+  {
+   "page": "/rankings/canada-2026",
+   "text": "Your pay and postal code are not saved or sent.",
+   "backing": "manual",
+   "note": "Read 2026-12-31: useMyRank.ts keeps the amount and the postal prefix in React state only and fetches the whole fsa-income.json, so the request does not name the area; writeQuery sets p and c only; audit:paycards fails if an own-pay card prints an amount. Checked in a browser with 6 typed cases: no request, address or localStorage entry held either value.",
+   "reviewed": "2026-12-31"
+  },
+  {
+   "page": "/rankings/canada-2026",
+   "text": "We estimate your place inside each income class, and round it so it never looks better than it is.",
+   "backing": "manual",
+   "note": "Read 2026-12-31: lib/incomePlace.ts interpolates inside the class, rounds top shares up and higher-than shares down, and gives $250,000 and over the bottom of the open class. audit:paycards checks 13 incomes in all 1,657 areas and nationally.",
+   "reviewed": "2026-12-31"
   },
   {
    "page": "/rankings/canada-2026",
