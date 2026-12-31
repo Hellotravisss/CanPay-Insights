@@ -523,9 +523,9 @@ const App: React.FC = () => {
                   </h1>
                   <div className="lg:max-w-[26rem]">
                     <ModeSelector onModeSelect={handleModeSelect} />
-                    {lang === 'en' && (
-                      <a href="/rankings/canada-2026" className="mt-5 inline-block text-sm font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">
-                        See how your pay ranks in 2026
+                    {(lang === 'en' || lang === 'zh') && (
+                      <a href={lang === 'zh' ? '/zh/rankings/canada-2026' : '/rankings/canada-2026'} className="mt-5 inline-block text-sm font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">
+                        {lang === 'zh' ? '看看你的收入在全国排第几' : 'See where your pay ranks in Canada'}
                       </a>
                     )}
                   </div>
