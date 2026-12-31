@@ -87,6 +87,7 @@ CanPay Insights is an independent project based in Vancouver, Canada. All figure
 - [December's benefit payments land early: CPP and OAS pay Dec. 22, Canada Child Benefit 9 days sooner](https://canpayinsights.ca/blog/december-2026-benefit-payments-early)
 - [$90,000 salary: take-home pay by province, 2026 — Nunavut $69,404 vs. Nova Scotia $62,596](https://canpayinsights.ca/blog/take-home-pay-90000-by-province-2026)
 - [Quebec's 2027 QPP and QPIP confirmed: max deduction rises $157, while CPP falls everywhere else](https://canpayinsights.ca/blog/qpp-qpip-rates-2027-confirmed)
+- [CPP confirmed up 2.7% for January 2027 — new maximum is $1,578.42](https://canpayinsights.ca/blog/cpp-payment-increase-january-2027)
 
 ## Key 2026 facts
 - The federal lowest income-tax bracket is cut from 15% to 14% in 2026.
