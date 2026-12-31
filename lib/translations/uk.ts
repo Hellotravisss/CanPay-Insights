@@ -70,7 +70,7 @@ export const main: Record<string, string> = {
   'annual.perPeriod': 'За розрахунковий період',
   'annual.sickPay': 'Оплата лікарняних / відпустки',
   'annual.bonus': 'Бонус / ретроактивна виплата',
-  'annual.bonusHint': 'За розрахунковий період (у річному обчисленні)',
+  'annual.bonusHint': 'Одноразово, у цій виплаті',
   'annual.otherIncome': 'Інший дохід',
   'annual.otherIncomeHint': 'Чайові, комісійні, надбавки',
   'annual.taxBenefits': 'Оподатковувані пільги (негрошові)',

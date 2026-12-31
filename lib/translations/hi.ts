@@ -70,7 +70,7 @@ export const main: Record<string, string> = {
   'annual.perPeriod': 'प्रति पे पीरियड',
   'annual.sickPay': 'सिक पे / पेड लीव',
   'annual.bonus': 'बोनस / रेट्रोएक्टिव पे',
-  'annual.bonusHint': 'प्रति पे पीरियड (सालाना में बदला हुआ)',
+  'annual.bonusHint': 'एक बार, इसी पेचेक में',
   'annual.otherIncome': 'अन्य आय',
   'annual.otherIncomeHint': 'टिप्स, कमीशन, भत्ते',
   'annual.taxBenefits': 'टैक्सेबल बेनिफिट्स (नॉन-कैश)',

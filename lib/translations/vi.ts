@@ -70,7 +70,7 @@ export const main: Record<string, string> = {
   'annual.perPeriod': 'Mỗi kỳ lương',
   'annual.sickPay': 'Lương Nghỉ Ốm / Nghỉ Phép Có Lương',
   'annual.bonus': 'Tiền Thưởng / Lương Truy Lĩnh',
-  'annual.bonusHint': 'Mỗi kỳ lương (tính theo năm)',
+  'annual.bonusHint': 'Một lần, trong kỳ lương này',
   'annual.otherIncome': 'Thu Nhập Khác',
   'annual.otherIncomeHint': 'Tiền boa, hoa hồng, phụ cấp',
   'annual.taxBenefits': 'Phúc Lợi Chịu Thuế (Phi Tiền Mặt)',

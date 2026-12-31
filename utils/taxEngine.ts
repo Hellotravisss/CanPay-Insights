@@ -431,6 +431,8 @@ export const calculateSalary = (inputs: SalaryInputs): CalculationResult => {
 
   return {
     ...base,
+    // Its own row, or the pay-stub rows would not add up to the gross below.
+    earnings: { ...base.earnings, additional: once },
     grossPayBiWeekly: base.grossPayBiWeekly + once,
     federalTax: base.federalTax + dFed,
     provincialTax: base.provincialTax + dProv,
@@ -610,7 +612,60 @@ const getPeriodsPerYear = (frequency: PayFrequency): number => {
   }
 };
 
+/**
+ * A bonus or retroactive pay is paid ONCE, on this cheque, whatever the pay
+ * frequency. Until 2027-01 it was multiplied by the number of pays, so a $375
+ * bonus on a bi-weekly salary added $9,750 to the year. Same method as
+ * calculateSalary: its tax, CPP/QPP, QPIP and EI are the year with it minus the
+ * year without it, all charged to this cheque. The other additional-income
+ * fields stay per pay period, as their labels say.
+ */
 export const calculateFromAnnualSalary = (inputs: AnnualSalaryInputs): CalculationResult => {
+  const a = inputs.additionalIncome;
+  const once = Math.max(0, a?.bonus || 0);
+  if (!a || once <= 0) return calculateAnnualRecurring(inputs);
+
+  const n = getPeriodsPerYear(inputs.payFrequency);
+  const run = (bonus: number, equity: number) =>
+    calculateAnnualRecurring({ ...inputs, equityVestingAnnual: equity, additionalIncome: { ...a, bonus: bonus / n } });
+  const equity = inputs.equityVestingAnnual ?? 0;
+  // The cheque ignores RSUs (see the note on equity below), so its extra
+  // deductions come from the two years without them.
+  const base = run(0, 0), withOnce = run(once, 0);
+  const year = equity > 0 ? run(once, equity) : withOnce;
+
+  const inc = (f: (r: CalculationResult) => number) => (f(withOnce) - f(base)) * n;
+  const dFed = inc((r) => r.federalTax);
+  const dProv = inc((r) => r.provincialTax);
+  const dCpp = inc((r) => r.cppDeduction); // includes QPIP
+  const dQpip = inc((r) => r.qpipDeduction ?? 0);
+  const dEi = inc((r) => r.eiDeduction);
+  const dRrsp = inc((r) => r.rrspDeduction ?? 0);
+  const gross = base.grossPayBiWeekly + once;
+  const net = base.netPayBiWeekly + once - (dFed + dProv + dCpp + dEi + dRrsp);
+
+  return {
+    ...base,
+    earnings: { ...base.earnings, additional: once },
+    grossPayBiWeekly: gross,
+    grossPayPerPeriod: gross,
+    federalTax: base.federalTax + dFed,
+    provincialTax: base.provincialTax + dProv,
+    cppDeduction: base.cppDeduction + dCpp,
+    qpipDeduction: (base.qpipDeduction ?? 0) + dQpip,
+    eiDeduction: base.eiDeduction + dEi,
+    rrspDeduction: (base.rrspDeduction ?? 0) + dRrsp,
+    netPayBiWeekly: net,
+    netPayPerPeriod: net,
+    grossPayAnnual: year.grossPayAnnual,
+    netPayAnnual: year.netPayAnnual,
+    totalDeductionsAnnual: year.totalDeductionsAnnual,
+    annual: year.annual,
+    ...(equity > 0 ? { equityAnnual: year.equityAnnual, netPayAnnualCash: year.netPayAnnualCash } : {}),
+  };
+};
+
+const calculateAnnualRecurring = (inputs: AnnualSalaryInputs): CalculationResult => {
   const { annualSalary, payFrequency } = inputs;
   const province = resolveProvince(inputs.province);
   const provinceRule = PROVINCIAL_DATA[province];
@@ -704,7 +759,7 @@ export const calculateFromAnnualSalary = (inputs: AnnualSalaryInputs): Calculati
    * Checked by audit:enginecases (RSU block).
    */
   if (annualEquity > 0) {
-    const cheque = calculateFromAnnualSalary({ ...inputs, equityVestingAnnual: 0 });
+    const cheque = calculateAnnualRecurring({ ...inputs, equityVestingAnnual: 0 });
     return {
       ...cheque,
       netPayAnnual,

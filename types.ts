@@ -77,7 +77,7 @@ export interface ShiftPremium {
 export interface AdditionalIncome {
   statHolidayPay: number;      // per period
   sickPay: number;             // per period
-  bonus: number;               // per period (one-time or recurring)
+  bonus: number;               // one-time, paid on this cheque (never annualized)
   otherIncome: number;         // per period (tips, commissions, etc.)
   taxableBenefits?: number;    // non-cash taxable benefits (e.g. group life insurance)
 }

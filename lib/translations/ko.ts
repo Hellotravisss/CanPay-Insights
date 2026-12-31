@@ -70,7 +70,7 @@ export const main: Record<string, string> = {
   'annual.perPeriod': '급여 기간당',
   'annual.sickPay': '병가 수당 / 유급 휴가',
   'annual.bonus': '보너스 / 소급 지급',
-  'annual.bonusHint': '급여 기간당 (연 환산)',
+  'annual.bonusHint': '일회성, 이번 급여에 포함',
   'annual.otherIncome': '기타 소득',
   'annual.otherIncomeHint': '팁, 커미션, 수당 등',
   'annual.taxBenefits': '과세 대상 복리후생 (비현금)',

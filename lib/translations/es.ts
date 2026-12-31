@@ -70,7 +70,7 @@ export const main: Record<string, string> = {
   'annual.perPeriod': 'Por período de pago',
   'annual.sickPay': 'Pago por enfermedad / licencia pagada',
   'annual.bonus': 'Bono / pago retroactivo',
-  'annual.bonusHint': 'Por período de pago (anualizado)',
+  'annual.bonusHint': 'Una sola vez, en este pago',
   'annual.otherIncome': 'Otros ingresos',
   'annual.otherIncomeHint': 'Propinas, comisiones, asignaciones',
   'annual.taxBenefits': 'Beneficios imponibles (no monetarios)',

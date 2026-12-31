@@ -70,6 +70,25 @@ for (const p of Object.values(Province) as string[]) {
     (b1.annual?.federalTax ?? 0) + (b1.annual?.provincialTax ?? 0), b1.grossPayAnnual - b1.netPayAnnual - (b1.annual?.cpp ?? 0) - (b1.annual?.ei ?? 0) - (b1.annual?.rrsp ?? 0), 0.5);
 }
 
+// 3b. The same bonus in annual-salary mode, at every pay frequency, with a
+// percentage RRSP and with RSUs. Until 2027-01 it was multiplied by the number of pays.
+const extra = (bonus: number) => ({ statHolidayPay: 0, sickPay: 0, bonus, otherIncome: 0, taxableBenefits: 0 });
+const rowSum = (r: { earnings?: object }) => Object.values(r.earnings ?? {}).reduce((s: number, v) => s + (Number(v) || 0), 0);
+for (const p of Object.values(Province) as string[]) {
+  for (const payFrequency of Object.values(PayFrequency)) for (const more of [{}, { rrspType: 'percent', rrspPercentage: 5 }, { equityVestingAnnual: 20000 }]) {
+    const run = (bonus: number, over = {}) => calculateFromAnnualSalary({ province: p, annualSalary: 88000, payFrequency, ...more, additionalIncome: extra(bonus), ...over } as AnnualSalaryInputs);
+    const tag = `${p} ${payFrequency} ${Object.keys(more)[0] ?? 'plain'} annual-mode bonus`;
+    const c0 = run(0), c1 = run(1000), cash = { equityVestingAnnual: 0 };
+    expect(`${tag}: annual gross`, c1.grossPayAnnual, c0.grossPayAnnual + 1000);
+    expect(`${tag}: the year equals a salary $1,000 higher`, c1.netPayAnnual, run(0, { annualSalary: 89000 }).netPayAnnual, 0.02);
+    expect(`${tag}: this cheque`, c1.netPayBiWeekly - c0.netPayBiWeekly, run(0, { annualSalary: 89000, ...cash }).netPayAnnual - run(0, cash).netPayAnnual, 0.02);
+    expect(`${tag}: gross − deductions = net`, c1.grossPayBiWeekly - c1.federalTax - c1.provincialTax - c1.cppDeduction - c1.eiDeduction - (c1.rrspDeduction ?? 0), c1.netPayBiWeekly);
+    expect(`${tag}: per-period fields agree`, c1.netPayPerPeriod ?? -1, c1.netPayBiWeekly, 0);
+    expect(`${tag}: earnings rows add up`, rowSum(c1), c1.grossPayBiWeekly);
+  }
+  expect(`${p} hourly bonus: earnings rows add up`, rowSum(hourly(1000, p)), hourly(1000, p).grossPayBiWeekly);
+}
+
 // 4. Non-cash taxable benefits: pensionable, NOT insurable (CRA T4130)
 for (const p of Object.values(Province) as string[]) {
   const base = { province: p, annualSalary: 60000, payFrequency: PayFrequency.BI_WEEKLY } as AnnualSalaryInputs;
@@ -247,4 +266,4 @@ if (failures.length) {
   console.log(`\nENGINE CASES AUDIT FAIL (${tz}) — ${failures.length} of ${checks}.`);
   process.exit(1);
 }
-console.log(`ENGINE CASES AUDIT PASS (${tz}) — ${checks} checks: timesheet weeks, night premium, one-time pay, non-cash benefits, daily pay, employer match, tips, breakdown rows, under 18, province keys, RSUs.`);
+console.log(`ENGINE CASES AUDIT PASS (${tz}) — ${checks} checks: timesheet weeks, night premium, one-time pay (hourly and annual), non-cash benefits, daily pay, employer match, tips, breakdown rows, under 18, province keys, RSUs.`);

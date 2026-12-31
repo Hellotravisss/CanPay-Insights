@@ -70,7 +70,7 @@ export const main: Record<string, string> = {
   'annual.perPeriod': 'ਹਰ ਪੇ ਪੀਰੀਅਡ ਲਈ',
   'annual.sickPay': 'ਸਿੱਕ ਪੇਅ / ਪੇਡ ਲੀਵ',
   'annual.bonus': 'ਬੋਨਸ / ਪਿਛਲੀ ਬਕਾਇਆ ਤਨਖਾਹ',
-  'annual.bonusHint': 'ਹਰ ਪੇ ਪੀਰੀਅਡ (ਸਲਾਨਾ ਹਿਸਾਬ ਨਾਲ)',
+  'annual.bonusHint': 'ਇੱਕ ਵਾਰ, ਇਸੇ ਤਨਖਾਹ ਵਿੱਚ',
   'annual.otherIncome': 'ਹੋਰ ਆਮਦਨ',
   'annual.otherIncomeHint': 'ਟਿੱਪ, ਕਮਿਸ਼ਨ, ਭੱਤੇ',
   'annual.taxBenefits': 'ਟੈਕਸਯੋਗ ਲਾਭ (ਨਗਦ ਨਹੀਂ)',

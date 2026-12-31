@@ -70,7 +70,7 @@ export const main: Record<string, string> = {
   'annual.perPeriod': 'Bawat pay period',
   'annual.sickPay': 'Sick Pay / Paid Leave',
   'annual.bonus': 'Bonus / Retroactive Pay',
-  'annual.bonusHint': 'Bawat pay period (annualized)',
+  'annual.bonusHint': 'Isang beses, sa sahod na ito',
   'annual.otherIncome': 'Iba pang Kita',
   'annual.otherIncomeHint': 'Tips, komisyon, allowances',
   'annual.taxBenefits': 'Taxable Benefits (Non-cash)',
