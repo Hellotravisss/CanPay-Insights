@@ -5,11 +5,14 @@ import {
   BRACKETS, DEFAULT_BRACKET, PLACES, PROVINCES, formatBracket, formatMoney, isBracket, isProvinceCode,
   type Bracket, type Place, type ProvinceCode, type TakeHomeTables,
 } from '../../lib/usageRanking';
-import { calendarCard, placeLabelFor, placeOf, provinceLabelFor, versusCard, type CardLang, type PayCard } from '../../lib/payCalendar';
+import { rankIncome, type NationalIncome } from '../../lib/incomePlace';
+import RankInputs from './RankInputs';
+import type { MyRankState } from './useMyRank';
+import { rankCard, calendarCard, placeLabelFor, placeOf, provinceLabelFor, versusCard, type CardLang, type PayCard } from '../../lib/payCalendar';
 
 /**
- * The picture a reader can keep: their province's 2026 pay calendar, or two
- * places side by side. Drawn in the browser (lib/payCardCanvas.ts), so the pay
+ * The picture a reader can keep: where their income ranks in Canada, their
+ * province's 2026 pay calendar, or two places side by side. Drawn in the browser (lib/payCardCanvas.ts), so the pay
  * range stays in React state and is never sent, stored or put in an address.
  * Shown as a real image because in-app browsers such as WeChat cannot download:
  * there the reader presses and holds it.
@@ -17,8 +20,9 @@ import { calendarCard, placeLabelFor, placeOf, provinceLabelFor, versusCard, typ
 
 const T = {
   en: {
-    title: 'Save your 2026 pay card',
-    tabs: ['Pay calendar', 'Two places'],
+    title: 'Save your pay card',
+    tabs: ['My rank', 'Pay calendar', 'Two places'],
+    ownRank: 'Your pay is not on the picture, but the rank hints at it.', rankNote: 'Your pay and postal code are not saved or sent.',
     province: 'Province', pay: 'Your yearly pay', payNone: (s: string) => `${s} example`, first: 'First place', second: 'Second place',
     provinces: 'Provinces and territories', cities: 'Cities',
     own: 'Your pay is not on the picture, but the date hints at it.',
@@ -29,7 +33,8 @@ const T = {
   },
   zh: {
     title: '存一张你的图',
-    tabs: ['工资日历', '两地对比'],
+    tabs: ['全国排名', '工资日历', '两地对比'],
+    ownRank: '图上不写你的收入，不过别人可能从排名猜出大概。', rankNote: '收入和邮编不会保存，也不会发送。',
     province: '省份', pay: '你的年薪', payNone: (s: string) => `以 ${s} 为例`, first: '第一个地方', second: '第二个地方',
     provinces: '省和地区', cities: '城市',
     own: '收入段不会保存或发送，图上也不写。不过别人可能从日期猜出大概。',
@@ -52,8 +57,10 @@ const IN_APP = /MicroMessenger|xhsdiscover|XiaoHongShu|Weibo|Instagram|FBAN|FBAV
 
 type Shot = { key: string; src: string; file: File | null };
 
-export default function PayCards({ lang, takeHome, province, onProvince, pay, onPay, place }: {
+export default function PayCards({ lang, my, national, takeHome, province, onProvince, pay, onPay, place }: {
   lang: CardLang;
+  my: MyRankState;
+  national: NationalIncome;
   takeHome: TakeHomeTables;
   province: ProvinceCode | '';
   onProvince: (v: string) => void;
@@ -77,8 +84,9 @@ export default function PayCards({ lang, takeHome, province, onProvince, pay, on
   const b = placeOf(two) ?? (a.code === 'QC' ? placeOf('vancouver') ?? placeOf('british-columbia')! : placeOf('montreal') ?? placeOf('quebec')!);
 
   const card: PayCard = useMemo(
-    () => (tab === 0 ? calendarCard(takeHome[pay || DEFAULT_BRACKET], mine, lang, !!pay) : versusCard(example, a, b, lang)),
-    [tab, takeHome, pay, mine, lang, example, a, b],
+    () => (tab === 0 ? (my.rank ? rankCard(my.rank, lang) : rankCard(rankIncome(national, example.salary, null, null)!, lang, example.salary))
+      : tab === 1 ? calendarCard(takeHome[pay || DEFAULT_BRACKET], mine, lang, !!pay) : versusCard(example, a, b, lang)),
+    [tab, my.rank, national, takeHome, pay, mine, lang, example, a, b],
   );
   const key = `${card.file} ${card.alt} ${card.fine}`;
   const ready = shot?.key === key;
@@ -169,7 +177,7 @@ export default function PayCards({ lang, takeHome, province, onProvince, pay, on
   );
 
   const button = 'inline-flex min-h-[2.75rem] items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold';
-  const hint = state === 'hold' ? t.hold : state === 'failed' ? t.failed : tab === 0 && pay ? t.own : '';
+  const hint = state === 'hold' ? t.hold : state === 'failed' ? t.failed : tab === 0 && my.rank ? t.ownRank : tab === 1 && pay ? t.own : '';
 
   return (
     <section id="my-card" aria-labelledby="my-card-title" className="scroll-mt-20 grid gap-6 rounded-2xl border border-line bg-white p-4 sm:p-6 md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] md:grid-rows-[auto_1fr] md:gap-x-10 md:gap-y-6 md:p-8">
@@ -180,12 +188,13 @@ export default function PayCards({ lang, takeHome, province, onProvince, pay, on
             {t.tabs.map((label, i) => (
               <button
                 key={label} type="button" aria-pressed={tab === i} onClick={() => setTab(i)}
-                className={`min-h-[2.5rem] rounded-lg px-4 text-sm font-semibold ${tab === i ? 'bg-white text-ink shadow-[inset_0_0_0_1px_#E3E3EA]' : 'text-mute hover:text-ink'}`}
+                className={`min-h-[2.5rem] whitespace-nowrap rounded-lg px-3 text-sm sm:px-4 font-semibold ${tab === i ? 'bg-white text-ink shadow-[inset_0_0_0_1px_#E3E3EA]' : 'text-mute hover:text-ink'}`}
               >{label}</button>
             ))}
           </div>
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            {tab === 0 ? (
+          {tab === 0 && <div className="mt-4"><RankInputs lang={lang} id="card" state={my} /></div>}
+          <div className={tab === 0 ? 'hidden' : 'mt-4 grid grid-cols-2 gap-3'}>
+            {tab === 0 ? null : tab === 1 ? (
               <>
                 <div className="min-w-0">
                   <label htmlFor="card-province" className={LABEL}>{t.province}</label>
@@ -231,7 +240,7 @@ export default function PayCards({ lang, takeHome, province, onProvince, pay, on
           ))}
         </div>
         <p aria-live="polite" className={hint ? 'mt-3 text-sm leading-6 text-ink-2' : 'sr-only'}>{hint || (state === 'saved' ? t.saved : state === 'copied' || state === 'copiedPlain' ? t.copied : '')}</p>
-        <p className="mt-3 text-sm leading-6 text-mute">{t.note}</p>
+        <p className="mt-3 text-sm leading-6 text-mute">{tab === 0 ? t.rankNote : t.note}</p>
       </div>
     </section>
   );

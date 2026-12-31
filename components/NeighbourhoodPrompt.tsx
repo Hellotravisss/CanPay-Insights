@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { recordCalcEvent, parseFsa, rememberFsa, rememberedFsa, type Neighbourhood } from '../lib/telemetry';
 import type { CalculationMode as CalcMode } from '../types';
+import { shareBelow } from '../lib/incomePlace';
 import Icon from './Icon';
 import { formatMoney } from '../lib/money';
 
@@ -53,12 +54,12 @@ function loadCentroids(): Promise<CentroidTable | null> {
 /**
  * Percentile of `income` among the FSA's tax filers, interpolating inside the
  * income class it falls in (CRA publishes counts per class, not a median).
- * The top class is open-ended, so an income above $250k reports "at least".
+ * The place itself comes from lib/incomePlace.ts; the median is worked out here.
  */
 export function placeInFsa(rec: { n: number; c: number[] }, brackets: (number | null)[], income: number) {
-  let below = 0;
   let median: number | null = null;
-  let pct: number | null = null;
+  const below = shareBelow(rec, brackets, income);
+  const pct = below === null ? null : Math.floor(100 * below + 1e-9);
   let cum = 0;
   const half = rec.n / 2;
   for (let i = 0; i < brackets.length; i++) {
@@ -68,17 +69,7 @@ export function placeInFsa(rec: { n: number; c: number[] }, brackets: (number | 
     if (median === null && cum + count >= half && count > 0) {
       median = hi === null ? lo : lo + ((hi - lo) * (half - cum)) / count;
     }
-    if (pct === null) {
-      if (hi === null || income < hi) {
-        const frac = hi === null ? 1 : Math.max(0, Math.min(1, (income - lo) / (hi - lo)));
-        below = cum + count * frac;
-        pct = rec.n > 0 ? Math.round((100 * below) / rec.n) : null;
-      } else {
-        cum += count;
-      }
-    } else {
-      cum += count;
-    }
+    cum += count;
   }
   return { pct, median: median === null ? null : Math.round(median / 100) * 100 };
 }
