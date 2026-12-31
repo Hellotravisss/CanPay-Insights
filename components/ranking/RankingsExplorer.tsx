@@ -315,7 +315,7 @@ export default function RankingsExplorer({
 
       <div className="mt-8 md:mt-12">
         <PayCards lang="en" my={my} national={national} takeHome={takeHome} province={province} onProvince={onProvince} pay={pay} onPay={onPay} place={place} />
-        <p className="mt-3 text-sm text-mute"><a href="/zh/rankings/canada-2026" hrefLang="zh-Hans" lang="zh-Hans" className="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">中文版工资日历</a></p>
+        <p className="mt-3 text-sm text-mute"><a href="/zh/rankings/canada-2026" hrefLang="zh-Hans" lang="zh-Hans" className="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">中文版：你的收入排第几</a></p>
         <NextYear lang="en" href={cta.href} />
       </div>
 
