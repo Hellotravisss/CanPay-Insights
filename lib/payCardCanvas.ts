@@ -266,11 +266,17 @@ function drawRank(c: Ctx, card: RankCard) {
   }
   if (!card.local) return;
   const l = card.local, base = top + 9 * step + cell;
+  // A long name goes on two lines, broken where the longer one is shortest.
+  c.font = head(card.lang, 46);
+  const cuts = [...l.name.matchAll(/[ -]/g)].map((m) => [l.name.slice(0, m.index! + 1).trim(), l.name.slice(m.index! + 1)]);
+  const longest = (w: string[]) => Math.max(...w.map((s) => c.measureText(s).width));
+  const name = c.measureText(l.name).width <= rw * 1.15 || !cuts.length ? [l.name] : cuts.sort((a, b) => longest(a) - longest(b))[0];
+  const up = (name.length - 1) * 48;
   c.fillStyle = LINE;
-  c.fillRect(rx, base - 262, rw, 3);
+  c.fillRect(rx, base - 262 - up, rw, 3);
   c.fillStyle = INK;
-  fit(c, [l.name], (s) => head(card.lang, s), 46, rw);
-  c.fillText(l.name, rx, base - 192);
+  fit(c, name, (s) => head(card.lang, s), 46, rw);
+  name.forEach((s, i) => c.fillText(s, rx, base - 192 - up + i * 48));
   c.fillStyle = MUTE;
   c.font = `600 32px ${SANS}`;
   c.fillText(l.pre, rx, base - 138);

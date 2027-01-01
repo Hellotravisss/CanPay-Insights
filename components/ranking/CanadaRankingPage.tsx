@@ -50,7 +50,7 @@ export default function CanadaRankingPage({ place }: { place?: Place }) {
               ))}
               <div className="py-3 first:pt-0 last:pb-0">
                 <dt className="font-semibold text-ink">Your place in Canada</dt>
-                <dd>Your pay against the Canada Revenue Agency’s counts of {national.n.toLocaleString('en-CA')} returns for the {national.year} tax year, by total income and by the first three characters of the postal code. It counts everyone who filed, including part-time workers and retired people, and income other than wages. We estimate your place inside each income class, and round it so it never looks better than it is. Incomes of $250,000 and over share one class.</dd>
+                <dd>Your pay against the Canada Revenue Agency’s counts of {national.n.toLocaleString('en-CA')} returns for the {national.year} tax year, by total income. The first three characters of your postal code only tell us your metropolitan area, or your province outside one. It counts everyone who filed, including part-time workers and retired people, and income other than wages. We estimate your place inside each income class, and round it so it never looks better than it is. Incomes of $250,000 and over share one class.</dd>
               </div>
               <div className="py-3 first:pt-0 last:pb-0">
                 <dt className="font-semibold text-ink">Take-home board</dt>

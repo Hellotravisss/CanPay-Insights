@@ -1,10 +1,13 @@
 /**
  * Where an income sits among tax filers, from the CRA counts per income class
- * in public/data/fsa-income.json (scripts/buildFsaIncome.py). Pure arithmetic,
- * shared by the calculator's neighbourhood prompt and the rankings page.
+ * in public/data/income-rank.json (rankings page: Canada, metropolitan areas, provinces)
+ * and public/data/fsa-income.json (the calculator's neighbourhood prompt, 2021, the last
+ * year published by postal area). Pure arithmetic, shared by both.
  */
 
 export type IncomeCounts = { n: number; c: number[] };
+/** A metropolitan area (`key` is its census code) or a province (`key` is its two letters). */
+export type AreaIncome = IncomeCounts & { key: string; name?: string };
 export type NationalIncome = IncomeCounts & { year: number; brackets: (number | null)[] };
 
 /**
@@ -37,17 +40,17 @@ export function standing(below: number): Standing {
 
 export type MyRank = {
   national: Standing;
-  /** null: no postal prefix typed, or the CRA publishes nothing for it (then `fsa` is still set) */
-  local: Standing | null;
+  /** the reader's metropolitan area, or province outside one; null: no postal prefix typed, or an unknown one (then `fsa` is still set) */
+  local: (Standing & { key: string; name?: string }) | null;
   fsa: string | null;
   year: number;
 };
 
-export function rankIncome(national: NationalIncome, income: number, fsa: string | null, rec: IncomeCounts | null): MyRank | null {
+export function rankIncome(national: NationalIncome, income: number, fsa: string | null, rec: AreaIncome | null): MyRank | null {
   const below = shareBelow(national, national.brackets, income);
   if (below === null) return null;
   const here = rec ? shareBelow(rec, national.brackets, income) : null;
-  return { national: standing(below), local: here === null ? null : standing(here), fsa, year: national.year };
+  return { national: standing(below), local: here === null || !rec ? null : { ...standing(here), key: rec.key, name: rec.name }, fsa, year: national.year };
 }
 
 /** Typed yearly pay to a number; null until it is a plausible year of pay. */

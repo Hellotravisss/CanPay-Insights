@@ -2195,21 +2195,28 @@
    "page": "/rankings/canada-2026",
    "text": "Your pay and postal code stay on this page: they are not saved or sent.",
    "backing": "manual",
-   "note": "Read 2026-12-31: useMyRank.ts keeps the amount and the postal prefix in React state only and fetches the whole fsa-income.json, so the request does not name the area; writeQuery sets p and c only; audit:paycards fails if an own-pay card prints an amount. Checked in a browser with 6 typed cases: no request, address or localStorage entry held either value.",
+   "note": "Read 2026-12-31: useMyRank.ts keeps the amount and the postal prefix in React state only and fetches the whole income-rank.json, so the request does not name the area; writeQuery sets p and c only; audit:paycards fails if an own-pay card prints an amount. Checked in a browser with 6 typed cases: no request, address or localStorage entry held either value.",
    "reviewed": "2026-12-31"
   },
   {
    "page": "/rankings/canada-2026",
    "text": "Your pay and postal code are not saved or sent.",
    "backing": "manual",
-   "note": "Read 2026-12-31: useMyRank.ts keeps the amount and the postal prefix in React state only and fetches the whole fsa-income.json, so the request does not name the area; writeQuery sets p and c only; audit:paycards fails if an own-pay card prints an amount. Checked in a browser with 6 typed cases: no request, address or localStorage entry held either value.",
+   "note": "Read 2026-12-31: useMyRank.ts keeps the amount and the postal prefix in React state only and fetches the whole income-rank.json, so the request does not name the area; writeQuery sets p and c only; audit:paycards fails if an own-pay card prints an amount. Checked in a browser with 6 typed cases: no request, address or localStorage entry held either value.",
+   "reviewed": "2026-12-31"
+  },
+  {
+   "page": "/rankings/canada-2026",
+   "text": "The first three characters of your postal code only tell us your metropolitan area, or your province outside one.",
+   "backing": "manual",
+   "note": "Read 2026-12-31: useMyRank.ts looks the prefix up in the fsa list of income-rank.json in the browser and uses only the area it returns; nothing is sent. audit:paycards checks that every prefix leads to an area in the CRA file.",
    "reviewed": "2026-12-31"
   },
   {
    "page": "/rankings/canada-2026",
    "text": "We estimate your place inside each income class, and round it so it never looks better than it is.",
    "backing": "manual",
-   "note": "Read 2026-12-31: lib/incomePlace.ts interpolates inside the class, rounds top shares up and higher-than shares down, and gives $250,000 and over the bottom of the open class. audit:paycards checks 13 incomes in all 1,657 areas and nationally.",
+   "note": "Read 2026-12-31: lib/incomePlace.ts interpolates inside the class, rounds top shares up and higher-than shares down, and gives $250,000 and over the bottom of the open class. audit:paycards checks 13 incomes in all 165 areas and nationally.",
    "reviewed": "2026-12-31"
   },
   {
