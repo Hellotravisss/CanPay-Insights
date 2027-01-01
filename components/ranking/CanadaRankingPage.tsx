@@ -1,6 +1,7 @@
 import RankingsExplorer from './RankingsExplorer';
 import SiteHeader from '../site/SiteHeader';
 import SiteFooter from '../site/SiteFooter';
+import { nationalIncome } from '../../lib/nationalIncome';
 import { TAKE_HOME_SALARY, takeHomeTables } from '../../lib/takeHomeRanking';
 import {
   BRACKETS, DATA_PATH, buildBoards, usage, formatBracket, formatMoney, longDate,
@@ -23,6 +24,7 @@ const TAKE_HOME_METHOD = `Pay after federal and provincial income tax, CPP or QP
 export default function CanadaRankingPage({ place }: { place?: Place }) {
   const { window: span, updated, sample, rules } = usage;
   const takeHome = takeHomeTables();
+  const national = nationalIncome();
   const initialPlace = place ? { code: place.code, cityLabel: place.cityLabel } : undefined;
 
   return (
@@ -30,7 +32,7 @@ export default function CanadaRankingPage({ place }: { place?: Place }) {
       <SiteHeader lang="en" current="rankings" />
       <main className="mx-auto max-w-5xl px-4" role="main">
         <article>
-          <RankingsExplorer usage={usage} takeHome={takeHome} initialPlace={initialPlace} />
+          <RankingsExplorer national={national} usage={usage} takeHome={takeHome} initialPlace={initialPlace} />
 
           <div className="mx-auto max-w-4xl">
           <details className="mt-6 rounded-2xl border border-line bg-white p-5 sm:p-6">
@@ -46,6 +48,10 @@ export default function CanadaRankingPage({ place }: { place?: Place }) {
                   <dd>{rules[key]}</dd>
                 </div>
               ))}
+              <div className="py-3 first:pt-0 last:pb-0">
+                <dt className="font-semibold text-ink">Your place in Canada</dt>
+                <dd>Your pay against the Canada Revenue Agency’s counts of {national.n.toLocaleString('en-CA')} returns for the {national.year} tax year, by total income. The first three characters of your postal code only tell us your metropolitan area, or your province outside one. It counts everyone who filed, including part-time workers and retired people, and income other than wages. We estimate your place inside each income class, and round it so it never looks better than it is. Incomes of $250,000 and over share one class.</dd>
+              </div>
               <div className="py-3 first:pt-0 last:pb-0">
                 <dt className="font-semibold text-ink">Take-home board</dt>
                 <dd>{TAKE_HOME_METHOD}</dd>

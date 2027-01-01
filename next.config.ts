@@ -45,6 +45,10 @@ const nextConfig: NextConfig = {
         destination: '/blog/bc-take-home-pay-guide-2026',
         permanent: true,
       },
+      // Short addresses to say out loud. Temporary: the page changes with the year.
+      { source: '/rank', destination: '/rankings/canada-2026', permanent: false },
+      { source: '/rankings', destination: '/rankings/canada-2026', permanent: false },
+      { source: '/zh/rank', destination: '/zh/rankings/canada-2026', permanent: false },
       {
         source: '/blog/alberta-vs-ontario-taxes-2025',
         destination: '/compare-provinces',

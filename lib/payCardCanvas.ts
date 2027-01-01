@@ -1,5 +1,5 @@
 import WORDMARK from './brand/wordmark.json';
-import { YEAR, monthLabel, type CalendarCard, type PayCard, type VersusCard, type VersusPanel } from './payCalendar';
+import { YEAR, monthLabel, type CalendarCard, type PayCard, type RankCard, type VersusCard, type VersusPanel } from './payCalendar';
 
 /**
  * Draws a pay card on a canvas in the reader's browser, so a chosen pay range
@@ -106,7 +106,7 @@ function frame(c: Ctx, card: PayCard, mark: HTMLImageElement) {
 }
 
 /** The very large figure and the lines beside it, shrunk together if they would not fit. */
-function figure(c: Ctx, lang: string, n: number, side: string[], base: number) {
+function figure(c: Ctx, lang: string, n: number | string, side: string[], base: number) {
   const num = String(n);
   let size = 318;
   let sideSize = lang === 'zh' ? 80 : 66;
@@ -114,7 +114,7 @@ function figure(c: Ctx, lang: string, n: number, side: string[], base: number) {
     c.font = `600 ${size}px ${SERIF}`;
     const a = tracked(c, num, 0, 0, -0.045 * size, false);
     c.font = head(lang, sideSize);
-    return a + 38 + Math.max(...side.map((l) => c.measureText(l).width));
+    return a + (side.length ? 38 + Math.max(...side.map((l) => c.measureText(l).width)) : 0);
   };
   while (total() > INNER && size > 200) { size -= 6; sideSize -= 1; }
   c.fillStyle = INK;
@@ -239,6 +239,53 @@ function drawVersus(c: Ctx, card: VersusCard) {
   panel(c, card, card.late, X + 480, card.early.days);
 }
 
+/** A hundred squares, highest incomes first: the red one is the reader. */
+function drawRank(c: Ctx, card: RankCard) {
+  c.fillStyle = INK;
+  fit(c, [card.pre], (s) => head(card.lang, s), card.lang === 'zh' ? 58 : 54, INNER);
+  c.fillText(card.pre, X, 214);
+  figure(c, card.lang, card.figure, card.side, 492);
+
+  const top = 588, cell = 54, step = 63;
+  for (let i = 1; i <= 100; i++) {
+    c.fillStyle = i < card.cell ? INK : i === card.cell ? RED : CUT;
+    box(c, X + ((i - 1) % 10) * step, top + Math.floor((i - 1) / 10) * step, cell, cell, 10);
+    c.fill();
+  }
+
+  const rx = X + 10 * step + 36, rw = CARD_W - X - rx;
+  let y = top + 30;
+  for (const [fill, text] of [[INK, card.legend.more], [RED, card.legend.me], [CUT, card.legend.less]]) {
+    c.fillStyle = fill;
+    box(c, rx, y - 24, 28, 28, 6);
+    c.fill();
+    c.fillStyle = INK;
+    fit(c, [text], (s) => `600 ${s}px ${SANS}`, 30, rw - 44);
+    c.fillText(text, rx + 44, y);
+    y += 52;
+  }
+  if (!card.local) return;
+  const l = card.local, base = top + 9 * step + cell;
+  // A long name goes on two lines, broken where the longer one is shortest.
+  c.font = head(card.lang, 46);
+  const cuts = [...l.name.matchAll(/[ -]/g)].map((m) => [l.name.slice(0, m.index! + 1).trim(), l.name.slice(m.index! + 1)]);
+  const longest = (w: string[]) => Math.max(...w.map((s) => c.measureText(s).width));
+  const name = c.measureText(l.name).width <= rw * 1.15 || !cuts.length ? [l.name] : cuts.sort((a, b) => longest(a) - longest(b))[0];
+  const up = (name.length - 1) * 48;
+  c.fillStyle = LINE;
+  c.fillRect(rx, base - 262 - up, rw, 3);
+  c.fillStyle = INK;
+  fit(c, name, (s) => head(card.lang, s), 46, rw);
+  name.forEach((s, i) => c.fillText(s, rx, base - 192 - up + i * 48));
+  c.fillStyle = MUTE;
+  c.font = `600 32px ${SANS}`;
+  c.fillText(l.pre, rx, base - 138);
+  c.fillStyle = INK;
+  fit(c, [l.figure], (s) => `600 ${s}px ${SERIF}`, l.post ? 100 : 132, rw);
+  c.fillText(l.figure, rx - 4, base - (l.post ? 46 : 12));
+  if (l.post) { c.fillStyle = MUTE; c.font = `600 32px ${SANS}`; c.fillText(l.post, rx, base); }
+}
+
 export async function renderPayCard(card: PayCard): Promise<HTMLCanvasElement> {
   const [mark] = await Promise.all([loadLogo(), loadFonts(card.lang)]);
   const canvas = document.createElement('canvas');
@@ -249,6 +296,7 @@ export async function renderPayCard(card: PayCard): Promise<HTMLCanvasElement> {
   c.textBaseline = 'alphabetic';
   frame(c, card, mark);
   if (card.kind === 'calendar') drawCalendar(c, card);
+  else if (card.kind === 'rank') drawRank(c, card);
   else drawVersus(c, card);
   return canvas;
 }

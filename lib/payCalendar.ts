@@ -3,6 +3,7 @@ import {
   type Place, type ProvinceCode, type TakeHomeTable,
 } from './usageRanking';
 import { provinceDisplayName } from './provinceNames';
+import type { MyRank, Standing } from './incomePlace';
 
 /**
  * The 2026 pay calendar: spread a year's payroll deductions over the 365 days
@@ -59,6 +60,19 @@ export const provinceLabelFor = (code: ProvinceCode, lang: CardLang): string =>
 export const placeLabelFor = (p: Place, lang: CardLang): string =>
   !p.cityLabel ? provinceLabelFor(p.code, lang) : lang === 'zh' ? CITY_ZH[p.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '')] ?? p.name : p.name;
 
+/** Metropolitan areas in the CRA table that are named differently from a city above, or missing there. */
+const AREA_ZH: Record<string, string> = {
+  '933': '大温地区', '505': '渥太华地区', '541': '滑铁卢地区', '421': '魁北克市地区', '932': '阿伯茨福德地区', '539': '尼亚加拉地区', '555': '安省伦敦地区',
+  '305': '蒙克顿地区', '521': '金斯顿地区', '433': '舍布鲁克地区', '580': '萨德伯里地区', '595': '雷湾地区', '938': '纳奈莫地区', '925': '甘露市地区',
+  '810': '莱斯布里奇地区', '830': '红鹿市地区', '990': '白马市地区', '995': '黄刀镇地区', '970': '乔治王子城地区', '105': '夏洛特敦地区',
+};
+export const areaLabel = (a: { key: string; name?: string }, lang: CardLang): string => {
+  if (!a.name) return provinceLabelFor(a.key as ProvinceCode, lang);
+  if (lang === 'en') return `the ${a.name} area`;
+  const zh = CITY_ZH[a.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '')];
+  return AREA_ZH[a.key] ?? (zh ? `${zh}地区` : `${a.name} 地区`);
+};
+
 export const placeOf = (slug: string): Place | undefined => PLACES.find((p) => p.slug === slug);
 
 /* ------------------------------------------------------------------ */
@@ -83,7 +97,45 @@ export type VersusCard = {
   early: VersusPanel; late: VersusPanel; ask: string; fine: string; alt: string; file: string; caption: string;
 };
 
-export type PayCard = CalendarCard | VersusCard;
+/** `cell` is the reader's square of 100, counted from the highest incomes. */
+export type RankCard = {
+  kind: 'rank'; lang: CardLang; tag: string; pre: string; figure: string; side: string[]; cell: number;
+  legend: { me: string; more: string; less: string }; local: { name: string; pre: string; figure: string; post: string } | null;
+  ask: string; fine: string; alt: string; file: string; caption: string;
+};
+
+export type PayCard = CalendarCard | VersusCard | RankCard;
+
+/** "top 13%" or "more than 32%", for the middle of a sentence. */
+export const standingText = (s: Standing, lang: CardLang): string =>
+  lang === 'zh' ? (s.kind === 'top' ? `前 ${s.pct}%` : `高过 ${s.pct}% 的人`) : s.kind === 'top' ? `top ${s.pct}%` : `higher than ${s.pct}%`;
+
+/** Income against every tax filer in Canada. `example` is set when nothing was typed: only then is an amount printed. */
+export function rankCard(rank: MyRank, lang: CardLang, example?: number): RankCard {
+  const zh = lang === 'zh', { national: n, local, year } = rank, top = n.kind === 'top';
+  const eg = example ? formatMoney(example) : '';
+  const who = zh ? (eg ? `年薪 ${eg}` : '我') : '';
+  const pre = zh
+    ? (top ? `加拿大报税人里，${who}${eg ? ' ' : ''}排前` : `${eg ? who : '我的收入'}，高过加拿大`)
+    : (top ? (eg ? `${eg} a year is in the top` : 'My income is in the top') : (eg ? `${eg} a year is higher than` : 'My income is higher than'));
+  const side = zh ? (top ? [] : ['的报税人']) : ['of Canadian', 'tax filers'];
+  const line = zh ? `${pre} ${n.pct}%${side.length ? ' ' : ''}${side.join('')}` : `${pre} ${n.pct}% of Canadian tax filers`;
+  const where = local ? areaLabel(local, lang) : '', gap = /^[A-Za-z]/.test(where) ? ' ' : '';
+  const near = local ? (zh ? `，在${gap}${where}${standingText(local, 'zh')}` : `, and ${standingText(local, 'en')} in ${where}`) : '';
+  return {
+    kind: 'rank', lang, tag: zh ? '加拿大' : 'Canada', pre, figure: `${n.pct}%`, side, cell: n.cell,
+    legend: zh ? { me: eg ? who : '我', more: '收入更高', less: '收入更低' } : { me: eg || 'Me', more: 'Earn more', less: 'Earn less' },
+    local: local ? {
+      name: zh ? `在${gap}${where}` : where.replace(/^the /, ''), figure: `${local.pct}%`,
+      pre: zh ? (local.kind === 'top' ? '排前' : '高过') : local.kind === 'top' ? 'top' : 'higher than', post: zh && local.kind === 'above' ? '的人' : '',
+    } : null,
+    ask: zh ? '你排在哪里？' : 'Where do you rank?',
+    fine: zh ? `按税务局 ${year} 年报税数据，每格是 1% 的人，包括兼职和退休的` : `CRA tax returns for ${year}. One square is 1% of filers, part-time and retired included`,
+    alt: `${line}${near}${zh ? '。' : '.'}`,
+    file: 'canpay-income-rank.png',
+    caption: `${line}${near}${zh ? '。你排在哪里？' : '. Where do you rank?'}`,
+  };
+}
 
 /** The salary is printed only on an example card. A card for someone's own range never shows it. */
 export function calendarCard(table: TakeHomeTable, place: Place, lang: CardLang, own: boolean): CalendarCard {
@@ -112,6 +164,9 @@ export function calendarCard(table: TakeHomeTable, place: Place, lang: CardLang,
   };
 }
 
+/** Chinese next to Latin letters takes a space: "比 BC 省", not "比BC 省". */
+const spaced = (s: string): string => s.replace(/([\u4e00-\u9fff])([A-Za-z])/g, '$1 $2');
+
 /** Two places on the same example salary; the one that gets there first is on the left. */
 export function versusCard(table: TakeHomeTable, one: Place, two: Place, lang: CardLang): VersusCard {
   const zh = lang === 'zh';
@@ -126,7 +181,7 @@ export function versusCard(table: TakeHomeTable, one: Place, two: Place, lang: C
   return {
     kind: 'versus', lang, tag: String(YEAR), diff,
     pre: zh
-      ? [`同样年薪 ${salary}，`, diff ? `${bn}比${an}晚` : `${an}和${bn}差`]
+      ? [`同样年薪 ${salary}，`, spaced(diff ? `${bn}比${an}晚` : `${an}和${bn}差`)]
       : [`Same ${salary} salary.`, diff ? `In ${bn} it takes` : `${an} and ${bn}:`],
     side: zh
       ? (diff ? ['天，才开始', '给自己挣钱'] : ['天，同一天', '开始给自己挣钱'])
@@ -141,7 +196,7 @@ export function versusCard(table: TakeHomeTable, one: Place, two: Place, lang: C
       : `Same ${salary} salary: in ${an} pay is yours from ${formatDay(a.d, lang)} and you keep ${formatMoney(a.d.net)} a year; in ${bn}, from ${formatDay(b.d, lang)} and ${formatMoney(b.d.net)}.`,
     file: `canpay-${YEAR}-${a.p.slug}-vs-${b.p.slug}.png`,
     caption: zh
-      ? (diff ? `同样年薪 ${salary}，${bn}比${an}晚 ${diff} 天才开始给自己挣钱。你和朋友差几天？` : `同样年薪 ${salary}，${an}和${bn}同一天开始给自己挣钱。你和朋友差几天？`)
+      ? spaced(diff ? `同样年薪 ${salary}，${bn}比${an}晚 ${diff} 天才开始给自己挣钱。你和朋友差几天？` : `同样年薪 ${salary}，${an}和${bn}同一天开始给自己挣钱。你和朋友差几天？`)
       : (diff ? `Same ${salary} salary: ${bn} takes ${days} more than ${an} to start earning for yourself. How far apart are you and a friend?` : `Same ${salary} salary: ${an} and ${bn} start earning for themselves on the same day. How far apart are you and a friend?`),
   };
 }

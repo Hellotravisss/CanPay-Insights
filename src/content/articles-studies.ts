@@ -5986,4 +5986,138 @@ For your exact 2026 take-home pay under today's Quebec rules, use the [free take
 The 2026 Quebec Pension Plan figures (maximum pensionable earnings $74,600, basic exemption $3,500, upper ceiling $85,000, combined base-plus-first-additional rate 6.3%, second-additional rate 4%, and the resulting $4,895 maximum employee contribution) are quoted directly from Retraite Québec's [Québec Pension Plan figures](https://www.retraitequebec.gouv.qc.ca/en/programs/quebec-pension-plan/quebec-pension-plan-figures) page. The confirmed 2027 figures (QPP ceiling $76,700, upper ceiling $87,400, QPIP maximum covered earnings $106,000, and the unchanged QPP and QPIP rates) are from Revenu Québec's ["Principal Changes for 2027"](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2027/) page. That page states it covers tax changes announced before December 11, 2026. The 2026 QPIP maximum covered earnings ($103,000) and employee premium rate (0.430%) are from Revenu Québec's [QPIP maximum insurable earnings and premium rate](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/qpip-premiums/maximum-insurable-earnings-and-premium-rate/) page. The federal CPP comparison figures are from our prior reporting in [CPP's 2027 ceiling confirmed](/blog/cpp-2027-ceiling-confirmed), itself sourced to the CRA. The Quebec EI rate figure is from [EI Premium Rate for 2027](/blog/ei-premium-rate-2027), sourced to the Canada Employment Insurance Commission. All dollar maximums by salary band are CanPay Insights' own arithmetic applying the confirmed rates and ceilings; this is general information, not tax advice.
 `,
   },
+  {
+    id: 'study-53',
+    slug: 'cpp-payment-increase-january-2027',
+    title: 'CPP Confirmed Up 2.7% for January 2027 — New Maximum Is $1,578.42',
+    subtitle:
+      "Canada's own pension statistics page confirms the 2027 indexation rate at 2.7% and the new maximum retirement pension at $1,578.42 — $70.77 more than 2026's maximum, because the CPP enhancement is still phasing in on top of the index itself. Flat-rate benefits move by exactly 2.7%; anything tied to career earnings moves faster.",
+    excerpt:
+      "Canada.ca confirms CPP benefits already in pay rise 2.7% for January 2027. But the new maximum retirement pension at 65 is $1,578.42 — up $70.77 (4.69%) from 2026's $1,507.65, well above the 2.7% headline, because new 2027 retirees carry more years of enhanced contributions than the 2026 cohort did. If you're already receiving CPP, your own payment rises exactly 2.7%, not more.",
+    metaTitle: 'CPP Rises 2.7% for January 2027: New Max Is $1,578',
+    metaDescription:
+      "Confirmed on Canada.ca: CPP rises 2.7% for January 2027. The new maximum retirement pension is $1,578.42, up $70.77 from 2026's $1,507.65.",
+    keywords: [
+      'cpp payment increase 2027',
+      'cpp january 2027',
+      'cpp maximum pension 2027',
+      'cpp indexation rate 2027',
+      'how much will cpp increase in 2027',
+      'cpp payment amounts 2027',
+    ],
+    category: 'news',
+    tags: ['CPP', 'Seniors', 'Government Benefits', '2027', 'Payment Dates'],
+    publishedAt: '2026-12-31',
+    readTime: 7,
+    imageUrl: '/blog/covers/cpp-payment-increase-january-2027.png',
+    directAnswer:
+      "Canada's pension statistics page confirms CPP benefits already in pay rise 2.7% for January 2027, up from a 2.0% adjustment for 2026. But the new maximum monthly retirement pension at age 65 — the figure for someone starting CPP in January 2027 at the top of the scale — is $1,578.42, a $70.77 (4.69%) increase from 2026's $1,507.65, well above the 2.7% headline rate. The gap exists because the maximum keeps climbing from the CPP enhancement phasing in on top of indexation, which only affects new retirees with more years of enhanced contributions; anyone already collecting CPP sees their own payment rise by exactly the confirmed 2.7% in January 2027, no more.",
+    faq: [
+      {
+        question: 'How much is CPP going up in January 2027?',
+        answer:
+          'CPP benefits already being paid rise 2.7% for January 2027, confirmed on the Government of Canada\'s pension statistics page as the "annual adjustment of benefits in pay in the previous year." That is up from 2.0% for 2026 and 2.6% for 2025 — it tracks a 12-month measure of consumer prices, so it moves with inflation rather than a fixed schedule.',
+      },
+      {
+        question: 'What is the new maximum CPP retirement pension for 2027?',
+        answer:
+          'The maximum monthly CPP retirement pension for someone starting it at age 65 in January 2027 is $1,578.42, confirmed on Canada.ca. That is $70.77 more than January 2026\'s confirmed maximum of $1,507.65 — a 4.69% increase, almost double the 2.7% indexation rate.',
+      },
+      {
+        question: "Why did the maximum rise more than the 2.7% indexation rate?",
+        answer:
+          "Because the maximum bakes in the CPP enhancement, a gradual benefit increase that has been phasing in since 2019 and gets bigger for each new retiree cohort, on top of the yearly indexation. Applying 2.7% alone to 2026's $1,507.65 maximum gives $1,548.36 — Canada.ca's actual confirmed 2027 maximum, $1,578.42, is $30.06 higher than that. The same pattern showed up a year earlier: 2.0% indexation alone on 2025's $1,433.00 maximum would give $1,461.66, but the confirmed 2026 maximum came in $45.99 higher, at $1,507.65.",
+      },
+      {
+        question: 'Does my own CPP payment go up by more than 2.7% in 2027, like the maximum does?',
+        answer:
+          "No. The enhancement only affects the maximum available to someone starting CPP for the first time in 2027, because they've contributed under the enhanced rates for more years than the 2026 cohort did. A pension already in pay is adjusted only by the confirmed 2.7% indexation rate. Canada.ca's own figures prove this: of the CPP amounts that are flat-rate rather than tied to career earnings — the post-retirement disability benefit and the children's benefits — every one rose by exactly 2.7% from 2026 to 2027 (for example, the children's benefit for a full-time student rose from $307.81 to $316.12), while every earnings-related maximum rose faster.",
+      },
+      {
+        question: "What about the average CPP payment, not the maximum?",
+        answer:
+          'The average new retirement pension at 65, for someone who started CPP in October 2026, is $871.84 a month, per Canada.ca\'s payment-amounts page. Once that payment is in pay, it moves only with indexation: applying the confirmed 2.7% gives roughly $895.38 in January 2027, about $23.54 more a month. Most CPP recipients are far below the maximum — the average, not the maximum, is the realistic figure for most people checking what their own cheque will look like.',
+      },
+      {
+        question: "When does the new amount arrive, and does it touch my paycheque?",
+        answer:
+          "January 27, 2027, per the Government of Canada benefits payment calendar — the same day as the OAS deposit. CPP retirement income is not payroll income and does not touch an employer's payroll deductions; it is a separate monthly deposit, taxable on its own T4A(P) slip. This is also unrelated to the 2027 CPP contribution rate cut (for workers still paying into CPP) covered in our [CPP 2027 ceiling piece](/blog/cpp-2027-ceiling-confirmed) and [CPP contribution rate cut](/blog/cpp-contribution-rate-cut-2027) articles — those affect what comes off a paycheque; this article is about what CPP pays out.",
+      },
+    ],
+    content: `
+## CPP's 2027 indexation rate is confirmed: 2.7%
+
+Every January, the Canada Pension Plan adjusts benefits already being paid using a 12-month measure of the Consumer Price Index — the same kind of mechanism behind the CRA's personal-tax indexation, but run separately, on its own schedule, for CPP alone. Canada's pension statistics page, carrying a "Page details" date of **December 29, 2026**, confirms the number for 2027: **+2.7%**, labelled on the page as the "annual adjustment of benefits in pay in the previous year."
+
+That is higher than the 2.0% adjustment that applied for all of 2026, though still below 2025's 2.6%:
+
+| Year | Annual adjustment (CPP benefits in pay) |
+| --- | --- |
+| 2025 | +2.6% |
+| 2026 | +2.0% |
+| **2027** | **+2.7%** |
+
+If you are already collecting a CPP retirement, disability, or survivor's pension, this is the number that applies to your payment starting with the January 27, 2027 deposit — the same confirmed rate regardless of how much you currently receive.
+
+## The confirmed maximum, though, jumped a lot further than 2.7%
+
+A second, separate figure on the same pension statistics page is the **maximum** monthly amount available to someone starting a CPP benefit for the first time in January 2027 — and it rose by far more than the indexation rate alone would suggest:
+
+| Benefit (maximum, new benefit starting that January) | 2026 | 2027 | Change | % change |
+| --- | --- | --- | --- | --- |
+| Retirement pension (age 65) | $1,507.65 | **$1,578.42** | +$70.77 | +4.69% |
+| Disability pension | $1,741.20 | **$1,810.76** | +$69.56 | +4.00% |
+| Survivor's pension (65 and older) | $904.59 | **$947.05** | +$42.46 | +4.69% |
+| Combined survivor's and retirement pension (at 65) | $1,531.56 | **$1,610.10** | +$78.54 | +5.13% |
+| Death benefit (one-time payment) | $2,500.00 | $2,500.00 | $0.00 | 0% (statutory cap) |
+
+Every one of those increases is well above 2.7%. The retirement pension's maximum alone rose **4.69%** — nearly double the confirmed indexation rate.
+
+## Why: the CPP enhancement is still phasing in
+
+The gap isn't an error or a rounding quirk. Since 2019, CPP has been gradually "enhanced" — raising the share of career earnings a retirement pension eventually replaces — and that enhancement keeps building with every birth cohort that retires under it, independent of yearly indexation. Someone starting CPP in January 2027 has contributed under the enhanced formula for one more year than someone who started in January 2026, so their potential maximum is bigger for that reason alone, on top of the ordinary cost-of-living adjustment.
+
+Doing the arithmetic makes the gap concrete. Applying 2027's confirmed 2.7% indexation rate to 2026's $1,507.65 maximum gives **$1,548.36** — that's what the maximum would be if indexation were the only thing moving it. The actual confirmed 2027 maximum, $1,578.42, is **$30.06 higher** than that. The same pattern showed up the year before: 2.6% applied to 2025's $1,433.00 maximum gives $1,461.66, but the confirmed 2026 figure came in **$45.99** higher, at $1,507.65.
+
+| What moved the maximum | 2025 → 2026 | 2026 → 2027 |
+| --- | --- | --- |
+| Confirmed indexation rate applied alone | $1,433.00 → $1,461.66 | $1,507.65 → $1,548.36 |
+| Actual confirmed maximum | $1,433.00 → **$1,507.65** | $1,507.65 → **$1,578.42** |
+| Extra, from the enhancement phasing in | **+$45.99** | **+$30.06** |
+
+## The proof it's the enhancement, not something else: flat-rate benefits don't do this
+
+CPP pays some amounts as a flat rate rather than tied to career earnings — the post-retirement disability benefit and the three children's benefits. None of those is touched by the enhancement, and the numbers show it: every one of them rose by **exactly 2.7%** from 2026 to 2027, matching the indexation rate to the cent.
+
+| Flat-rate benefit (not earnings-related) | 2026 | 2027 | Change |
+| --- | --- | --- | --- |
+| Post-retirement disability benefit | $610.46 | $626.94 | +2.70% |
+| Children's benefit, full-time student | $307.81 | $316.12 | +2.70% |
+| Children's benefit, part-time student | $153.91 | $158.06 | +2.70% |
+
+That is the clean confirmation: when a CPP amount has nothing to do with career earnings, it moves by exactly the confirmed indexation rate and nothing else. When it does, like the retirement pension's maximum, the enhancement adds more on top.
+
+## So what does this mean for your own payment?
+
+If you are **already receiving CPP**, none of the enhancement applies retroactively to you — your payment rises by the confirmed **2.7%** starting January 27, 2027, whether you're at the average, the maximum, or anywhere between. The average new retirement pension at 65, for someone who started in October 2026, is **$871.84** a month per Canada.ca's payment-amounts page; apply the same 2.7% and that payment would be roughly **$895.38** by January, about $23.54 more.
+
+If you are **starting CPP for the first time in 2027** and qualify for the maximum, you get the full $1,578.42 — the figure that reflects both the indexation and an extra year of enhanced contributions behind you. Most people fall well short of the maximum; it requires having contributed at or above the year's maximum pensionable earnings for essentially your whole working life.
+
+## This is separate from what comes off a paycheque
+
+CPP retirement income is a monthly deposit, not payroll income — it does not touch anyone's employer deductions, and it's reported on its own T4A(P) slip rather than a T4. It is a completely different number from the 2027 **contribution** side — the rate cut and earnings ceiling that change what comes off a *working* person's paycheque, covered separately in [CPP's 2027 ceiling confirmed](/blog/cpp-2027-ceiling-confirmed) and [the CPP contribution rate cut for 2027](/blog/cpp-contribution-rate-cut-2027). OAS, paid alongside CPP on the same date, has its own confirmed 2027 increase too — see [OAS Rises 0.4% for January 2027](/blog/oas-increase-january-2027).
+
+### When it arrives
+
+January 27, 2027 is the first of twelve scheduled 2027 CPP payment dates, per the Government of Canada's benefits payment calendar — deposited the same day as OAS. Direct deposit typically lands that day; mailed cheques can take 5 to 10 business days longer.
+
+### If you're still working alongside CPP
+
+CPP income is taxed together with any employment income on the same return. To see what a paycheque nets out to, after tax, CPP contributions, and EI, under today's confirmed 2026 rules, use the free [CanPay Insights salary calculator](/salary-after-tax-canada) or the dedicated [CPP & EI calculator](/cpp-ei-calculator).
+
+## Sources & disclaimer
+
+The confirmed 2027 CPP indexation rate (+2.7%), the 2027 maximum benefit amounts (retirement pension $1,578.42, disability pension $1,810.76, survivor's pension 65+ $947.05, combined survivor/retirement $1,610.10, death benefit $2,500.00, post-retirement disability benefit $626.94, children's benefits $316.12/$158.06), and the January 27, 2027 CPP contribution figures are from the Government of Canada's ["Maximum Benefit Amounts and Related Figures" statistics page for January to March 2027](https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2027-quarterly-january-march.html). That page carries a "Page details" date of December 29, 2026. The 2026 comparison figures (retirement pension $1,507.65, disability pension $1,741.20, survivor's pension 65+ $904.59, combined survivor/retirement $1,531.56, post-retirement disability benefit $610.46, children's benefits $307.81/$153.91, and the confirmed +2.0% 2026 indexation rate) are from the equivalent [January to March 2026 statistics page](https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2026-quarterly-january-march.html). The 2025 maximum retirement pension ($1,433.00) and confirmed +2.6% 2025 indexation rate are from the equivalent [January to March 2025 statistics page](https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2025-quarterly-january-march.html). The average new retirement pension at 65 ($871.84, October 2026 cohort) is from Canada.ca's [Canada Pension Plan: Pensions and benefits monthly amounts](https://www.canada.ca/en/services/benefits/publicpensions/cpp/payment-amounts.html) page, also page-dated December 29, 2026. The January 27, 2027 payment date is from the [Government of Canada benefits payment calendar](https://www.canada.ca/en/services/benefits/calendar.html). All implied-indexation and percentage-change figures (what each year's rate alone would produce, and the gap versus the actual confirmed maximum) are CanPay Insights' own arithmetic applied to the confirmed government figures above; they are not themselves published by the government. This is general information, not financial or tax advice.
+`,
+  },
 ];
