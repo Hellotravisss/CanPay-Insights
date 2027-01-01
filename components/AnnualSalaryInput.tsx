@@ -53,6 +53,9 @@ function EquityPayoff({ inputs }: { inputs: AnnualSalaryInputs }) {
 }
 
 const AnnualSalaryInput: React.FC<Props> = ({ inputs, setInputs }) => {
+  // The switch, not the amount, opens the block: clearing the field to type another number must not close it.
+  const [equityOn, setEquityOn] = useState(false);
+  const equityOpen = equityOn || (inputs.equityVestingAnnual ?? 0) > 0;
   const { t, lang } = useT();
   const [showAdditional, setShowAdditional] = useState(false);
   const [showDeductions, setShowDeductions] = useState(false);
@@ -236,14 +239,14 @@ const AnnualSalaryInput: React.FC<Props> = ({ inputs, setInputs }) => {
             <input
               type="checkbox"
               className="sr-only peer"
-              checked={!!(inputs.equityVestingAnnual && inputs.equityVestingAnnual > 0)}
-              onChange={(e) => setInputs({ ...inputs, equityVestingAnnual: e.target.checked ? (inputs.equityVestingAnnual || 20000) : 0 })}
+              checked={equityOpen}
+              onChange={(e) => { setEquityOn(e.target.checked); setInputs({ ...inputs, equityVestingAnnual: e.target.checked ? (inputs.equityVestingAnnual || 20000) : 0 }); }}
             />
             <div className="w-11 h-6 bg-pearl-shade peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-ink-5 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
           </label>
         </div>
 
-        {!!(inputs.equityVestingAnnual && inputs.equityVestingAnnual > 0) && (
+        {equityOpen && (
           <div className="bg-red-50/50 p-4 rounded-xl border border-red-100/70 animate-fadeIn space-y-3">
             <div>
               <label className="block text-xs font-bold text-ink-3 mb-1.5">{t('annual.equityLabel')}</label>
