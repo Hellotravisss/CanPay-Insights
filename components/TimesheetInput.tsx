@@ -276,7 +276,7 @@ const TimesheetInput: React.FC<Props> = ({ inputs, setInputs }) => {
           {/* Province */}
           <div>
             <label className="block text-sm font-semibold text-ink-2 mb-2">{t('common.province')}</label>
-            <select
+            <select aria-label={t('common.province')}
               value={inputs.province}
               onChange={(e) => setInputs({ ...inputs, province: e.target.value })}
               className="w-full px-4 py-2 border border-ink-5 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 bg-white text-ink"
@@ -308,7 +308,7 @@ const TimesheetInput: React.FC<Props> = ({ inputs, setInputs }) => {
           {/* Pay Frequency */}
           <div className="col-span-2">
             <label className="block text-sm font-semibold text-ink-2 mb-2">{t('ts.payFrequency')}</label>
-            <select
+            <select aria-label={t('ts.payFrequency')}
               value={inputs.payFrequency}
               onChange={(e) => setInputs({ ...inputs, payFrequency: e.target.value as PayFrequency })}
               className="w-full px-4 py-2 border border-ink-5 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 bg-white text-ink"
@@ -329,6 +329,7 @@ const TimesheetInput: React.FC<Props> = ({ inputs, setInputs }) => {
                 <input
                   type="checkbox"
                   className="sr-only peer"
+              aria-label={t('annual.rrsp')}
                   checked={!!(inputs.rrspType === 'percent' ? (inputs.rrspPercentage && inputs.rrspPercentage > 0) : (inputs.rrspContributionPerPeriod && inputs.rrspContributionPerPeriod > 0))}
                   onChange={(e) => setInputs({
                     ...inputs,
@@ -416,7 +417,7 @@ const TimesheetInput: React.FC<Props> = ({ inputs, setInputs }) => {
                       </div>
                       <div>
                         <label className="block text-xs font-bold text-red-800 mb-1.5 ml-1">{t('annual.employerMatch')}</label>
-                        <select
+                        <select aria-label={t('annual.employerMatch')}
                           className="w-full py-2 pl-2 pr-7 bg-white text-ink border border-red-200 rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none text-xs sm:text-sm font-semibold truncate"
                           value={(inputs as any).rrspMatchPolicy || 'equal'}
                           onChange={(e) => {

@@ -50,6 +50,37 @@ for (const [s, e, want] of [['22:00', '06:00', 80], ['18:00', '02:00', 40], ['00
   expect(`premium hours, shift ${s}–${e}`, shift(s, e).shiftPremiumHours, want);
 }
 
+// 2b. Premium at 1.5x during overtime (employer's rule, off by default). Hours that
+// fall in overtime are the end of the shift, worked out by hand for each case.
+type Prem = [province: string, startTime: string, endTime: string, days: number, brk: number, window: [string, string]];
+const prem = ([province, startTime, endTime, days, brk, window]: Prem, overtimeAt15?: boolean) => calculateSalary({
+  province, hourlyWage: 29,
+  shift: { startTime, endTime, unpaidBreakMinutes: brk, daysActive: Array.from({ length: 7 }, (_, i) => i < days) },
+  premium: { enabled: true, ratePerHour: 5, startTime: window[0], endTime: window[1], ...(overtimeAt15 === undefined ? {} : { overtimeAt15 }) },
+} as never);
+const dayBC: Prem = ['British Columbia', '06:00', '18:00', 5, 0, ['16:00', '06:00']];
+expect('premium option absent, BC 06-18, year', prem(dayBC).grossPayAnnual, 108160);
+expect('premium option off, BC 06-18, year', prem(dayBC, false).grossPayAnnual, 108160);
+expect('premium option on, BC 06-18, year', prem(dayBC, true).grossPayAnnual, 109460);
+// per week: premium hours, and how many of them are overtime hours
+const premCases: [string, Prem, number, number][] = [
+  ['BC night 18-06 past midnight, 4 days', ['British Columbia', '18:00', '06:00', 4, 0, ['22:00', '06:00']], 32, 16],
+  ['BC 20-06, premium only 20-02, 3 days', ['British Columbia', '20:00', '06:00', 3, 0, ['20:00', '02:00']], 18, 0],
+  ['BC 14 h with double time, 2 days', ['British Columbia', '08:00', '22:00', 2, 0, ['18:00', '23:00']], 8, 8],
+  ['BC 30 min break, 06-16:30, 5 days', ['British Columbia', '06:00', '16:30', 5, 30, ['16:00', '20:00']], 2.5, 2.5],
+  ['BC six 8 h days, over 40 in the week', ['British Columbia', '14:00', '22:00', 6, 0, ['18:00', '06:00']], 24, 4],
+  ['ON six 8 h days, over 44 in the week', ['Ontario', '14:00', '22:00', 6, 0, ['20:00', '06:00']], 12, 2],
+  ['ON five 8 h days, no overtime', ['Ontario', '14:00', '22:00', 5, 0, ['14:00', '22:00']], 40, 0],
+];
+for (const [label, args, premiumHours, inOvertime] of premCases) {
+  const on = prem(args, true), off = prem(args, false);
+  const e = on.earnings!;
+  expect(`${label}: premium hours`, on.shiftPremiumHours, premiumHours * 2);
+  expect(`${label}: premium pay off`, off.earnings!.shiftPremium!, premiumHours * 2 * 5);
+  expect(`${label}: premium pay on`, e.shiftPremium!, (premiumHours + inOvertime * 0.5) * 2 * 5);
+  expect(`${label}: rows add up to gross`, e.regular! + e.overtime15! + e.overtime20! + e.shiftPremium!, on.grossPayBiWeekly);
+}
+
 // 3. One-time bonus in hourly mode = the CRA bonus method, not × 26
 const hourly = (bonus: number, province: string) => calculateSalary({
   province, hourlyWage: 25,
@@ -68,6 +99,25 @@ for (const p of Object.values(Province) as string[]) {
   expect(`${p} bonus: gross − deductions = net`, b1.grossPayBiWeekly - ded, b1.netPayBiWeekly);
   expect(`${p} bonus: annual tax is the year's, not the period's × 26`,
     (b1.annual?.federalTax ?? 0) + (b1.annual?.provincialTax ?? 0), b1.grossPayAnnual - b1.netPayAnnual - (b1.annual?.cpp ?? 0) - (b1.annual?.ei ?? 0) - (b1.annual?.rrsp ?? 0), 0.5);
+}
+
+// 3b. The same bonus in annual-salary mode, at every pay frequency, with a
+// percentage RRSP and with RSUs. Until 2027-01 it was multiplied by the number of pays.
+const extra = (bonus: number) => ({ statHolidayPay: 0, sickPay: 0, bonus, otherIncome: 0, taxableBenefits: 0 });
+const rowSum = (r: { earnings?: object }) => Object.values(r.earnings ?? {}).reduce((s: number, v) => s + (Number(v) || 0), 0);
+for (const p of Object.values(Province) as string[]) {
+  for (const payFrequency of Object.values(PayFrequency)) for (const more of [{}, { rrspType: 'percent', rrspPercentage: 5 }, { equityVestingAnnual: 20000 }]) {
+    const run = (bonus: number, over = {}) => calculateFromAnnualSalary({ province: p, annualSalary: 88000, payFrequency, ...more, additionalIncome: extra(bonus), ...over } as AnnualSalaryInputs);
+    const tag = `${p} ${payFrequency} ${Object.keys(more)[0] ?? 'plain'} annual-mode bonus`;
+    const c0 = run(0), c1 = run(1000), cash = { equityVestingAnnual: 0 };
+    expect(`${tag}: annual gross`, c1.grossPayAnnual, c0.grossPayAnnual + 1000);
+    expect(`${tag}: the year equals a salary $1,000 higher`, c1.netPayAnnual, run(0, { annualSalary: 89000 }).netPayAnnual, 0.02);
+    expect(`${tag}: this cheque`, c1.netPayBiWeekly - c0.netPayBiWeekly, run(0, { annualSalary: 89000, ...cash }).netPayAnnual - run(0, cash).netPayAnnual, 0.02);
+    expect(`${tag}: gross − deductions = net`, c1.grossPayBiWeekly - c1.federalTax - c1.provincialTax - c1.cppDeduction - c1.eiDeduction - (c1.rrspDeduction ?? 0), c1.netPayBiWeekly);
+    expect(`${tag}: per-period fields agree`, c1.netPayPerPeriod ?? -1, c1.netPayBiWeekly, 0);
+    expect(`${tag}: earnings rows add up`, rowSum(c1), c1.grossPayBiWeekly);
+  }
+  expect(`${p} hourly bonus: earnings rows add up`, rowSum(hourly(1000, p)), hourly(1000, p).grossPayBiWeekly);
 }
 
 // 4. Non-cash taxable benefits: pensionable, NOT insurable (CRA T4130)
@@ -247,4 +297,4 @@ if (failures.length) {
   console.log(`\nENGINE CASES AUDIT FAIL (${tz}) — ${failures.length} of ${checks}.`);
   process.exit(1);
 }
-console.log(`ENGINE CASES AUDIT PASS (${tz}) — ${checks} checks: timesheet weeks, night premium, one-time pay, non-cash benefits, daily pay, employer match, tips, breakdown rows, under 18, province keys, RSUs.`);
+console.log(`ENGINE CASES AUDIT PASS (${tz}) — ${checks} checks: timesheet weeks, night premium, one-time pay (hourly and annual), non-cash benefits, daily pay, employer match, tips, breakdown rows, under 18, province keys, RSUs.`);

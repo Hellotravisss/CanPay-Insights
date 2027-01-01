@@ -70,6 +70,8 @@ export interface ShiftDetails {
 export interface ShiftPremium {
   enabled: boolean;
   ratePerHour: number;
+  /** Pay the premium at 1.5× during overtime hours (an employer's rule, off by default). */
+  overtimeAt15?: boolean;
   startTime: string;
   endTime: string;
 }
@@ -77,7 +79,7 @@ export interface ShiftPremium {
 export interface AdditionalIncome {
   statHolidayPay: number;      // per period
   sickPay: number;             // per period
-  bonus: number;               // per period (one-time or recurring)
+  bonus: number;               // one-time, paid on this cheque (never annualized)
   otherIncome: number;         // per period (tips, commissions, etc.)
   taxableBenefits?: number;    // non-cash taxable benefits (e.g. group life insurance)
 }
@@ -224,6 +226,16 @@ export interface TimesheetInputs {
 }
 
 export interface CalculationResult {
+  /** One regular cheque, for the cheque-by-cheque view. Excludes one-time amounts and RSUs. */
+  chequeBasis?: {
+    periods: number; gross: number;
+    /** Earnings per cheque that CPP/QPP, EI and QPIP are charged on. */
+    pensionable: number; insurable: number; qpipInsurable: number;
+    /** Income tax per cheque (the year's, spread evenly), and the tax on one more dollar of income. */
+    tax: number; taxSlope: number;
+    /** What is left before income tax, CPP/QPP, EI and QPIP. */
+    beforeTax: number;
+  };
   /**
    * This period's gross pay by source, for the breakdown table. Display only:
    * every figure the engine computes from is unchanged. Before 2026-10-26 the

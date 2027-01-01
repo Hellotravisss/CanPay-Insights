@@ -53,6 +53,9 @@ function EquityPayoff({ inputs }: { inputs: AnnualSalaryInputs }) {
 }
 
 const AnnualSalaryInput: React.FC<Props> = ({ inputs, setInputs }) => {
+  // The switch, not the amount, opens the block: clearing the field to type another number must not close it.
+  const [equityOn, setEquityOn] = useState(false);
+  const equityOpen = equityOn || (inputs.equityVestingAnnual ?? 0) > 0;
   const { t, lang } = useT();
   const [showAdditional, setShowAdditional] = useState(false);
   const [showDeductions, setShowDeductions] = useState(false);
@@ -120,7 +123,7 @@ const AnnualSalaryInput: React.FC<Props> = ({ inputs, setInputs }) => {
         <label className="block text-sm font-bold text-ink-2 mb-2">
           {t('common.province')} <span className="text-red-600">*</span>
         </label>
-        <select
+        <select aria-label={t('common.province')}
           value={inputs.province}
           onChange={(e) => setInputs({ ...inputs, province: e.target.value })}
           className="w-full px-4 py-3 border-2 border-line rounded-lg focus:border-red-500 focus:outline-none font-medium"
@@ -236,14 +239,15 @@ const AnnualSalaryInput: React.FC<Props> = ({ inputs, setInputs }) => {
             <input
               type="checkbox"
               className="sr-only peer"
-              checked={!!(inputs.equityVestingAnnual && inputs.equityVestingAnnual > 0)}
-              onChange={(e) => setInputs({ ...inputs, equityVestingAnnual: e.target.checked ? (inputs.equityVestingAnnual || 20000) : 0 })}
+              aria-label={t('annual.equity')}
+              checked={equityOpen}
+              onChange={(e) => { setEquityOn(e.target.checked); setInputs({ ...inputs, equityVestingAnnual: e.target.checked ? (inputs.equityVestingAnnual || 20000) : 0 }); }}
             />
             <div className="w-11 h-6 bg-pearl-shade peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-ink-5 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
           </label>
         </div>
 
-        {!!(inputs.equityVestingAnnual && inputs.equityVestingAnnual > 0) && (
+        {equityOpen && (
           <div className="bg-red-50/50 p-4 rounded-xl border border-red-100/70 animate-fadeIn space-y-3">
             <div>
               <label className="block text-xs font-bold text-ink-3 mb-1.5">{t('annual.equityLabel')}</label>
@@ -278,6 +282,7 @@ const AnnualSalaryInput: React.FC<Props> = ({ inputs, setInputs }) => {
             <input
               type="checkbox"
               className="sr-only peer"
+              aria-label={t('annual.rrsp')}
               checked={!!(inputs.rrspType === 'percent' ? (inputs.rrspPercentage && inputs.rrspPercentage > 0) : (inputs.rrspContributionPerPeriod && inputs.rrspContributionPerPeriod > 0))}
               onChange={(e) => setInputs({
                 ...inputs,
@@ -365,7 +370,7 @@ const AnnualSalaryInput: React.FC<Props> = ({ inputs, setInputs }) => {
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-red-800 mb-1.5 ml-1">{t('annual.employerMatch')}</label>
-                    <select
+                    <select aria-label={t('annual.employerMatch')}
                       className="w-full py-2 pl-2 pr-7 bg-white text-ink border border-red-200 rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none text-xs sm:text-sm font-semibold truncate"
                       value={(inputs as any).rrspMatchPolicy || 'equal'}
                       onChange={(e) => {

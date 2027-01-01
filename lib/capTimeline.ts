@@ -54,6 +54,15 @@ export type CapTimeline = {
 
 const cents = (v: number) => Math.round(v * 100) / 100;
 
+/** What the pay stubs so far show. */
+export type YearToDate = { cheques: number; cpp: number; cpp2: number; ei: number; qpip: number };
+export type SimulateOptions = {
+  /** Per-pay earnings each deduction is charged on, when they differ from gross pay. */
+  pensionable?: number; insurable?: number; qpipInsurable?: number;
+  /** Start after these cheques, with this much already deducted. Arrays then begin at cheque `cheques + 1`. */
+  ytd?: YearToDate;
+};
+
 export type PaySimulation = {
   /** Gross pay per period. */
   pay: number;
@@ -69,8 +78,11 @@ export type PaySimulation = {
  * once cumulative pensionable earnings pass the first ceiling. Shared by the
  * year-end card and the employer payroll calculator.
  */
-export function simulatePays(annualGross: number, periodsPerYear: number, isQuebec: boolean): PaySimulation {
+export function simulatePays(annualGross: number, periodsPerYear: number, isQuebec: boolean, opts: SimulateOptions = {}): PaySimulation {
   const P = annualGross / periodsPerYear;
+  // The three bases are the same pay for most people. Taxable benefits are pensionable
+  // and not insurable, direct tips are neither, and under 18 nothing is pensionable.
+  const { pensionable: PP = P, insurable: IP = P, qpipInsurable: QP = P, ytd } = opts;
   const exemptionPerPay = CPP_EXEMPTION / periodsPerYear;
 
   const cpp1Rate = isQuebec ? QPP_RATE : CPP_RATE;
@@ -79,31 +91,37 @@ export function simulatePays(annualGross: number, periodsPerYear: number, isQueb
   const eiMax = isQuebec ? QC_EI_MAX_CONTRIBUTION : EI_MAX_CONTRIBUTION;
   const qpipMax = QPIP_RATE * QPIP_MAX_INSURABLE_EARNINGS;
 
-  let cpp1 = 0, cpp2 = 0, ei = 0, qpip = 0, pensionable = 0;
+  const first = Math.min(periodsPerYear, Math.max(0, Math.floor(ytd?.cheques ?? 0))) + 1;
+  let cpp1 = Math.min(cpp1Max, ytd?.cpp ?? 0), cpp2 = Math.min(CPP2_MAX_CONTRIBUTION, ytd?.cpp2 ?? 0);
+  let ei = Math.min(eiMax, ytd?.ei ?? 0), qpip = Math.min(qpipMax, ytd?.qpip ?? 0);
+  // Earnings so far, read back from the contributions: CPP2 starts when they pass the first ceiling.
+  let pensionable = !ytd ? 0
+    : cpp1 >= cpp1Max - 0.005 || cpp2 > 0 ? CPP_MAX_PENSIONABLE_EARNINGS + cpp2 / CPP2_RATE
+    : Math.min(CPP_MAX_PENSIONABLE_EARNINGS, cpp1 / cpp1Rate + (first - 1) * exemptionPerPay);
   const out: PaySimulation = { pay: P, cpp: [0], cpp2: [0], ei: [0], qpip: [0], capped: [] };
   const caps = (sofar: number, add: number, max: number) => sofar < max && add > 0 && sofar + add >= max - 0.005;
 
-  for (let i = 1; i <= periodsPerYear; i++) {
+  for (let i = first; i <= periodsPerYear; i++) {
     // CPP/QPP tier 1: rate on pay above the prorated exemption, until the cap.
-    const c1 = Math.min(Math.max(0, P - exemptionPerPay) * cpp1Rate, cpp1Max - cpp1);
+    const c1 = Math.min(Math.max(0, PP - exemptionPerPay) * cpp1Rate, cpp1Max - cpp1);
     if (caps(cpp1, c1, cpp1Max)) out.capped.push({ kind: 'cpp', period: i });
     cpp1 += c1;
 
     // CPP2/QPP2: only on cumulative earnings above the first ceiling, to its own cap.
-    const aboveYmpeThisPay = Math.max(0, pensionable + P - Math.max(pensionable, CPP_MAX_PENSIONABLE_EARNINGS));
+    const aboveYmpeThisPay = Math.max(0, pensionable + PP - Math.max(pensionable, CPP_MAX_PENSIONABLE_EARNINGS));
     const c2 = Math.min(aboveYmpeThisPay * CPP2_RATE, CPP2_MAX_CONTRIBUTION - cpp2);
     if (caps(cpp2, c2, CPP2_MAX_CONTRIBUTION)) out.capped.push({ kind: 'cpp2', period: i });
     cpp2 += c2;
-    pensionable += P;
+    pensionable += PP;
 
     // EI: flat rate on every dollar, until the cap.
-    const e = Math.min(P * eiRate, eiMax - ei);
+    const e = Math.min(IP * eiRate, eiMax - ei);
     if (caps(ei, e, eiMax)) out.capped.push({ kind: 'ei', period: i });
     ei += e;
 
     let q = 0;
     if (isQuebec) {
-      q = Math.min(P * QPIP_RATE, qpipMax - qpip);
+      q = Math.min(QP * QPIP_RATE, qpipMax - qpip);
       if (caps(qpip, q, qpipMax)) out.capped.push({ kind: 'qpip', period: i });
       qpip += q;
     }
@@ -112,8 +130,8 @@ export function simulatePays(annualGross: number, periodsPerYear: number, isQueb
   return out;
 }
 
-export function buildCapTimeline(annualGross: number, periodsPerYear: number, isQuebec: boolean): CapTimeline | null {
-  const sim = simulatePays(annualGross, periodsPerYear, isQuebec);
+export function buildCapTimeline(annualGross: number, periodsPerYear: number, isQuebec: boolean, opts: Omit<SimulateOptions, 'ytd'> = {}): CapTimeline | null {
+  const sim = simulatePays(annualGross, periodsPerYear, isQuebec, opts);
   const capped = sim.capped;
   const D: number[] = [0];
   for (let i = 1; i <= periodsPerYear; i++) D.push(sim.cpp[i] + sim.cpp2[i] + sim.ei[i] + sim.qpip[i]);

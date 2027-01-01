@@ -637,7 +637,8 @@ const App: React.FC = () => {
                     cheques jump depends on vest dates this calculator does not know. */}
                 {!(results.equityAnnual && results.equityAnnual > 0) && (
                   <CapTimeline
-                    annualIncome={results.grossPayAnnual}
+                    basis={results.chequeBasis}
+                    hasOneOff={(results.earnings?.additional ?? 0) > 0}
                     province={currentProvince}
                     lang={lang}
                   />

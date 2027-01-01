@@ -263,11 +263,11 @@ const GeminiAdvisor: React.FC<Props> = ({ results, inputs, onReportOpen }) => {
   const annualEmployerMatchActual = useMemo(() => {
     const inp = inputs as any;
     if (inp.rrspType === 'percent' && inp.rrspEmployerMatch && inp.rrspEmployerMatch > 0) {
-      const grossPay = results.grossPayPerPeriod || results.grossPayBiWeekly || 0;
-      return (grossPay * (inp.rrspEmployerMatch / 100)) * periodsPerYear;
+      // The year's gross, not this cheque × 26: a bonus on this cheque is paid once.
+      return results.grossPayAnnual * (inp.rrspEmployerMatch / 100);
     }
     return 0;
-  }, [inputs, results.grossPayPerPeriod, results.grossPayBiWeekly, periodsPerYear]);
+  }, [inputs, results.grossPayAnnual]);
 
   // Local tax optimization calculations
   const taxOptimization = useMemo(() => {
@@ -1366,13 +1366,12 @@ const generateTaxPrompt = (
     (inputs as any).payFrequency === 'semi-monthly' ? 24 :
     (inputs as any).payFrequency === 'weekly' ? 52 : 26
   ) : 26;
-  const annualRRSPActual = (results.rrspDeduction || 0) * periods;
+  const annualRRSPActual = results.annual?.rrsp ?? (results.rrspDeduction || 0) * periods;
   const isPercent = (inputs as any).rrspType === 'percent';
   const rrspPercentage = (inputs as any).rrspPercentage || 0;
   const rrspEmployerMatch = (inputs as any).rrspEmployerMatch || 0;
-  const grossPay = results.grossPayPerPeriod || results.grossPayBiWeekly || 0;
   const annualEmployerMatchActual = isPercent && rrspEmployerMatch > 0 
-    ? (grossPay * (rrspEmployerMatch / 100)) * periods 
+    ? results.grossPayAnnual * (rrspEmployerMatch / 100) 
     : 0;
 
   const remainingRRSPOptimum = Math.max(0, rrsp.recommendedAmount - annualRRSPActual);
