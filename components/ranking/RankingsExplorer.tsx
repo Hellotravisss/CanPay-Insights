@@ -9,7 +9,7 @@ import RankInputs from './RankInputs';
 import { useMyRank } from './useMyRank';
 import { bracketIncome } from '../../lib/brackets';
 import type { NationalIncome } from '../../lib/incomePlace';
-import { standingText } from '../../lib/payCalendar';
+import { areaLabel, standingText } from '../../lib/payCalendar';
 import { geoPlace } from '../../lib/geoPlace';
 import {
   BRACKETS, CALCULATOR_SLUG, DEFAULT_BRACKET, PROVINCES,
@@ -244,12 +244,12 @@ export default function RankingsExplorer({
               </div>
               <p className="mt-2.5 border-t border-line pt-2.5 text-base leading-6 text-ink-2 [text-wrap:balance] md:mt-6 md:pt-5 md:text-lg">
                 {my.rank.local
-                  ? <>In {my.rank.fsa}: <span className="font-semibold text-ink">{standingText(my.rank.local, 'en')}</span>.</>
+                  ? <>In {areaLabel(my.rank.local, 'en')}: <span className="font-semibold text-ink">{standingText(my.rank.local, 'en')}</span>.</>
                   : my.rank.fsa
-                    ? <>The CRA publishes no figures for {my.rank.fsa}.</>
-                    : <>Add your postal code to see your rank in your area.</>}
+                    ? <>We do not know the postal area {my.rank.fsa}.</>
+                    : my.looking ? <>Finding your area.</> : <>Add your postal code to see your rank in your area.</>}
               </p>
-              <p className="mt-2 text-xs leading-5 text-mute">CRA returns for {my.rank.year}, everyone who filed. Pay has gone up since, so you probably rank lower today.</p>
+              <p className="mt-2 text-xs leading-5 text-mute">CRA returns for {my.rank.year}, the newest published. Everyone who filed counts, part-time and retired included.</p>
             </div>
           ) : shown && (
             <div aria-live="polite" aria-atomic="true">
