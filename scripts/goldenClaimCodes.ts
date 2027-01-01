@@ -4,11 +4,11 @@
  * audit:engine checks claim code 1 (basic personal amount only). Anyone whose
  * TD1 claims more — the spouse amount above all — is withheld under codes
  * 2–10, which CRA computes at the midpoint of each code's total-claim range
- * (tests/golden/t4032-2026-claimcodes.json, built by buildClaimCodeFixture.py).
+ * (tests/golden/t4032-<year>-claimcodes.json, built by buildClaimCodeFixture.py).
  * The engine is given that total claim and must land within $0.10 of CRA.
  *
- * Provincial columns are skipped for BC, NL and PE: they changed rates on
- * July 1, so their January table is not the annual answer (audit:engine
+ * Provincial columns are skipped for jurisdictions with a July edition (BC, NL
+ * and PE in 2026; none so far in 2027): they changed rates on July 1, so their January table is not the annual answer (audit:engine
  * handles that with the Jan/Jul mean for code 1). Quebec's provincial tax is
  * Revenu Québec's and not in T4032. Their federal columns are all checked.
  */
@@ -20,7 +20,8 @@ import { TAX_YEAR } from '../constants';
 const fx = JSON.parse(readFileSync(`tests/golden/t4032-${TAX_YEAR}-claimcodes.json`, 'utf8'));
 const P: Record<string, string> = { AB: Province.AB, BC: Province.BC, MB: Province.MB, NB: Province.NB, NL: Province.NL, NS: Province.NS,
   NT: Province.NT, NU: Province.NU, ON: Province.ON, PE: Province.PE, QC: Province.QC, SK: Province.SK, YT: Province.YT };
-const MIDYEAR = new Set(['BC', 'NL', 'PE']);
+// Jurisdictions with a July edition: the January table is not the annual answer.
+const MIDYEAR = new Set(Object.keys(JSON.parse(readFileSync(`tests/golden/t4032-${TAX_YEAR}.json`, 'utf8')).editions.july ?? {}));
 const TOLERANCE = 0.1;
 const mid = (r: number[]) => (r[0] + r[1]) / 2;
 
@@ -55,18 +56,18 @@ console.log(failures
 if (failures) process.exit(1);
 
 // ── TD1 spouse amounts ─────────────────────────────────────────────────────
-// Re-typed independently from the 2026 TD1 forms (not read from constants.ts),
+// Re-typed independently from the 2027 TD1 forms (not read from constants.ts),
 // so a typo in either place fails here. Checked through the tax itself: the
 // spouse amount lowers tax by exactly lowest-rate × amount while tax stays
 // above zero and income is below the federal BPA phase-out.
 const TD1: Record<string, { max: number; zeroAt: number } | 'bpa'> = {
-  AB: 'bpa', BC: { max: 11317, zeroAt: 12449 }, MB: { max: 9134, zeroAt: 9134 }, NB: { max: 10709, zeroAt: 11781 },
-  NL: { max: 9142, zeroAt: 10057 }, NS: { max: 11932, zeroAt: 12820 }, NT: 'bpa', NU: 'bpa',
-  ON: { max: 11029, zeroAt: 12132 }, PE: { max: 12740, zeroAt: 14014 }, QC: { max: 18952, zeroAt: 18952 },
-  SK: { max: 20381, zeroAt: 22419 }, YT: 'bpa',
+  AB: 'bpa', BC: { max: 11317, zeroAt: 12449 }, MB: { max: 9134, zeroAt: 9134 }, NB: { max: 10988, zeroAt: 12087 },
+  NL: { max: 9444, zeroAt: 10389 }, NS: { max: 12350, zeroAt: 13269 }, NT: 'bpa', NU: 'bpa',
+  ON: { max: 11261, zeroAt: 12387 }, PE: { max: 12740, zeroAt: 14014 }, QC: { max: 19549, zeroAt: 19549 },
+  SK: { max: 21411, zeroAt: 23552 }, YT: 'bpa',
 };
-const BPA: Record<string, number> = { AB: 22769, NT: 18198, NU: 19659, YT: 16452 };
-const FED_BPA = 16452;
+const BPA: Record<string, number> = { AB: 23225, NT: 18672, NU: 20170, YT: 16879 };
+const FED_BPA = 16879;
 const FED_RATE = 0.14;
 let spouseBad = 0, spouseN = 0;
 const { PROVINCIAL_DATA } = await import('../constants');
@@ -96,5 +97,5 @@ for (const code of Object.keys(TD1)) {
 failures += spouseBad;
 console.log(spouseBad
   ? `SPOUSE AMOUNT FAIL — ${spouseBad} of ${spouseN}:\n  ` + lines.filter((l) => l.startsWith('spouse')).slice(0, 12).join('\n  ')
-  : `SPOUSE AMOUNT PASS — ${spouseN} checks: federal and provincial spouse amounts match the 2026 TD1 forms for 13 jurisdictions`);
+  : `SPOUSE AMOUNT PASS — ${spouseN} checks: federal and provincial spouse amounts match the ${TAX_YEAR} TD1 forms for 13 jurisdictions`);
 if (spouseBad) process.exit(1);

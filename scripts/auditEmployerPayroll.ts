@@ -3,12 +3,12 @@
  * with the CRA and with the engine.
  *
  *   1. First pay of the year, bi-weekly: employee CPP and EI equal the CRA's
- *      own CPP and EI tables (tests/golden/t4032-2026.json, every row), and
+ *      own CPP and EI tables (tests/golden/t4032-<year>.json, every row), and
  *      Quebec EI equals the CRA's Quebec EI table.
  *   2. Whole year, every frequency, Ontario and Quebec, $15,000–$300,000:
  *      employee CPP+CPP2(+QPIP) and EI add up to the engine's annual figures.
  *   3. Employer side: CPP/CPP2 matched dollar for dollar, EI × 1.4, QPIP at
- *      0.602% to $620.06; remittances add up to every line withheld or owed.
+ *      0.602% to its annual maximum; remittances add up to every line withheld or owed.
  */
 import { readFileSync } from 'node:fs';
 import { employerPayroll, PERIODS } from '../lib/employerPayroll';
@@ -17,7 +17,7 @@ import { PayFrequency, Province, type AnnualSalaryInputs } from '../types';
 import * as C from '../constants';
 
 type Row = [number, number, number];
-const fx = JSON.parse(readFileSync('tests/golden/t4032-2026.json', 'utf8')) as { contributions: { cpp: Row[]; ei: Row[]; ei_qc: Row[] } };
+const fx = JSON.parse(readFileSync(`tests/golden/t4032-${C.TAX_YEAR}.json`, 'utf8')) as { contributions: { cpp: Row[]; ei: Row[]; ei_qc: Row[] } };
 const fails: string[] = [];
 let checks = 0;
 const near = (a: number, b: number, tol: number) => Math.abs(a - b) <= tol;

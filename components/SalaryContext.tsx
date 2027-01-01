@@ -133,7 +133,7 @@ export default function SalaryContext({
       <p className="mt-3 text-xs leading-5 text-mute">
         Wage figures: Statistics Canada, Table 14-10-0064-01, median hourly wage of full-time
         employees, {WAGE_DATA_YEAR}. Take-home figures on this page are computed with the CanPay
-        Insights 2026 tax engine.
+        Insights 2027 tax engine.
       </p>
     </section>
   );

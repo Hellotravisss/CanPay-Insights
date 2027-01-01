@@ -54,15 +54,15 @@ export type LandingPage = {
 const coreLandingPages: LandingPage[] = [
   {
     slug: 'gross-to-net-salary-calculator',
-    title: 'Gross to Net Salary Calculator Canada 2026',
+    title: 'Gross to Net Salary Calculator Canada 2027',
     description:
-      'Turn a gross salary into net pay for any province in 2026. On $80,000 in Ontario, net pay is about $60,303 after federal tax, Ontario tax, CPP/CPP2 and EI.',
+      'Turn a gross salary into net pay for any province in 2027. On $80,000 in Ontario, net pay is about $60,575 after federal tax, Ontario tax, CPP/CPP2 and EI.',
     h1: 'Gross to Net Salary Calculator',
     kicker: 'Gross pay in, net pay out',
     primaryKeyword: 'gross to net salary calculator Canada',
     intro:
-      'Gross is the salary your employer quotes; net is what reaches your account. On an $80,000 salary in Ontario in 2026, net pay is about $60,303 a year: $9,243 federal tax, $4,885 Ontario tax (including the Health Premium), $4,446 CPP/CPP2 and $1,123 EI come off first. Enter your salary and province below.',
-    examples: ['gross to net salary Canada', 'gross to net pay calculator Canada 2026', 'convert gross salary to net Canada'],
+      'Gross is the salary your employer quotes; net is what reaches your account. On an $80,000 salary in Ontario in 2027, net pay is about $60,575 a year: $9,092 federal tax, $4,831 Ontario tax (including the Health Premium), $4,341 CPP/CPP2 and $1,161 EI come off first. Enter your salary and province below.',
+    examples: ['gross to net salary Canada', 'gross to net pay calculator Canada 2027', 'convert gross salary to net Canada'],
     sections: [
       {
         heading: 'How gross becomes net',
@@ -70,13 +70,13 @@ const coreLandingPages: LandingPage[] = [
       },
       {
         heading: 'The same $80,000 in three provinces',
-        body: 'On $80,000 in 2026, net pay is about $61,157 in British Columbia, $60,698 in Alberta and $60,303 in Ontario. Federal tax, CPP and EI are the same in all three; the provincial tax is what changes.',
+        body: 'On $80,000 in 2027, net pay is about $61,370 in British Columbia, $60,970 in Alberta and $60,575 in Ontario. Federal tax, CPP and EI are the same in all three; the provincial tax is what changes.',
       },
     ],
     faq: [
       {
         question: 'What is $80,000 gross in net pay in Ontario?',
-        answer: 'About $60,303 a year in 2026, or $5,025 a month and $2,319 every two weeks, for a single person with the basic TD1 claim.',
+        answer: 'About $60,575 a year in 2027, or $5,048 a month and $2,330 every two weeks, for a single person with the basic TD1 claim.',
       },
       {
         question: 'Why is my net pay lower than this?',
@@ -86,15 +86,15 @@ const coreLandingPages: LandingPage[] = [
   },
   {
     slug: 'biweekly-paycheque-calculator',
-    title: 'Bi-Weekly Paycheque Calculator Canada 2026',
+    title: 'Bi-Weekly Paycheque Calculator Canada 2027',
     description:
-      'Net pay per bi-weekly cheque for any salary and province, 2026. On $80,000 in Ontario, each of the 26 cheques is about $2,319 after tax, CPP and EI.',
+      'Net pay per bi-weekly cheque for any salary and province, 2027. On $80,000 in Ontario, each of the 26 cheques is about $2,330 after tax, CPP and EI.',
     h1: 'Bi-Weekly Paycheque Calculator',
     kicker: '26 pay periods a year',
     primaryKeyword: 'biweekly paycheque calculator Canada',
     intro:
-      'Paid every two weeks? On an $80,000 salary in Ontario in 2026, each bi-weekly cheque is about $2,319 after tax, CPP and EI; in British Columbia it is about $2,352 and in Alberta about $2,335. Enter your salary, province and pay frequency below.',
-    examples: ['bi-weekly pay calculator Canada', 'biweekly paycheck calculator Ontario 2026', 'net pay every two weeks'],
+      'Paid every two weeks? On an $80,000 salary in Ontario in 2027, each bi-weekly cheque is about $2,330 after tax, CPP and EI; in British Columbia it is about $2,360 and in Alberta about $2,345. Enter your salary, province and pay frequency below.',
+    examples: ['bi-weekly pay calculator Canada', 'biweekly paycheck calculator Ontario 2027', 'net pay every two weeks'],
     sections: [
       {
         heading: 'How a bi-weekly cheque is worked out',
@@ -108,7 +108,7 @@ const coreLandingPages: LandingPage[] = [
     faq: [
       {
         question: 'How much is a bi-weekly cheque on $60,000 in Ontario?',
-        answer: 'About $1,821 after tax, CPP and EI in 2026, for a single person with the basic TD1 claim.',
+        answer: 'About $1,831 after tax, CPP and EI in 2027, for a single person with the basic TD1 claim.',
       },
       {
         question: 'Is bi-weekly the same as semi-monthly?',
@@ -118,19 +118,19 @@ const coreLandingPages: LandingPage[] = [
   },
   {
     slug: 'marginal-vs-average-tax-rate',
-    title: 'Marginal vs Average Tax Rate in Canada, 2026',
+    title: 'Marginal vs Average Tax Rate in Canada, 2027',
     description:
-      'Your marginal rate is what you lose on the next dollar; your average rate is your tax divided by your income. At $80,000 in Ontario they are 32.46% and 17.66%.',
+      'Your marginal rate is what you lose on the next dollar; your average rate is your tax divided by your income. At $80,000 in Ontario they are 32.46% and 17.40%.',
     h1: 'Marginal vs Average Tax Rate',
     kicker: 'Two rates, two different questions',
     primaryKeyword: 'marginal vs average tax rate Canada',
     intro:
-      'At an $80,000 salary in Ontario in 2026, your average income tax rate is 17.66% (federal and Ontario tax divided by your salary), but of the next $1,000 you earn, 32.46% goes to tax, CPP and EI. The average rate tells you what you pay; the marginal rate tells you what a raise is worth. A raise never lowers your take-home pay.',
-    examples: ['marginal tax rate Canada 2026', 'average tax rate vs marginal Canada', 'how much of a raise do I keep'],
+      'At an $80,000 salary in Ontario in 2027, your average income tax rate is 17.40% (federal and Ontario tax divided by your salary), but of the next $1,000 you earn, 32.46% goes to tax, CPP and EI. The average rate tells you what you pay; the marginal rate tells you what a raise is worth. A raise never lowers your take-home pay.',
+    examples: ['marginal tax rate Canada 2027', 'average tax rate vs marginal Canada', 'how much of a raise do I keep'],
     sections: [
       {
         heading: 'Average rate: what you pay overall',
-        body: 'Average rate = (federal tax + provincial tax) ÷ gross income. At $80,000 it is 17.66% in Ontario, 16.59% in British Columbia and 17.17% in Alberta.',
+        body: 'Average rate = (federal tax + provincial tax) ÷ gross income. At $80,000 it is 17.40% in Ontario, 16.41% in British Columbia and 16.91% in Alberta.',
       },
       {
         heading: 'Marginal rate: what the next dollar costs',
@@ -151,15 +151,15 @@ const coreLandingPages: LandingPage[] = [
   },
   {
     slug: 'rrsp-tax-savings',
-    title: 'RRSP Tax Savings 2026: What a Contribution Saves, by Province',
+    title: 'RRSP Tax Savings 2027: What a Contribution Saves, by Province',
     description:
-      `A $5,000 RRSP contribution on $80,000 saves ${rrsp80('bc')} of income tax in BC, ${rrsp80('ontario')} in Ontario and ${rrsp80('alberta')} in Alberta in 2026. Table by salary and province, from the same engine as our calculator.`,
+      `A $5,000 RRSP contribution on $80,000 saves ${rrsp80('bc')} of income tax in BC, ${rrsp80('ontario')} in Ontario and ${rrsp80('alberta')} in Alberta in 2027. Table by salary and province, from the same engine as our calculator.`,
     h1: 'RRSP Tax Savings',
     kicker: 'What a contribution is worth',
     primaryKeyword: 'RRSP tax savings calculator',
     intro:
-      `On an $80,000 salary in 2026, a $5,000 RRSP contribution cuts your income tax by about ${rrsp80('bc')} in British Columbia, ${rrsp80('ontario')} in Ontario, ${rrsp80('alberta')} in Alberta and ${rrsp80('quebec')} in Quebec. The saving is the contribution times the tax rate on your top dollars, so it grows with your income. Enter your salary and an RRSP amount in the full calculator for your own figure.`,
-    examples: ['RRSP contribution tax savings calculator', 'how much tax do I save with RRSP', 'RRSP refund calculator 2026'],
+      `On an $80,000 salary in 2027, a $5,000 RRSP contribution cuts your income tax by about ${rrsp80('bc')} in British Columbia, ${rrsp80('ontario')} in Ontario, ${rrsp80('alberta')} in Alberta and ${rrsp80('quebec')} in Quebec. The saving is the contribution times the tax rate on your top dollars, so it grows with your income. Enter your salary and an RRSP amount in the full calculator for your own figure.`,
+    examples: ['RRSP contribution tax savings calculator', 'how much tax do I save with RRSP', 'RRSP refund calculator 2027'],
     sections: [
       {
         heading: 'Why the saving depends on your salary',
@@ -173,7 +173,7 @@ const coreLandingPages: LandingPage[] = [
     faq: [
       {
         question: 'How much tax do I save with an RRSP contribution?',
-        answer: `Roughly the contribution times your marginal income-tax rate. On $80,000 in 2026, $5,000 saves about ${rrsp80('bc')} in BC, ${rrsp80('ontario')} in Ontario and ${rrsp80('alberta')} in Alberta.`,
+        answer: `Roughly the contribution times your marginal income-tax rate. On $80,000 in 2027, $5,000 saves about ${rrsp80('bc')} in BC, ${rrsp80('ontario')} in Ontario and ${rrsp80('alberta')} in Alberta.`,
       },
       {
         question: 'Does an RRSP contribution lower CPP or EI?',
@@ -184,7 +184,7 @@ const coreLandingPages: LandingPage[] = [
   },
   {
     slug: 'is-overtime-taxed-more',
-    title: 'Is Overtime Taxed More in Canada? (2026)',
+    title: 'Is Overtime Taxed More in Canada? (2027)',
     description:
       'Overtime is taxed like any other pay. A cheque with overtime has more withheld because payroll treats each cheque as if you earned it all year; filing settles the difference.',
     h1: 'Is Overtime Taxed More in Canada?',
@@ -192,11 +192,11 @@ const coreLandingPages: LandingPage[] = [
     primaryKeyword: 'is overtime taxed more Canada',
     intro:
       'No. Overtime is ordinary employment income, taxed at the same rates as the rest of your pay. A cheque with a lot of overtime has more withheld because payroll treats each cheque as if you earned that amount every pay period, which can push it into a higher bracket for that cheque only. When you file, tax is worked out on your real income for the year, and anything over-withheld comes back as a refund.',
-    examples: ['overtime tax rate Canada', 'why is my overtime cheque taxed so much', 'overtime withholding Canada 2026'],
+    examples: ['overtime tax rate Canada', 'why is my overtime cheque taxed so much', 'overtime withholding Canada 2027'],
     sections: [
       {
         heading: 'An example',
-        body: 'At $30 an hour, 40 hours a week, a worker in Ontario earns $62,400 a year and keeps about $48,883 after tax, CPP and EI in 2026. A cheque with 20 hours of overtime at time and a half is withheld as though that cheque were normal, so it is taxed at the bracket that pace of earning would reach, even if the rest of the year is regular hours.',
+        body: 'At $30 an hour, 40 hours a week, a worker in Ontario earns $62,400 a year and keeps about $49,198 after tax, CPP and EI in 2027. A cheque with 20 hours of overtime at time and a half is withheld as though that cheque were normal, so it is taxed at the bracket that pace of earning would reach, even if the rest of the year is regular hours.',
       },
       {
         heading: 'When it evens out',
@@ -216,14 +216,14 @@ const coreLandingPages: LandingPage[] = [
   },
   {
     slug: 'salary-after-tax-canada',
-    title: 'Salary After Tax Canada 2026 - Take-Home Pay Calculator',
+    title: 'Salary After Tax Canada 2027 - Take-Home Pay Calculator',
     description:
-      'Estimate salary after tax in Canada for 2026. Calculate federal tax, provincial tax, CPP, EI, net pay, and paycheque amounts by province.',
-    h1: 'Salary After Tax Canada Calculator 2026',
+      'Estimate salary after tax in Canada for 2027. Calculate federal tax, provincial tax, CPP, EI, net pay, and paycheque amounts by province.',
+    h1: 'Salary After Tax Canada Calculator 2027',
     kicker: 'Annual salary to net pay',
     primaryKeyword: 'salary after tax Canada',
     intro:
-      'A $75,000 salary in Canada takes home about $56,926 a year in Ontario in 2026 (roughly $4,744 a month) — after about $8,259 federal tax, $4,446 provincial tax and Ontario Health Premium, $4,246 CPP/CPP2, and $1,123 EI. Your exact net pay depends on your province; choose yours and enter your gross salary below to compare annual, monthly, and bi-weekly take-home pay for 2026.',
+      'A $75,000 salary in Canada takes home about $57,227 a year in Ontario in 2027 (roughly $4,769 a month) — after about $8,109 federal tax, $4,391 provincial tax and Ontario Health Premium, $4,111 CPP/CPP2, and $1,161 EI. Your exact net pay depends on your province; choose yours and enter your gross salary below to compare annual, monthly, and bi-weekly take-home pay for 2027.',
     examples: ['$50,000 salary after tax in Canada', '$65,000 after tax in Ontario', '$85,000 salary take-home pay Canada'],
     sections: [
       {
@@ -246,7 +246,7 @@ const coreLandingPages: LandingPage[] = [
       {
         question: 'How do I calculate salary after tax in Canada?',
         answer:
-          'Start with gross salary, subtract federal income tax, provincial income tax, CPP contributions, EI premiums, and any workplace deductions. CanPay Insights estimates these deductions by province for 2026.',
+          'Start with gross salary, subtract federal income tax, provincial income tax, CPP contributions, EI premiums, and any workplace deductions. CanPay Insights estimates these deductions by province for 2027.',
       },
       {
         question: 'Is take-home pay the same in every province?',
@@ -312,14 +312,14 @@ const coreLandingPages: LandingPage[] = [
   },
   {
     slug: 'hourly-wage-calculator',
-    title: 'Hourly Wage Calculator Canada 2026 - Net Pay by Province',
+    title: 'Hourly Wage Calculator Canada 2027 - Net Pay by Province',
     description:
       'Calculate Canadian hourly wage take-home pay with shift hours, unpaid breaks, overtime, CPP, EI, taxes, and province-specific deductions.',
     h1: 'Hourly Wage Calculator Canada',
     kicker: 'Hourly pay to take-home pay',
     primaryKeyword: 'hourly wage calculator Canada',
     intro:
-      'At $25 an hour working full-time (about $52,000 a year), you take home roughly $41,641 a year in Ontario in 2026 — about $19.92 of every $25 hour after federal tax, provincial tax, CPP/CPP2, and EI. Enter your hourly wage, weekly schedule, unpaid breaks, overtime, and province below for an exact estimate — useful for part-time, hourly, student, restaurant, and retail workers.',
+      'At $25 an hour working full-time (about $52,000 a year), you take home roughly $41,795 a year in Ontario in 2027 — about $20.09 of every $25 hour after federal tax, provincial tax, CPP/CPP2, and EI. Enter your hourly wage, weekly schedule, unpaid breaks, overtime, and province below for an exact estimate — useful for part-time, hourly, student, restaurant, and retail workers.',
     examples: ['$20 per hour after tax in Ontario', '$25/hour take-home pay Canada', 'Bi-weekly hourly wage calculator'],
     sections: [
       {
@@ -353,14 +353,14 @@ const coreLandingPages: LandingPage[] = [
   },
   {
     slug: 'salary-calculator',
-    title: 'Canadian Salary Calculator 2026 - Annual Salary to Paycheque',
+    title: 'Canadian Salary Calculator 2027 - Annual Salary to Paycheque',
     description:
-      'Convert annual salary into Canadian take-home pay by province. Estimate income tax, CPP, EI, monthly pay, and bi-weekly pay for 2026.',
-    h1: 'Canadian Salary Calculator 2026',
+      'Convert annual salary into Canadian take-home pay by province. Estimate income tax, CPP, EI, monthly pay, and bi-weekly pay for 2027.',
+    h1: 'Canadian Salary Calculator 2027',
     kicker: 'Annual salary calculator',
     primaryKeyword: 'Canadian salary calculator',
     intro:
-      'A $60,000 salary in Canada takes home about $47,340 a year in Ontario in 2026 — roughly $3,945 a month — after federal tax, provincial tax, CPP/CPP2, and EI. CanPay Insights breaks any gross salary down into monthly and bi-weekly net pay by province; choose yours and enter your salary below.',
+      'A $60,000 salary in Canada takes home about $47,611 a year in Ontario in 2027 — roughly $3,968 a month — after federal tax, provincial tax, CPP/CPP2, and EI. CanPay Insights breaks any gross salary down into monthly and bi-weekly net pay by province; choose yours and enter your salary below.',
     examples: ['$70,000 salary calculator Canada', 'Bi-weekly salary after tax', 'Monthly net pay calculator Canada'],
     sections: [
       {
@@ -435,14 +435,14 @@ const coreLandingPages: LandingPage[] = [
   },
   {
     slug: 'cpp-ei-calculator',
-    title: 'CPP and EI Calculator Canada 2026 - Payroll Deductions',
+    title: 'CPP and EI Calculator Canada 2027 - Payroll Deductions',
     description:
-      'CPP and EI explained for 2026: the rates, the earnings they apply to, the yearly maximums, what they cost at five salaries and the cheque on which each one stops.',
+      'CPP and EI explained for 2027: the rates, the earnings they apply to, the yearly maximums, what they cost at five salaries and the cheque on which each one stops.',
     h1: 'CPP and EI Calculator Canada',
     kicker: 'Payroll deductions explained',
     primaryKeyword: 'CPP EI calculator',
     intro:
-      'On an $80,000 salary in 2026, CPP and CPP2 take about $4,446 and EI takes about $1,123 — roughly $5,569 a year combined, before any income tax. CPP is 5.95% of earnings between $3,500 and $74,600, plus 4% CPP2 up to $85,000; EI is 1.63% to a $1,123 maximum (Quebec workers pay a lower 1.30% EI rate plus QPIP). Enter your salary and province below to see your exact CPP, CPP2, and EI for the year.',
+      'On an $80,000 salary in 2027, CPP and CPP2 take about $4,341 and EI takes about $1,161 — roughly $5,502 a year combined, before any income tax. CPP is 5.75% of earnings between $3,500 and $76,700, plus 4% CPP2 up to $87,400; EI is 1.64% to a $1,161 maximum (Quebec workers pay a lower 1.29% EI rate plus QPIP). Enter your salary and province below to see your exact CPP, CPP2, and EI for the year.',
     examples: ['CPP deduction calculator 2025', 'EI premium calculator Canada', 'CPP and EI on bi-weekly pay'],
     sections: [
       {
@@ -477,14 +477,14 @@ const coreLandingPages: LandingPage[] = [
   },
   {
     slug: 'ontario-paycheck-calculator',
-    title: 'Ontario Paycheck Calculator 2026: Salary & Hourly Take-Home',
+    title: 'Ontario Paycheck Calculator 2027: Salary & Hourly Take-Home',
     description:
-      'On $80,000 in Ontario you keep about $60,303 in 2026. Free calculator for your exact take-home pay — federal tax, Ontario tax, CPP, EI, hourly or salary. No signup.',
+      'On $80,000 in Ontario you keep about $60,575 in 2027. Free calculator for your exact take-home pay — federal tax, Ontario tax, CPP, EI, hourly or salary. No signup.',
     h1: 'Ontario Paycheck Calculator',
     kicker: 'Ontario take-home pay',
     primaryKeyword: 'Ontario paycheck calculator',
     intro:
-      'On an $80,000 salary in Ontario in 2026, you take home about $60,303 a year — roughly $5,000 a month — after about $9,243 federal tax, $4,885 Ontario tax and health premium, $4,446 CPP/CPP2, and $1,123 EI. Use the calculator on this page to estimate your own Ontario paycheque, useful for Toronto, Ottawa, Mississauga, Brampton, Hamilton, and across Ontario.',
+      'On an $80,000 salary in Ontario in 2027, you take home about $60,575 a year — roughly $5,048 a month — after about $9,092 federal tax, $4,831 Ontario tax and health premium, $4,341 CPP/CPP2, and $1,161 EI. Use the calculator on this page to estimate your own Ontario paycheque, useful for Toronto, Ottawa, Mississauga, Brampton, Hamilton, and across Ontario.',
     examples: ['$65,000 after tax Ontario', '$25/hour after tax Ontario', 'Toronto take-home pay calculator'],
     sections: [
       {
@@ -507,7 +507,7 @@ const coreLandingPages: LandingPage[] = [
       {
         question: 'How much tax is deducted from an Ontario paycheque?',
         answer:
-          'On an $80,000 salary in 2026, an Ontario paycheque loses about $9,243 to federal tax, $4,885 to Ontario (income tax plus the Ontario Health Premium), $4,446 to CPP/CPP2, and $1,123 to EI over the year — about 25% of gross in total. Your exact deductions depend on your income, pay period, and credits; enter your numbers above for a precise breakdown.',
+          'On an $80,000 salary in 2027, an Ontario paycheque loses about $9,092 to federal tax, $4,831 to Ontario (income tax plus the Ontario Health Premium), $4,341 to CPP/CPP2, and $1,161 to EI over the year — about 24% of gross in total. Your exact deductions depend on your income, pay period, and credits; enter your numbers above for a precise breakdown.',
       },
       {
         question: 'Can I use this as a Toronto paycheck calculator?',
@@ -517,20 +517,20 @@ const coreLandingPages: LandingPage[] = [
       {
         question: 'Is Ontario take-home pay lower than Alberta?',
         answer:
-          'At $80,000 in 2026 they are close: Alberta keeps about $60,698 versus about $60,303 in Ontario — Alberta is slightly ahead at this income once the Ontario Health Premium is counted. The gap shifts with salary, so compare your own number with the province comparison tool.',
+          'At $80,000 in 2027 they are close: Alberta keeps about $60,970 versus about $60,575 in Ontario — Alberta is slightly ahead at this income once the Ontario Health Premium is counted. The gap shifts with salary, so compare your own number with the province comparison tool.',
       },
     ],
   },
   {
     slug: 'bc-paycheck-calculator',
-    title: 'BC Paycheck Calculator 2026 - British Columbia Take-Home Pay',
+    title: 'BC Paycheck Calculator 2027 - British Columbia Take-Home Pay',
     description:
-      `How much tax you pay in BC in 2026: on $80,000, ${dollars(bc80.federalTax)} federal and ${dollars(bc80.provincialTax)} BC income tax, ${dollars(bc80.netAnnual)} take-home. Tables from $40,000 to $150,000, and the 2026 brackets.`,
+      `How much tax you pay in BC in 2027: on $80,000, ${dollars(bc80.federalTax)} federal and ${dollars(bc80.provincialTax)} BC income tax, ${dollars(bc80.netAnnual)} take-home. Tables from $40,000 to $150,000, and the 2027 brackets.`,
     h1: 'BC Paycheck Calculator',
     kicker: 'British Columbia take-home pay',
     primaryKeyword: 'BC paycheck calculator',
     intro:
-      'If you earn $80,000 in British Columbia in 2026, you pay roughly $9,243 federal tax, $4,031 BC provincial tax, $4,446 CPP/CPP2, and $1,123 EI — leaving about $61,157 take-home, or roughly $5,096 a month. Enter your own salary or hourly wage below for an exact BC paycheque, including Vancouver, Victoria, Surrey, Burnaby, and Kelowna.',
+      'If you earn $80,000 in British Columbia in 2027, you pay roughly $9,092 federal tax, $4,036 BC provincial tax, $4,341 CPP/CPP2, and $1,161 EI — leaving about $61,370 take-home, or roughly $5,114 a month. Enter your own salary or hourly wage below for an exact BC paycheque, including Vancouver, Victoria, Surrey, Burnaby, and Kelowna.',
     examples: ['$70,000 after tax BC', '$30/hour after tax Vancouver', 'British Columbia salary calculator'],
     sections: [
       {
@@ -551,19 +551,19 @@ const coreLandingPages: LandingPage[] = [
     ],
     faq: [
       {
-        question: 'How much tax will I pay in BC in 2026?',
+        question: 'How much tax will I pay in BC in 2027?',
         answer:
-          'It depends on your income, because BC tax is progressive. On an $80,000 salary in 2026 you pay about $9,243 in federal tax and $4,031 in BC provincial tax, plus $4,446 CPP/CPP2 and $1,123 EI, leaving roughly $61,157 take-home. On $60,000 you keep about $47,755; on $100,000 about $75,373.',
+          'It depends on your income, because BC tax is progressive. On an $80,000 salary in 2027 you pay about $9,092 in federal tax and $4,036 in BC provincial tax, plus $4,341 CPP/CPP2 and $1,161 EI, leaving roughly $61,370 take-home. On $60,000 you keep about $47,965; on $100,000 about $75,517.',
       },
       {
         question: 'How much is $80,000 after tax in BC?',
         answer:
-          'About $61,157 a year, or roughly $5,096 per month, after federal tax (~$9,243), BC provincial tax (~$4,031), CPP/CPP2 (~$4,446), and EI (~$1,123) for 2026.',
+          'About $61,370 a year, or roughly $5,114 per month, after federal tax (~$9,092), BC provincial tax (~$4,036), CPP/CPP2 (~$4,341), and EI (~$1,161) for 2027.',
       },
       {
         question: 'Does BC have provincial income tax?',
         answer:
-          'Yes. BC has its own seven-bracket provincial tax system (5.60% up to 20.5% in 2026) on top of federal income tax, CPP, and EI.',
+          'Yes. BC has its own seven-bracket provincial tax system (5.60% up to 20.5% in 2027) on top of federal income tax, CPP, and EI.',
       },
       {
         question: 'Can I calculate Vancouver take-home pay?',
@@ -575,14 +575,14 @@ const coreLandingPages: LandingPage[] = [
   },
   {
     slug: 'alberta-paycheck-calculator',
-    title: 'Alberta Paycheck Calculator 2026 - Take-Home Pay',
+    title: 'Alberta Paycheck Calculator 2027 - Take-Home Pay',
     description:
-      `What comes off an Alberta paycheque in 2026: on $80,000 paid bi-weekly, ${dollars(ab80.federalTax / 26)} federal tax, ${dollars(ab80.provincialTax / 26)} Alberta tax, then CPP and EI, for ${dollars(ab80.netBiWeekly)} net. Tables from $40,000 to $150,000.`,
+      `What comes off an Alberta paycheque in 2027: on $80,000 paid bi-weekly, ${dollars(ab80.federalTax / 26)} federal tax, ${dollars(ab80.provincialTax / 26)} Alberta tax, then CPP and EI, for ${dollars(ab80.netBiWeekly)} net. Tables from $40,000 to $150,000.`,
     h1: 'Alberta Paycheck Calculator',
     kicker: 'Alberta take-home pay',
     primaryKeyword: 'Alberta paycheck calculator',
     intro:
-      'On an $80,000 salary in Alberta in 2026, you take home about $60,698 a year — roughly $5,058 a month — after about $9,243 federal tax, $4,490 Alberta tax, $4,446 CPP/CPP2, and $1,123 EI. Use the calculator on this page to estimate your own Alberta paycheque, useful for Calgary, Edmonton, Red Deer, Lethbridge, Fort McMurray, and across Alberta.',
+      'On an $80,000 salary in Alberta in 2027, you take home about $60,970 a year — roughly $5,081 a month — after about $9,092 federal tax, $4,436 Alberta tax, $4,341 CPP/CPP2, and $1,161 EI. Use the calculator on this page to estimate your own Alberta paycheque, useful for Calgary, Edmonton, Red Deer, Lethbridge, Fort McMurray, and across Alberta.',
     examples: ['$80,000 after tax Alberta', '$35/hour after tax Calgary', 'Alberta salary calculator'],
     sections: [
       {
@@ -605,7 +605,7 @@ const coreLandingPages: LandingPage[] = [
       {
         question: 'Is Alberta take-home pay higher than Ontario?',
         answer:
-          'At $80,000 a year in 2026, take-home is about $60,698 in Alberta and $60,303 in Ontario, so about $395 more in Alberta. Ontario\'s income tax alone is lower at that salary; the Ontario Health Premium is what tips it. The gap changes with income, so check your own figure above.',
+          'At $80,000 a year in 2027, take-home is about $60,970 in Alberta and $60,575 in Ontario, so about $395 more in Alberta. Ontario\'s income tax alone is lower at that salary; the Ontario Health Premium is what tips it. The gap changes with income, so check your own figure above.',
       },
       {
         question: 'Does Alberta have no income tax?',
@@ -617,14 +617,14 @@ const coreLandingPages: LandingPage[] = [
   },
   {
     slug: 'quebec-paycheck-calculator',
-    title: 'Quebec Paycheck Calculator 2026 - Take-Home Pay',
+    title: 'Quebec Paycheck Calculator 2027 - Take-Home Pay',
     description:
       'Estimate Quebec take-home pay with federal tax, Quebec tax, payroll deductions, salary, hourly wage, and pay period estimates.',
     h1: 'Quebec Paycheck Calculator',
     kicker: 'Quebec take-home pay',
     primaryKeyword: 'Quebec paycheck calculator',
     intro:
-      'On an $80,000 salary in Quebec in 2026, you take home about $57,012 a year — roughly $4,751 a month — after about $7,675 federal tax (reduced by the Quebec abatement), $9,378 Quebec tax, $5,039 QPP and QPIP, and $896 EI. Quebec payroll differs from the rest of Canada, so a Quebec-specific estimate matters — use the calculator on this page for Montreal, Quebec City, Laval, Gatineau, and across Quebec.',
+      'On an $80,000 salary in Quebec in 2027, you take home about $57,253 a year — roughly $4,771 a month — after about $7,534 federal tax (reduced by the Quebec abatement), $9,212 Quebec tax, $5,088 QPP and QPIP, and $913 EI. Quebec payroll differs from the rest of Canada, so a Quebec-specific estimate matters — use the calculator on this page for Montreal, Quebec City, Laval, Gatineau, and across Quebec.',
     examples: ['$100,000 after tax Quebec', '$65,000 after tax Quebec', 'Montreal take-home pay calculator', 'Quebec salary calculator'],
     sections: [
       {
@@ -667,20 +667,20 @@ const coreLandingPages: LandingPage[] = [
   },
   {
     slug: 'manitoba-paycheck-calculator',
-    title: 'Manitoba Paycheck Calculator 2026: See Your Exact Net Pay',
+    title: 'Manitoba Paycheck Calculator 2027: See Your Exact Net Pay',
     description:
-      'On $80,000 in Manitoba you keep about $58,228 in 2026. Free calculator for your exact take-home pay \u2014 federal tax, Manitoba tax, CPP, EI, hourly or salary. No signup.',
+      'On $80,000 in Manitoba you keep about $58,438 in 2027. Free calculator for your exact take-home pay \u2014 federal tax, Manitoba tax, CPP, EI, hourly or salary. No signup.',
     h1: 'Manitoba Paycheck Calculator',
     kicker: 'Manitoba take-home pay',
     primaryKeyword: 'Manitoba paycheck calculator',
     intro:
-      'On an $80,000 salary in Manitoba in 2026, you take home about $58,228 a year \u2014 roughly $4,852 a month \u2014 after about $9,243 federal tax, $6,960 Manitoba tax, $4,446 CPP/CPP2, and $1,123 EI. Use the calculator on this page to estimate your own Manitoba paycheque, useful for Winnipeg, Brandon, Steinbach, and across Manitoba.',
+      'On an $80,000 salary in Manitoba in 2027, you take home about $58,438 a year \u2014 roughly $4,870 a month \u2014 after about $9,092 federal tax, $6,968 Manitoba tax, $4,341 CPP/CPP2, and $1,161 EI. Use the calculator on this page to estimate your own Manitoba paycheque, useful for Winnipeg, Brandon, Steinbach, and across Manitoba.',
     examples: ['$65,000 after tax Manitoba', '$25/hour after tax Manitoba', 'Winnipeg take-home pay calculator'],
     sections: [
       {
         heading: 'Manitoba tax and payroll deductions',
         body:
-          'Manitoba workers pay federal income tax, Manitoba provincial income tax, CPP contributions, and EI premiums. Manitoba provincial tax takes noticeably more than Ontario at the same salary — about $6,960 versus $4,173 at $80,000 — which is why identical offers feel different across the border.',
+          'Manitoba workers pay federal income tax, Manitoba provincial income tax, CPP contributions, and EI premiums. Manitoba provincial tax takes noticeably more than Ontario at the same salary — about $6,968 versus $4,081 at $80,000 — which is why identical offers feel different across the border.',
       },
       {
         heading: 'For salary and hourly workers',
@@ -697,7 +697,7 @@ const coreLandingPages: LandingPage[] = [
       {
         question: 'How much tax is deducted from a Manitoba paycheque?',
         answer:
-          'On an $80,000 salary in 2026, a Manitoba paycheque loses about $9,243 to federal tax, $6,960 to Manitoba provincial tax, $4,446 to CPP/CPP2, and $1,123 to EI over the year. Your exact deductions depend on your income, pay period, and credits; enter your numbers above for a precise breakdown.',
+          'On an $80,000 salary in 2027, a Manitoba paycheque loses about $9,092 to federal tax, $6,968 to Manitoba provincial tax, $4,341 to CPP/CPP2, and $1,161 to EI over the year. Your exact deductions depend on your income, pay period, and credits; enter your numbers above for a precise breakdown.',
       },
       {
         question: 'Can I use this as a Winnipeg paycheck calculator?',
@@ -707,26 +707,26 @@ const coreLandingPages: LandingPage[] = [
       {
         question: 'Is Manitoba take-home pay lower than Ontario?',
         answer:
-          'At $80,000 in 2026, Manitoba keeps about $58,228 versus about $60,303 in Ontario. The gap shifts with salary and with credits, so compare your own number with the province comparison tool.',
+          'At $80,000 in 2027, Manitoba keeps about $58,438 versus about $60,575 in Ontario. The gap shifts with salary and with credits, so compare your own number with the province comparison tool.',
       },
     ],
   },
   {
     slug: 'saskatchewan-paycheck-calculator',
-    title: 'Saskatchewan Paycheck Calculator 2026: See Your Exact Net Pay',
+    title: 'Saskatchewan Paycheck Calculator 2027: See Your Exact Net Pay',
     description:
-      'On $80,000 in Saskatchewan you keep about $59,022 in 2026. Free calculator for your exact take-home pay \u2014 federal tax, Saskatchewan tax, CPP, EI, hourly or salary. No signup.',
+      'On $80,000 in Saskatchewan you keep about $59,368 in 2027. Free calculator for your exact take-home pay \u2014 federal tax, Saskatchewan tax, CPP, EI, hourly or salary. No signup.',
     h1: 'Saskatchewan Paycheck Calculator',
     kicker: 'Saskatchewan take-home pay',
     primaryKeyword: 'Saskatchewan paycheck calculator',
     intro:
-      'On an $80,000 salary in Saskatchewan in 2026, you take home about $59,022 a year \u2014 roughly $4,918 a month \u2014 after about $9,243 federal tax, $6,166 Saskatchewan tax, $4,446 CPP/CPP2, and $1,123 EI. Use the calculator on this page to estimate your own Saskatchewan paycheque, useful for Saskatoon, Regina, Prince Albert, and across Saskatchewan.',
+      'On an $80,000 salary in Saskatchewan in 2027, you take home about $59,368 a year \u2014 roughly $4,947 a month \u2014 after about $9,092 federal tax, $6,038 Saskatchewan tax, $4,341 CPP/CPP2, and $1,161 EI. Use the calculator on this page to estimate your own Saskatchewan paycheque, useful for Saskatoon, Regina, Prince Albert, and across Saskatchewan.',
     examples: ['$65,000 after tax Saskatchewan', '$25/hour after tax Saskatchewan', 'Saskatoon take-home pay calculator'],
     sections: [
       {
         heading: 'Saskatchewan tax and payroll deductions',
         body:
-          'Saskatchewan workers pay federal income tax, Saskatchewan provincial income tax, CPP contributions, and EI premiums. Saskatchewan sits between Alberta and Manitoba on provincial tax — about $6,166 at $80,000 — so moving either direction changes a paycheque less than most people expect.',
+          'Saskatchewan workers pay federal income tax, Saskatchewan provincial income tax, CPP contributions, and EI premiums. Saskatchewan sits between Alberta and Manitoba on provincial tax — about $6,038 at $80,000 — so moving either direction changes a paycheque less than most people expect.',
       },
       {
         heading: 'For salary and hourly workers',
@@ -743,7 +743,7 @@ const coreLandingPages: LandingPage[] = [
       {
         question: 'How much tax is deducted from a Saskatchewan paycheque?',
         answer:
-          'On an $80,000 salary in 2026, a Saskatchewan paycheque loses about $9,243 to federal tax, $6,166 to Saskatchewan provincial tax, $4,446 to CPP/CPP2, and $1,123 to EI over the year. Your exact deductions depend on your income, pay period, and credits; enter your numbers above for a precise breakdown.',
+          'On an $80,000 salary in 2027, a Saskatchewan paycheque loses about $9,092 to federal tax, $6,038 to Saskatchewan provincial tax, $4,341 to CPP/CPP2, and $1,161 to EI over the year. Your exact deductions depend on your income, pay period, and credits; enter your numbers above for a precise breakdown.',
       },
       {
         question: 'Can I use this as a Saskatoon paycheck calculator?',
@@ -753,26 +753,26 @@ const coreLandingPages: LandingPage[] = [
       {
         question: 'Is Saskatchewan take-home pay lower than Ontario?',
         answer:
-          'At $80,000 in 2026, Saskatchewan keeps about $59,022 versus about $60,303 in Ontario. The gap shifts with salary and with credits, so compare your own number with the province comparison tool.',
+          'At $80,000 in 2027, Saskatchewan keeps about $59,368 versus about $60,575 in Ontario. The gap shifts with salary and with credits, so compare your own number with the province comparison tool.',
       },
     ],
   },
   {
     slug: 'nova-scotia-paycheck-calculator',
-    title: 'Nova Scotia Paycheck Calculator 2026: See Your Exact Net Pay',
+    title: 'Nova Scotia Paycheck Calculator 2027: See Your Exact Net Pay',
     description:
-      'On $80,000 in Nova Scotia you keep about $56,439 in 2026. Free calculator for your exact take-home pay \u2014 federal tax, Nova Scotia tax, CPP, EI, hourly or salary. No signup.',
+      'On $80,000 in Nova Scotia you keep about $56,787 in 2027. Free calculator for your exact take-home pay \u2014 federal tax, Nova Scotia tax, CPP, EI, hourly or salary. No signup.',
     h1: 'Nova Scotia Paycheck Calculator',
     kicker: 'Nova Scotia take-home pay',
     primaryKeyword: 'Nova Scotia paycheck calculator',
     intro:
-      'On an $80,000 salary in Nova Scotia in 2026, you take home about $56,439 a year \u2014 roughly $4,703 a month \u2014 after about $9,243 federal tax, $8,749 Nova Scotia tax, $4,446 CPP/CPP2, and $1,123 EI. Use the calculator on this page to estimate your own Nova Scotia paycheque, useful for Halifax, Dartmouth, Sydney, and across Nova Scotia.',
+      'On an $80,000 salary in Nova Scotia in 2027, you take home about $56,787 a year \u2014 roughly $4,732 a month \u2014 after about $9,092 federal tax, $8,619 Nova Scotia tax, $4,341 CPP/CPP2, and $1,161 EI. Use the calculator on this page to estimate your own Nova Scotia paycheque, useful for Halifax, Dartmouth, Sydney, and across Nova Scotia.',
     examples: ['$65,000 after tax Nova Scotia', '$25/hour after tax Nova Scotia', 'Halifax take-home pay calculator'],
     sections: [
       {
         heading: 'Nova Scotia tax and payroll deductions',
         body:
-          'Nova Scotia workers pay federal income tax, Nova Scotia provincial income tax, CPP contributions, and EI premiums. Nova Scotia has the heaviest provincial income tax of any province at this salary — about $8,749 at $80,000, more than double Ontario\u2019s $4,173 — so gross-for-gross comparisons with other provinces are misleading.',
+          'Nova Scotia workers pay federal income tax, Nova Scotia provincial income tax, CPP contributions, and EI premiums. Outside Quebec, Nova Scotia has the heaviest provincial income tax at this salary — about $8,619 at $80,000, more than double Ontario\u2019s $4,081 — so gross-for-gross comparisons with other provinces are misleading.',
       },
       {
         heading: 'For salary and hourly workers',
@@ -789,7 +789,7 @@ const coreLandingPages: LandingPage[] = [
       {
         question: 'How much tax is deducted from a Nova Scotia paycheque?',
         answer:
-          'On an $80,000 salary in 2026, a Nova Scotia paycheque loses about $9,243 to federal tax, $8,749 to Nova Scotia provincial tax, $4,446 to CPP/CPP2, and $1,123 to EI over the year. Your exact deductions depend on your income, pay period, and credits; enter your numbers above for a precise breakdown.',
+          'On an $80,000 salary in 2027, a Nova Scotia paycheque loses about $9,092 to federal tax, $8,619 to Nova Scotia provincial tax, $4,341 to CPP/CPP2, and $1,161 to EI over the year. Your exact deductions depend on your income, pay period, and credits; enter your numbers above for a precise breakdown.',
       },
       {
         question: 'Can I use this as a Halifax paycheck calculator?',
@@ -799,26 +799,26 @@ const coreLandingPages: LandingPage[] = [
       {
         question: 'Is Nova Scotia take-home pay lower than Ontario?',
         answer:
-          'At $80,000 in 2026, Nova Scotia keeps about $56,439 versus about $60,303 in Ontario. The gap shifts with salary and with credits, so compare your own number with the province comparison tool.',
+          'At $80,000 in 2027, Nova Scotia keeps about $56,787 versus about $60,575 in Ontario. The gap shifts with salary and with credits, so compare your own number with the province comparison tool.',
       },
     ],
   },
   {
     slug: 'new-brunswick-paycheck-calculator',
-    title: 'New Brunswick Paycheck Calculator 2026: See Your Exact Net Pay',
+    title: 'New Brunswick Paycheck Calculator 2027: See Your Exact Net Pay',
     description:
-      'On $80,000 in New Brunswick you keep about $58,246 in 2026. Free calculator for your exact take-home pay \u2014 federal tax, New Brunswick tax, CPP, EI, hourly or salary. No signup.',
+      'On $80,000 in New Brunswick you keep about $58,550 in 2027. Free calculator for your exact take-home pay \u2014 federal tax, New Brunswick tax, CPP, EI, hourly or salary. No signup.',
     h1: 'New Brunswick Paycheck Calculator',
     kicker: 'New Brunswick take-home pay',
     primaryKeyword: 'New Brunswick paycheck calculator',
     intro:
-      'On an $80,000 salary in New Brunswick in 2026, you take home about $58,246 a year \u2014 roughly $4,854 a month \u2014 after about $9,243 federal tax, $6,942 New Brunswick tax, $4,446 CPP/CPP2, and $1,123 EI. Use the calculator on this page to estimate your own New Brunswick paycheque, useful for Moncton, Saint John, Fredericton, and across New Brunswick.',
+      'On an $80,000 salary in New Brunswick in 2027, you take home about $58,550 a year \u2014 roughly $4,879 a month \u2014 after about $9,092 federal tax, $6,855 New Brunswick tax, $4,341 CPP/CPP2, and $1,161 EI. Use the calculator on this page to estimate your own New Brunswick paycheque, useful for Moncton, Saint John, Fredericton, and across New Brunswick.',
     examples: ['$65,000 after tax New Brunswick', '$25/hour after tax New Brunswick', 'Moncton take-home pay calculator'],
     sections: [
       {
         heading: 'New Brunswick tax and payroll deductions',
         body:
-          'New Brunswick workers pay federal income tax, New Brunswick provincial income tax, CPP contributions, and EI premiums. New Brunswick take-home is almost identical to Manitoba\u2019s at $80,000 — about $58,246 versus $58,228 — a coincidence of two very different bracket structures landing in the same place.',
+          'New Brunswick workers pay federal income tax, New Brunswick provincial income tax, CPP contributions, and EI premiums. New Brunswick take-home is close to Manitoba\u2019s at $80,000 — about $58,550 versus $58,438 — two very different bracket structures landing about $110 apart.',
       },
       {
         heading: 'For salary and hourly workers',
@@ -835,7 +835,7 @@ const coreLandingPages: LandingPage[] = [
       {
         question: 'How much tax is deducted from a New Brunswick paycheque?',
         answer:
-          'On an $80,000 salary in 2026, a New Brunswick paycheque loses about $9,243 to federal tax, $6,942 to New Brunswick provincial tax, $4,446 to CPP/CPP2, and $1,123 to EI over the year. Your exact deductions depend on your income, pay period, and credits; enter your numbers above for a precise breakdown.',
+          'On an $80,000 salary in 2027, a New Brunswick paycheque loses about $9,092 to federal tax, $6,855 to New Brunswick provincial tax, $4,341 to CPP/CPP2, and $1,161 to EI over the year. Your exact deductions depend on your income, pay period, and credits; enter your numbers above for a precise breakdown.',
       },
       {
         question: 'Can I use this as a Moncton paycheck calculator?',
@@ -845,26 +845,26 @@ const coreLandingPages: LandingPage[] = [
       {
         question: 'Is New Brunswick take-home pay lower than Ontario?',
         answer:
-          'At $80,000 in 2026, New Brunswick keeps about $58,246 versus about $60,303 in Ontario. The gap shifts with salary and with credits, so compare your own number with the province comparison tool.',
+          'At $80,000 in 2027, New Brunswick keeps about $58,550 versus about $60,575 in Ontario. The gap shifts with salary and with credits, so compare your own number with the province comparison tool.',
       },
     ],
   },
   {
     slug: 'newfoundland-paycheck-calculator',
-    title: 'Newfoundland and Labrador Paycheck Calculator 2026: See Your Exact Net Pay',
+    title: 'Newfoundland and Labrador Paycheck Calculator 2027: See Your Exact Net Pay',
     description:
-      'On $80,000 in Newfoundland and Labrador you keep about $57,857 in 2026. Free calculator for your exact take-home pay \u2014 federal tax, Newfoundland and Labrador tax, CPP, EI, hourly or salary. No signup.',
+      'On $80,000 in Newfoundland and Labrador you keep about $58,360 in 2027. Free calculator for your exact take-home pay \u2014 federal tax, Newfoundland and Labrador tax, CPP, EI, hourly or salary. No signup.',
     h1: 'Newfoundland and Labrador Paycheck Calculator',
     kicker: 'Newfoundland and Labrador take-home pay',
     primaryKeyword: 'Newfoundland and Labrador paycheck calculator',
     intro:
-      'On an $80,000 salary in Newfoundland and Labrador in 2026, you take home about $57,857 a year \u2014 roughly $4,821 a month \u2014 after about $9,243 federal tax, $7,331 Newfoundland and Labrador tax, $4,446 CPP/CPP2, and $1,123 EI. Use the calculator on this page to estimate your own Newfoundland and Labrador paycheque, useful for St. John\u2019s, Mount Pearl, Corner Brook, and across Newfoundland and Labrador.',
+      'On an $80,000 salary in Newfoundland and Labrador in 2027, you take home about $58,360 a year \u2014 roughly $4,863 a month \u2014 after about $9,092 federal tax, $7,046 Newfoundland and Labrador tax, $4,341 CPP/CPP2, and $1,161 EI. Use the calculator on this page to estimate your own Newfoundland and Labrador paycheque, useful for St. John\u2019s, Mount Pearl, Corner Brook, and across Newfoundland and Labrador.',
     examples: ['$65,000 after tax Newfoundland and Labrador', '$25/hour after tax Newfoundland and Labrador', 'St. John\u2019s take-home pay calculator'],
     sections: [
       {
         heading: 'Newfoundland and Labrador tax and payroll deductions',
         body:
-          'Newfoundland and Labrador workers pay federal income tax, Newfoundland and Labrador provincial income tax, CPP contributions, and EI premiums. Newfoundland and Labrador\u2019s provincial tax is about $7,331 at $80,000 — mid-pack among the Atlantic provinces, lighter than Nova Scotia but heavier than New Brunswick.',
+          'Newfoundland and Labrador workers pay federal income tax, Newfoundland and Labrador provincial income tax, CPP contributions, and EI premiums. Newfoundland and Labrador\u2019s provincial tax is about $7,046 at $80,000 — mid-pack among the Atlantic provinces, lighter than Nova Scotia but heavier than New Brunswick.',
       },
       {
         heading: 'For salary and hourly workers',
@@ -881,7 +881,7 @@ const coreLandingPages: LandingPage[] = [
       {
         question: 'How much tax is deducted from a Newfoundland and Labrador paycheque?',
         answer:
-          'On an $80,000 salary in 2026, a Newfoundland and Labrador paycheque loses about $9,243 to federal tax, $7,331 to Newfoundland and Labrador provincial tax, $4,446 to CPP/CPP2, and $1,123 to EI over the year. Your exact deductions depend on your income, pay period, and credits; enter your numbers above for a precise breakdown.',
+          'On an $80,000 salary in 2027, a Newfoundland and Labrador paycheque loses about $9,092 to federal tax, $7,046 to Newfoundland and Labrador provincial tax, $4,341 to CPP/CPP2, and $1,161 to EI over the year. Your exact deductions depend on your income, pay period, and credits; enter your numbers above for a precise breakdown.',
       },
       {
         question: 'Can I use this as a St. John\u2019s paycheck calculator?',
@@ -891,26 +891,26 @@ const coreLandingPages: LandingPage[] = [
       {
         question: 'Is Newfoundland and Labrador take-home pay lower than Ontario?',
         answer:
-          'At $80,000 in 2026, Newfoundland and Labrador keeps about $57,857 versus about $60,303 in Ontario. The gap shifts with salary and with credits, so compare your own number with the province comparison tool.',
+          'At $80,000 in 2027, Newfoundland and Labrador keeps about $58,360 versus about $60,575 in Ontario. The gap shifts with salary and with credits, so compare your own number with the province comparison tool.',
       },
     ],
   },
   {
     slug: 'pei-paycheck-calculator',
-    title: 'Prince Edward Island Paycheck Calculator 2026: See Your Exact Net Pay',
+    title: 'Prince Edward Island Paycheck Calculator 2027: See Your Exact Net Pay',
     description:
-      'On $80,000 in Prince Edward Island you keep about $57,335 in 2026. Free calculator for your exact take-home pay \u2014 federal tax, Prince Edward Island tax, CPP, EI, hourly or salary. No signup.',
+      'On $80,000 in Prince Edward Island you keep about $57,542 in 2027. Free calculator for your exact take-home pay \u2014 federal tax, Prince Edward Island tax, CPP, EI, hourly or salary. No signup.',
     h1: 'Prince Edward Island Paycheck Calculator',
     kicker: 'Prince Edward Island take-home pay',
     primaryKeyword: 'Prince Edward Island paycheck calculator',
     intro:
-      'On an $80,000 salary in Prince Edward Island in 2026, you take home about $57,335 a year \u2014 roughly $4,778 a month \u2014 after about $9,243 federal tax, $7,853 Prince Edward Island tax, $4,446 CPP/CPP2, and $1,123 EI. Use the calculator on this page to estimate your own Prince Edward Island paycheque, useful for Charlottetown, Summerside, and across Prince Edward Island.',
+      'On an $80,000 salary in Prince Edward Island in 2027, you take home about $57,542 a year \u2014 roughly $4,795 a month \u2014 after about $9,092 federal tax, $7,864 Prince Edward Island tax, $4,341 CPP/CPP2, and $1,161 EI. Use the calculator on this page to estimate your own Prince Edward Island paycheque, useful for Charlottetown, Summerside, and across Prince Edward Island.',
     examples: ['$65,000 after tax Prince Edward Island', '$25/hour after tax Prince Edward Island', 'Charlottetown take-home pay calculator'],
     sections: [
       {
         heading: 'Prince Edward Island tax and payroll deductions',
         body:
-          'Prince Edward Island workers pay federal income tax, Prince Edward Island provincial income tax, CPP contributions, and EI premiums. PEI\u2019s provincial tax is about $7,853 at $80,000 — second only to Nova Scotia — among the provinces, so an island paycheque keeps noticeably less than the same salary would out west.',
+          'Prince Edward Island workers pay federal income tax, Prince Edward Island provincial income tax, CPP contributions, and EI premiums. PEI\u2019s provincial tax is about $7,864 at $80,000 — outside Quebec, second only to Nova Scotia — so an island paycheque keeps noticeably less than the same salary would out west.',
       },
       {
         heading: 'For salary and hourly workers',
@@ -927,7 +927,7 @@ const coreLandingPages: LandingPage[] = [
       {
         question: 'How much tax is deducted from a Prince Edward Island paycheque?',
         answer:
-          'On an $80,000 salary in 2026, a Prince Edward Island paycheque loses about $9,243 to federal tax, $7,853 to Prince Edward Island provincial tax, $4,446 to CPP/CPP2, and $1,123 to EI over the year. Your exact deductions depend on your income, pay period, and credits; enter your numbers above for a precise breakdown.',
+          'On an $80,000 salary in 2027, a Prince Edward Island paycheque loses about $9,092 to federal tax, $7,864 to Prince Edward Island provincial tax, $4,341 to CPP/CPP2, and $1,161 to EI over the year. Your exact deductions depend on your income, pay period, and credits; enter your numbers above for a precise breakdown.',
       },
       {
         question: 'Can I use this as a Charlottetown paycheck calculator?',
@@ -937,26 +937,26 @@ const coreLandingPages: LandingPage[] = [
       {
         question: 'Is Prince Edward Island take-home pay lower than Ontario?',
         answer:
-          'At $80,000 in 2026, Prince Edward Island keeps about $57,335 versus about $60,303 in Ontario. The gap shifts with salary and with credits, so compare your own number with the province comparison tool.',
+          'At $80,000 in 2027, Prince Edward Island keeps about $57,542 versus about $60,575 in Ontario. The gap shifts with salary and with credits, so compare your own number with the province comparison tool.',
       },
     ],
   },
   {
     slug: 'yukon-paycheck-calculator',
-    title: 'Yukon Paycheck Calculator 2026: See Your Exact Net Pay',
+    title: 'Yukon Paycheck Calculator 2027: See Your Exact Net Pay',
     description:
-      'On $80,000 in Yukon you keep about $61,039 in 2026. Free calculator for your exact take-home pay \u2014 federal tax, Yukon tax, CPP, EI, hourly or salary. No signup.',
+      'On $80,000 in Yukon you keep about $61,320 in 2027. Free calculator for your exact take-home pay \u2014 federal tax, Yukon tax, CPP, EI, hourly or salary. No signup.',
     h1: 'Yukon Paycheck Calculator',
     kicker: 'Yukon take-home pay',
     primaryKeyword: 'Yukon paycheck calculator',
     intro:
-      'On an $80,000 salary in Yukon in 2026, you take home about $61,039 a year \u2014 roughly $5,087 a month \u2014 after about $9,243 federal tax, $4,149 Yukon tax, $4,446 CPP/CPP2, and $1,123 EI. Use the calculator on this page to estimate your own Yukon paycheque, useful for Whitehorse, Dawson City, and across Yukon.',
+      'On an $80,000 salary in Yukon in 2027, you take home about $61,320 a year \u2014 roughly $5,110 a month \u2014 after about $9,092 federal tax, $4,085 Yukon tax, $4,341 CPP/CPP2, and $1,161 EI. Use the calculator on this page to estimate your own Yukon paycheque, useful for Whitehorse, Dawson City, and across Yukon.',
     examples: ['$65,000 after tax Yukon', '$25/hour after tax Yukon', 'Whitehorse take-home pay calculator'],
     sections: [
       {
         heading: 'Yukon tax and payroll deductions',
         body:
-          'Yukon workers pay federal income tax, Yukon territorial income tax, CPP contributions, and EI premiums. Yukon\u2019s territorial tax is light — about $4,149 at $80,000, close to Ontario — so northern paycheques often beat what people assume before northern allowances even enter the picture.',
+          'Yukon workers pay federal income tax, Yukon territorial income tax, CPP contributions, and EI premiums. Yukon\u2019s territorial tax is light — about $4,085 at $80,000, close to Ontario — so northern paycheques often beat what people assume before northern allowances even enter the picture.',
       },
       {
         heading: 'For salary and hourly workers',
@@ -973,7 +973,7 @@ const coreLandingPages: LandingPage[] = [
       {
         question: 'How much tax is deducted from a Yukon paycheque?',
         answer:
-          'On an $80,000 salary in 2026, a Yukon paycheque loses about $9,243 to federal tax, $4,149 to Yukon territorial tax, $4,446 to CPP/CPP2, and $1,123 to EI over the year. Your exact deductions depend on your income, pay period, and credits; enter your numbers above for a precise breakdown.',
+          'On an $80,000 salary in 2027, a Yukon paycheque loses about $9,092 to federal tax, $4,085 to Yukon territorial tax, $4,341 to CPP/CPP2, and $1,161 to EI over the year. Your exact deductions depend on your income, pay period, and credits; enter your numbers above for a precise breakdown.',
       },
       {
         question: 'Can I use this as a Whitehorse paycheck calculator?',
@@ -983,26 +983,26 @@ const coreLandingPages: LandingPage[] = [
       {
         question: 'Is Yukon take-home pay lower than Ontario?',
         answer:
-          'At $80,000 in 2026, Yukon keeps about $61,039 versus about $60,303 in Ontario. The gap shifts with salary and with credits, so compare your own number with the province comparison tool.',
+          'At $80,000 in 2027, Yukon keeps about $61,320 versus about $60,575 in Ontario. The gap shifts with salary and with credits, so compare your own number with the province comparison tool.',
       },
     ],
   },
   {
     slug: 'northwest-territories-paycheck-calculator',
-    title: 'Northwest Territories Paycheck Calculator 2026: See Your Exact Net Pay',
+    title: 'Northwest Territories Paycheck Calculator 2027: See Your Exact Net Pay',
     description:
-      'On $80,000 in Northwest Territories you keep about $61,166 in 2026. Free calculator for your exact take-home pay \u2014 federal tax, Northwest Territories tax, CPP, EI, hourly or salary. No signup.',
+      'On $80,000 in Northwest Territories you keep about $61,444 in 2027. Free calculator for your exact take-home pay \u2014 federal tax, Northwest Territories tax, CPP, EI, hourly or salary. No signup.',
     h1: 'Northwest Territories Paycheck Calculator',
     kicker: 'Northwest Territories take-home pay',
     primaryKeyword: 'Northwest Territories paycheck calculator',
     intro:
-      'On an $80,000 salary in Northwest Territories in 2026, you take home about $61,166 a year \u2014 roughly $5,097 a month \u2014 after about $9,243 federal tax, $4,022 Northwest Territories tax, $4,446 CPP/CPP2, and $1,123 EI. Use the calculator on this page to estimate your own Northwest Territories paycheque, useful for Yellowknife, Hay River, Inuvik, and across the Northwest Territories.',
+      'On an $80,000 salary in Northwest Territories in 2027, you take home about $61,444 a year \u2014 roughly $5,120 a month \u2014 after about $9,092 federal tax, $3,962 Northwest Territories tax, $4,341 CPP/CPP2, and $1,161 EI. Use the calculator on this page to estimate your own Northwest Territories paycheque, useful for Yellowknife, Hay River, Inuvik, and across the Northwest Territories.',
     examples: ['$65,000 after tax Northwest Territories', '$25/hour after tax Northwest Territories', 'Yellowknife take-home pay calculator'],
     sections: [
       {
         heading: 'Northwest Territories tax and payroll deductions',
         body:
-          'Northwest Territories workers pay federal income tax, Northwest Territories territorial income tax, CPP contributions, and EI premiums. The Northwest Territories takes about $4,022 of territorial tax at $80,000 — less than every province — before employer northern allowances are counted on top.',
+          'Northwest Territories workers pay federal income tax, Northwest Territories territorial income tax, CPP contributions, and EI premiums. The Northwest Territories takes about $3,962 of territorial tax at $80,000 — less than every province — before employer northern allowances are counted on top.',
       },
       {
         heading: 'For salary and hourly workers',
@@ -1019,7 +1019,7 @@ const coreLandingPages: LandingPage[] = [
       {
         question: 'How much tax is deducted from a Northwest Territories paycheque?',
         answer:
-          'On an $80,000 salary in 2026, a Northwest Territories paycheque loses about $9,243 to federal tax, $4,022 to Northwest Territories territorial tax, $4,446 to CPP/CPP2, and $1,123 to EI over the year. Your exact deductions depend on your income, pay period, and credits; enter your numbers above for a precise breakdown.',
+          'On an $80,000 salary in 2027, a Northwest Territories paycheque loses about $9,092 to federal tax, $3,962 to Northwest Territories territorial tax, $4,341 to CPP/CPP2, and $1,161 to EI over the year. Your exact deductions depend on your income, pay period, and credits; enter your numbers above for a precise breakdown.',
       },
       {
         question: 'Can I use this as a Yellowknife paycheck calculator?',
@@ -1029,26 +1029,26 @@ const coreLandingPages: LandingPage[] = [
       {
         question: 'Is Northwest Territories take-home pay lower than Ontario?',
         answer:
-          'At $80,000 in 2026, Northwest Territories keeps about $61,166 versus about $60,303 in Ontario. The gap shifts with salary and with credits, so compare your own number with the province comparison tool.',
+          'At $80,000 in 2027, Northwest Territories keeps about $61,444 versus about $60,575 in Ontario. The gap shifts with salary and with credits, so compare your own number with the province comparison tool.',
       },
     ],
   },
   {
     slug: 'nunavut-paycheck-calculator',
-    title: 'Nunavut Paycheck Calculator 2026: See Your Exact Net Pay',
+    title: 'Nunavut Paycheck Calculator 2027: See Your Exact Net Pay',
     description:
-      'On $80,000 in Nunavut you keep about $62,299 in 2026. Free calculator for your exact take-home pay \u2014 federal tax, Nunavut tax, CPP, EI, hourly or salary. No signup.',
+      'On $80,000 in Nunavut you keep about $62,576 in 2027. Free calculator for your exact take-home pay \u2014 federal tax, Nunavut tax, CPP, EI, hourly or salary. No signup.',
     h1: 'Nunavut Paycheck Calculator',
     kicker: 'Nunavut take-home pay',
     primaryKeyword: 'Nunavut paycheck calculator',
     intro:
-      'On an $80,000 salary in Nunavut in 2026, you take home about $62,299 a year \u2014 roughly $5,192 a month \u2014 after about $9,243 federal tax, $2,889 Nunavut tax, $4,446 CPP/CPP2, and $1,123 EI. Use the calculator on this page to estimate your own Nunavut paycheque, useful for Iqaluit, Rankin Inlet, Arviat, and across Nunavut.',
+      'On an $80,000 salary in Nunavut in 2027, you take home about $62,576 a year \u2014 roughly $5,215 a month \u2014 after about $9,092 federal tax, $2,830 Nunavut tax, $4,341 CPP/CPP2, and $1,161 EI. Use the calculator on this page to estimate your own Nunavut paycheque, useful for Iqaluit, Rankin Inlet, Arviat, and across Nunavut.',
     examples: ['$65,000 after tax Nunavut', '$25/hour after tax Nunavut', 'Iqaluit take-home pay calculator'],
     sections: [
       {
         heading: 'Nunavut tax and payroll deductions',
         body:
-          'Nunavut workers pay federal income tax, Nunavut territorial income tax, CPP contributions, and EI premiums. Nunavut has the lightest income tax in Canada — about $2,889 of territorial tax at $80,000, under a third of what Nova Scotia takes — the trade-off being the cost of living the allowances exist to offset.',
+          'Nunavut workers pay federal income tax, Nunavut territorial income tax, CPP contributions, and EI premiums. Nunavut has the lightest income tax in Canada — about $2,830 of territorial tax at $80,000, under a third of what Nova Scotia takes — the trade-off being the cost of living the allowances exist to offset.',
       },
       {
         heading: 'For salary and hourly workers',
@@ -1065,7 +1065,7 @@ const coreLandingPages: LandingPage[] = [
       {
         question: 'How much tax is deducted from a Nunavut paycheque?',
         answer:
-          'On an $80,000 salary in 2026, a Nunavut paycheque loses about $9,243 to federal tax, $2,889 to Nunavut territorial tax, $4,446 to CPP/CPP2, and $1,123 to EI over the year. Your exact deductions depend on your income, pay period, and credits; enter your numbers above for a precise breakdown.',
+          'On an $80,000 salary in 2027, a Nunavut paycheque loses about $9,092 to federal tax, $2,830 to Nunavut territorial tax, $4,341 to CPP/CPP2, and $1,161 to EI over the year. Your exact deductions depend on your income, pay period, and credits; enter your numbers above for a precise breakdown.',
       },
       {
         question: 'Can I use this as a Iqaluit paycheck calculator?',
@@ -1075,7 +1075,7 @@ const coreLandingPages: LandingPage[] = [
       {
         question: 'Is Nunavut take-home pay lower than Ontario?',
         answer:
-          'At $80,000 in 2026, Nunavut keeps about $62,299 versus about $60,303 in Ontario. The gap shifts with salary and with credits, so compare your own number with the province comparison tool.',
+          'At $80,000 in 2027, Nunavut keeps about $62,576 versus about $60,575 in Ontario. The gap shifts with salary and with credits, so compare your own number with the province comparison tool.',
       },
     ],
   },
@@ -1337,8 +1337,8 @@ const salaryProvinceLandingPages: LandingPage[] = provinceSalaryConfigs.flatMap(
 
     const page: LandingPage = {
       slug: `${slugSalary}-after-tax-${province.slug}`,
-      title: `${salary} After Tax in ${province.shortName}: ${netAnnual} Take-Home (2026)`,
-      description: `A ${salary} salary in ${province.name} leaves about ${netAnnual} after tax in 2026 — roughly ${netMonthly}/month or ${netBiWeekly} bi-weekly. See the full federal tax, ${province.shortName} tax, CPP, and EI breakdown.`,
+      title: `${salary} After Tax in ${province.shortName}: ${netAnnual} Take-Home (2027)`,
+      description: `A ${salary} salary in ${province.name} leaves about ${netAnnual} after tax in 2027 — roughly ${netMonthly}/month or ${netBiWeekly} bi-weekly. See the full federal tax, ${province.shortName} tax, CPP, and EI breakdown.`,
       h1: `${salary} After Tax in ${province.shortName}`,
       kicker: 'Salary after tax breakdown',
       primaryKeyword: keyword,
@@ -1370,7 +1370,7 @@ const salaryProvinceLandingPages: LandingPage[] = provinceSalaryConfigs.flatMap(
       faq: [
         {
           question: `How much is ${salary} after tax in ${province.shortName}?`,
-          answer: `A ${salary} annual salary in ${province.name} leaves approximately ${netAnnual} after tax in 2026 — about ${netMonthly} per month or ${netBiWeekly} bi-weekly. This assumes federal tax, ${province.shortName} tax, CPP, and EI with the basic personal amount only.`,
+          answer: `A ${salary} annual salary in ${province.name} leaves approximately ${netAnnual} after tax in 2027 — about ${netMonthly} per month or ${netBiWeekly} bi-weekly. This assumes federal tax, ${province.shortName} tax, CPP, and EI with the basic personal amount only.`,
         },
         {
           question: `What is ${salary} bi-weekly after tax in ${province.shortName}?`,
@@ -1459,9 +1459,9 @@ const getRelatedFrenchQuebecLinks = (currentSlug: string, currentAmount?: number
 const frenchCoreLandingPages: LandingPage[] = [
   {
     slug: 'calculateur-salaire-net-quebec',
-    title: 'Calculateur de salaire net Québec 2026 - Paie après impôt',
+    title: 'Calculateur de salaire net Québec 2027 - Paie après impôt',
     description:
-      'Calculez votre salaire net au Québec en 2026 avec impôt fédéral, impôt du Québec, RRQ, assurance emploi, RQAP et paie nette.',
+      'Calculez votre salaire net au Québec en 2027 avec impôt fédéral, impôt du Québec, RRQ, assurance emploi, RQAP et paie nette.',
     h1: 'Calculateur de salaire net au Québec',
     kicker: 'Salaire brut en paie nette',
     primaryKeyword: 'calculateur salaire net Québec',
@@ -1494,7 +1494,7 @@ const frenchCoreLandingPages: LandingPage[] = [
       {
         question: 'Comment calculer le salaire net au Québec?',
         answer:
-          "Commencez avec le salaire brut, puis soustrayez l'impôt fédéral, l'impôt du Québec, la RRQ, l'assurance emploi, le RQAP et les déductions de l'employeur. CanPay Insights donne une estimation rapide pour 2026.",
+          "Commencez avec le salaire brut, puis soustrayez l'impôt fédéral, l'impôt du Québec, la RRQ, l'assurance emploi, le RQAP et les déductions de l'employeur. CanPay Insights donne une estimation rapide pour 2027.",
       },
       {
         question: 'Le Québec est-il différent des autres provinces?',
@@ -1577,8 +1577,8 @@ const frenchQuebecSalaryPages: LandingPage[] = frenchQuebecAmounts.map((amount) 
 
   return {
     slug,
-    title: `${salary} après impôt au Québec : ${netAnnual} net (2026)`,
-    description: `Un salaire de ${salary} au Québec laisse environ ${netAnnual} après impôt en 2026 — soit ${netMonthly} par mois. Voyez le détail : impôt fédéral, impôt du Québec, RRQ, RQAP et assurance emploi.`,
+    title: `${salary} après impôt au Québec : ${netAnnual} net (2027)`,
+    description: `Un salaire de ${salary} au Québec laisse environ ${netAnnual} après impôt en 2027 — soit ${netMonthly} par mois. Voyez le détail : impôt fédéral, impôt du Québec, RRQ, RQAP et assurance emploi.`,
     h1: `${salary} après impôt au Québec`,
     kicker: 'Salaire net détaillé',
     primaryKeyword: `${salary} après impôt Québec`,
@@ -1607,7 +1607,7 @@ const frenchQuebecSalaryPages: LandingPage[] = frenchQuebecAmounts.map((amount) 
     faq: [
       {
         question: `Combien donne ${salary} après impôt au Québec?`,
-        answer: `Un salaire annuel de ${salary} au Québec laisse environ ${netAnnual} après impôt en 2026 — soit ${netMonthly} par mois ou ${netBiWeekly} aux deux semaines, avec le montant personnel de base seulement.`,
+        answer: `Un salaire annuel de ${salary} au Québec laisse environ ${netAnnual} après impôt en 2027 — soit ${netMonthly} par mois ou ${netBiWeekly} aux deux semaines, avec le montant personnel de base seulement.`,
       },
       {
         question: `Quelle est la paie aux deux semaines pour ${salary} au Québec?`,

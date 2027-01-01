@@ -91,7 +91,7 @@ const ProvinceComparison: React.FC = () => {
   return (
     <div>
       <SEO
-        title="Compare Canadian Provincial Taxes 2025/2026 | CanPay Insights"
+        title="Compare Canadian Provincial Taxes 2027 | CanPay Insights"
         description="Compare take-home pay across all Canadian provinces. See exactly how much more you'd earn with the same salary in Alberta, BC, Ontario, Quebec and more."
         keywords="province comparison, provincial tax Canada, Alberta vs Ontario tax, BC tax rate, Quebec tax, salary comparison"
         canonicalUrl="https://canpayinsights.ca/compare-provinces"

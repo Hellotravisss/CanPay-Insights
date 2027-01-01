@@ -11,7 +11,7 @@
  * and every RRSP "tax saved" figure built on it was understated.
  *
  * The check is independent of how calculateMarginalRate is written: above every
- * payroll ceiling (CPP2 $85,000, EI $68,900, QPIP $103,000 in 2026) the only
+ * payroll ceiling (CPP2 $87,400, EI $70,800, QPIP $106,000 in 2027) the only
  * thing a raise changes is income tax, so the rate must equal the fall in
  * take-home per extra dollar. Below the ceilings the two legitimately differ
  * by the payroll contribution, so those incomes are not compared.
@@ -39,12 +39,13 @@ for (const [code, p] of Object.entries(Province)) {
   }
 }
 
-// A named case, so a regression reads as the bug it was.
-const on = calculateMarginalRate(100000, Province.ON).combined;
+// A named case, so a regression reads as the bug it was. ($105,000, not the
+// original $100,000: in 2027 the first Ontario surtax starts just above $100,000.)
+const on = calculateMarginalRate(105000, Province.ON).combined;
 checked++;
 if (Math.abs(on - 0.3148) > TOL) {
   failures++;
-  console.log(`  ✗ Ontario $100,000: ${(on * 100).toFixed(2)}%, expected 31.48% (20.5% federal + 9.15% × 1.2 surtax)`);
+  console.log(`  ✗ Ontario $105,000: ${(on * 100).toFixed(2)}%, expected 31.48% (20.5% federal + 9.15% × 1.2 surtax)`);
 }
 
 // Quebec $85,000 sits on the QPP2 ceiling: the rate shown beside an RRSP refund

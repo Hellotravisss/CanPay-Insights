@@ -203,7 +203,7 @@
   },
   {
    "page": "/about",
-   "text": "Our 2026 take-home pay figures — net pay, federal and provincial tax, CPP/CPP2, EI and Quebec QPP/QPIP for every province and territory across $30k–$200k — are published as an open dataset under a CC BY 4.0 licence.",
+   "text": "Our 2027 take-home pay figures — net pay, federal and provincial tax, CPP/CPP2, EI and Quebec QPP/QPIP for every province and territory across $30k–$200k — are published as an open dataset under a CC BY 4.0 licence.",
    "backing": "gate:audit:dataset"
   },
   {
@@ -213,7 +213,7 @@
   },
   {
    "page": "/widget",
-   "text": "One line of HTML gives your visitors an accurate Canadian salary-after-tax calculator — 2026 rates for every province and territory, in ten languages, checked line by line against the payroll deduction tables the CRA publishes for employers.",
+   "text": "One line of HTML gives your visitors an accurate Canadian salary-after-tax calculator — 2027 rates for every province and territory, in ten languages, checked line by line against the payroll deduction tables the CRA publishes for employers.",
    "backing": "check:ten-languages"
   },
   {
@@ -1545,7 +1545,7 @@
   },
   {
    "page": "/data",
-   "text": "Figures are verified against published 2026 rates from the Canada Revenue Agency (CRA), Revenu Québec, and each provincial government, and apply:",
+   "text": "Figures are verified against published 2027 rates from the Canada Revenue Agency (CRA), Revenu Québec, and each provincial government, and apply:",
    "backing": "gate:audit:engine"
   },
   {
@@ -1709,22 +1709,22 @@
   },
   {
    "page": "/zh",
-   "text": "加拿大工资税后怎么算？2026 免费税后工资计算器",
+   "text": "加拿大工资税后怎么算？2027 免费税后工资计算器",
    "backing": "manual",
    "note": "The calculator has no paywall or sign-up gate; the only paid items are the two reports (check:products-two).",
-   "reviewed": "2026-09-25"
+   "reviewed": "2026-12-29"
   },
   {
    "page": "/zh",
-   "text": "CanPay Insights 是一个 免费的加拿大工资税后计算器 ，按省计算联邦税、省税、CPP/CPP2、EI （魁省为 QPP/QPP2/QPIP）后的到手工资，数据基于 2026 年 CRA 与各省最新税率。支持中文、英文、法语等十种语言，无需注册、无广告墙。",
+   "text": "CanPay Insights 是一个 免费的加拿大工资税后计算器 ，按省计算联邦税、省税、CPP/CPP2、EI （魁省为 QPP/QPP2/QPIP）后的到手工资，数据基于 2027 年 CRA 与各省最新税率。支持中文、英文、法语等十种语言，无需注册、无广告墙。",
    "backing": "check:ten-languages"
   },
   {
    "page": "/zh",
-   "text": "估算采用 2026 年联邦与各省税率，仅计基本个人免税额。福利、RRSP 供款、工会会费等会改变你的实际工资——用上方免费计算器算你的具体数字。",
+   "text": "估算采用 2027 年联邦与各省税率，仅计基本个人免税额。福利、RRSP 供款、工会会费等会改变你的实际工资——用上方免费计算器算你的具体数字。",
    "backing": "manual",
    "note": "Methodology note; the figures on /zh come from the engine (audit:numbers).",
-   "reviewed": "2026-09-25"
+   "reviewed": "2026-12-29"
   },
   {
    "page": "/zh",
@@ -1733,7 +1733,7 @@
   },
   {
    "page": "/zh",
-   "text": "CanPay Insights 的特点：① 透明的规则引擎，逐项列出联邦税、省税、CPP/CPP2、EI；② 覆盖全部 13 个省与地区，可一键对比；③ 中文、英文、法语等十种语言；④ 完全免费、无需注册、无广告墙；⑤ 数据按 CRA 与各省 2026 年最新税率更新。",
+   "text": "CanPay Insights 的特点：① 透明的规则引擎，逐项列出联邦税、省税、CPP/CPP2、EI；② 覆盖全部 13 个省与地区，可一键对比；③ 中文、英文、法语等十种语言；④ 完全免费、无需注册、无广告墙；⑤ 数据按 CRA 与各省 2027 年最新税率更新。",
    "backing": "check:ten-languages"
   },
   {
@@ -2174,7 +2174,7 @@
   },
   {
    "page": "/about",
-   "text": "2026 estimates for employment income, single with no additional credits, from the CanPay Insights rules engine using CRA and provincial rates.",
+   "text": "2027 estimates for employment income, single with no additional credits, from the CanPay Insights rules engine using CRA and provincial rates.",
    "backing": "gate:audit:numbers"
   },
   {

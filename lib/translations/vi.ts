@@ -292,7 +292,7 @@ export const main: Record<string, string> = {
   'rep.estRefund': 'Hoàn Thuế Ước Tính',
   'rep.biweeklyDeposit': 'Tự động chuyển khoản hai tuần một lần',
   'rep.tfsaStrategy': 'Chiến Lược TFSA',
-  'rep.tfsaRoom2026': 'Hạn Mức Đóng Góp 2026',
+  'rep.tfsaRoom2026': 'Hạn Mức Đóng Góp {year}',
   'rep.lifetimeRoom': 'Hạn Mức Trọn Đời Còn Lại',
   'rep.tfsaNote': 'Toàn bộ lợi nhuận đầu tư trong TFSA hoàn toàn miễn thuế. Lý tưởng cho quỹ khẩn cấp hoặc tăng trưởng dài hạn.',
   'rep.checklist': 'Danh Sách Hành Động Của Bạn',

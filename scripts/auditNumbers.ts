@@ -21,6 +21,13 @@
  *   Case 3 is reported separately: not wrong, but a 2026 article leading with
  *   2025 figures is stale, and that is worth seeing.
  *
+ * WHICH YEAR
+ *   An article keeps the figures of the tax year it was written in: 2026 articles stay as 2026
+ *   records (Travis, 2026-12-29). Site pages and the current year's articles are checked against
+ *   constants.ts; `node scripts/runForYear.mjs 2026 scripts/auditNumbers.ts --archive` checks every
+ *   article dated 2026 or earlier against that year's constants. audit:numbers runs both. Refresh an
+ *   article's figures, set updatedAt, and it is judged against the new year.
+ *
  * USAGE
  *   npx tsx scripts/auditNumbers.ts            # exits 1 if anything is unexplained
  *   npx tsx scripts/auditNumbers.ts --verbose  # print the sentence behind each one
@@ -34,9 +41,10 @@ import * as C from '../constants';
 // Read from the engine so the audit's idea of "current" can never drift from
 // the constants it audits — when they disagree, the HISTORICAL bucket inverts.
 const CURRENT_YEAR = C.TAX_YEAR;
-// EI benefit side (canada.ca, 2026): not payroll deductions, so not in constants.ts.
+// EI benefit side: 55% of insurable weekly earnings (canada.ca). The maximum follows from the
+// year's insurable ceiling: $729 in 2026, as canada.ca states.
 const EI_BENEFIT_RATE = 0.55;
-const EI_MAX_WEEKLY_BENEFIT = 729;
+const EI_MAX_WEEKLY_BENEFIT = Math.round((C.EI_MAX_INSURABLE_EARNINGS / 52) * EI_BENEFIT_RATE);
 /** Weekly EI benefit for a salary: 55% of insurable weekly earnings, capped. */
 // What makes a field "about EI benefits". One regex for both jobs — choosing the
 // fields to judge, and deriving the accepted weekly-benefit figures — so a wording
@@ -184,7 +192,8 @@ const TOPICS: Topic[] = [
     // keyword must appear near a tax word in either order.
     mentions:
       /\bfederal\b.{0,24}\b(bracket|rate|tax|BPA)\b|\b(bracket|rate|tax)\b.{0,24}\bfederal\b|imp[oô]t f[ée]d[ée]ral|palier|联邦/i,
-    rates: C.FEDERAL_BRACKETS.map((b) => b.rate * 100),
+    // The year's indexation of brackets and credits, where the year's constants record it (2027 on).
+    rates: [...C.FEDERAL_BRACKETS.map((b) => b.rate * 100), ...('FEDERAL_INDEXATION' in C ? [Number((C as Record<string, unknown>).FEDERAL_INDEXATION) * 100] : [])],
     amounts: [
       // Bracket tables print both edges: "up to 58,523" and "58,524 – …" are
       // the same threshold, one dollar apart, and both are correct.
@@ -638,7 +647,9 @@ function auditSurfaces(out: Finding[], stats: { checked: number }): number {
   }
   // The dataset filename is year-stamped, so find it rather than hardcode it.
   const dataDir = join(process.cwd(), 'public', 'data');
-  for (const name of readdirSync(dataDir).filter((n) => n.endsWith('.json'))) {
+  // A dataset named for a past year is that year's record; audit:dataset checks it against its own year.
+  const pastYear = (n: string) => { const y = n.match(/-(20\d\d)\.json$/)?.[1]; return y !== undefined && Number(y) !== CURRENT_YEAR; };
+  for (const name of readdirSync(dataDir).filter((n) => n.endsWith('.json') && !pastYear(n))) {
     auditText(`public/data/${name}`, 'json', jsonStrings(JSON.parse(readFileSync(join(dataDir, name), 'utf8'))).join('\n'), out, stats);
     count++;
   }
@@ -655,15 +666,15 @@ if (process.argv.includes('--selftest')) {
   const cases: Array<[string, string]> = [
     ['CPP maxes out at about $4,341 for the year.', '$4,341'],
     ['The CPP contribution rate is 5.7% of pensionable earnings.', '5.7%'],
-    ['The EI maximum premium is $1,077.48 in 2026.', '$1,077.48'],
+    [`The EI maximum premium is $1,077.48 in ${CURRENT_YEAR}.`, '$1,077.48'],
     ['CPP2 applies between the first ceiling and $81,200.', '$81,200'],
-    ['EI is charged at a rate of 1.64% on insurable earnings.', '1.64%'],
+    ['EI is charged at a rate of 1.66% on insurable earnings.', '1.66%'],
     // EI benefits (2026-10-11): a wrong weekly benefit, and a wrong "20 extra weeks" value
     // in a sentence that also reads as a change — both slipped through before.
     ['At a $60,000 salary the weekly EI benefit is $655.', '$655'],
     ['At a $40,000 salary, the 20 extra weeks for long-tenured workers are worth $8,640.', '$8,640'],
     ['The CPP basic exemption is $3,800 a year.', '$3,800'],
-    ['The federal basic personal amount is $16,129 for 2026.', '$16,129'],
+    [`The federal basic personal amount is $16,129 for ${CURRENT_YEAR}.`, '$16,129'],
     ['The lowest federal tax rate is 15% on the first $58,523.', '15%'],
     ['Ontario’s basic personal amount is $12,747.', '$12,747'],
     ['The QPP rate in Quebec is 6.4% of pensionable earnings.', '6.4%'],
@@ -745,9 +756,19 @@ if (process.argv.includes('--selftest')) {
 const findings: Finding[] = [];
 const stats = { checked: 0 };
 
-const surfaceCount = auditSurfaces(findings, stats);
+// --archive: only articles of this (past) tax year or earlier, no site pages.
+const archive = process.argv.includes('--archive');
+const LAST_ARCHIVED_YEAR = 2026; // newest snapshot in tests/years
+const articleYear = (a: (typeof allArticles)[number]) => {
+  const y = parseInt(String(a.updatedAt ?? a.publishedAt).slice(0, 4), 10);
+  if (!(y >= 2020 && y < 2100)) throw new Error(`${a.slug}: no year in its date`);
+  return y;
+};
+if (!archive && (CURRENT_YEAR as number) > LAST_ARCHIVED_YEAR + 1) throw new Error('Archive last year in tests/years and move LAST_ARCHIVED_YEAR');
+const judged = allArticles.filter((a) => (articleYear(a) <= LAST_ARCHIVED_YEAR) === archive);
+const surfaceCount = archive ? 0 : auditSurfaces(findings, stats);
 
-for (const a of allArticles) {
+for (const a of judged) {
   const whole = [a.title, a.excerpt, a.metaDescription, a.directAnswer, ...(a.faq || []).map((f) => `${f.question}\n${f.answer}`), a.content].join('\n');
   auditText(a.slug, 'title', a.title, findings, stats, whole);
   auditText(a.slug, 'excerpt', a.excerpt, findings, stats, whole);
@@ -763,7 +784,7 @@ const wrong = findings.filter((f) => !f.historical);
 const stale = findings.filter((f) => f.historical);
 
 console.log(
-  `${allArticles.length} articles + ${surfaceCount} site surfaces · ${stats.checked} figures checked against the engine\n`,
+  `${CURRENT_YEAR} figures: ${judged.length} of ${allArticles.length} articles + ${surfaceCount} site surfaces · ${stats.checked} figures checked against the engine\n`,
 );
 
 const report = (title: string, list: Finding[]) => {

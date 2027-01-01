@@ -92,8 +92,8 @@ expect('one $200 day annualised', daily.grossPayAnnual, 48000);
   const base = { province: Province.ON, annualSalary: 60000, payFrequency: PayFrequency.BI_WEEKLY, rrspType: 'percent', rrspPercentage: 5 } as unknown as AnnualSalaryInputs;
   const none = calculateFromAnnualSalary({ ...base, rrspMatchPolicy: 'none', rrspEmployerMatch: 0 } as AnnualSalaryInputs);
   const eq = calculateFromAnnualSalary({ ...base, rrspMatchPolicy: 'equal', rrspEmployerMatch: 5 } as AnnualSalaryInputs);
-  expect('employer match $3,000: CPP up 5.95%', (eq.annual?.cpp ?? 0) - (none.annual?.cpp ?? 0), 178.5);
-  expect('employer match $3,000: EI up 1.63%', (eq.annual?.ei ?? 0) - (none.annual?.ei ?? 0), 48.9);
+  expect('employer match $3,000: CPP up 5.75%', (eq.annual?.cpp ?? 0) - (none.annual?.cpp ?? 0), 172.5);
+  expect('employer match $3,000: EI up 1.64%', (eq.annual?.ei ?? 0) - (none.annual?.ei ?? 0), 49.2);
   expect('employer match $3,000: gross unchanged (the match is not paid to the employee)', eq.grossPayAnnual, none.grossPayAnnual);
 }
 
@@ -105,7 +105,7 @@ expect('one $200 day annualised', daily.grossPayAnnual, 48000);
     entries: shiftDays.map((date) => ({ date, checkIn: '09:00', checkOut: '17:00', unpaidBreakMinutes: 0, tips })),
   } as never);
   const none = mk(undefined, 0), payroll = mk('payroll', 100), direct = mk('direct', 100);
-  expect('controlled tips: CPP rises by 5.95% of the $300', payroll.cppDeduction - none.cppDeduction, 300 * 0.0595, 0.02);
+  expect('controlled tips: CPP rises by 5.75% of the $300', payroll.cppDeduction - none.cppDeduction, 300 * 0.0575, 0.02);
   expect('direct tips: CPP unchanged', direct.cppDeduction, none.cppDeduction);
   expect('direct tips: EI unchanged', direct.eiDeduction, none.eiDeduction);
   checks++;
@@ -142,7 +142,7 @@ expect('one $200 day annualised', daily.grossPayAnnual, 48000);
     province, annualSalary: 17.95 * 12 * 52, payFrequency: PayFrequency.BI_WEEKLY, under18,
   } as AnnualSalaryInputs);
   const on18 = teen(Province.ON), on16 = teen(Province.ON, true);
-  expect('ON 12 h/wk at $17.95, 18+: CPP per pay', on18.cppDeduction, 17.62);
+  expect('ON 12 h/wk at $17.95, 18+: CPP per pay', on18.cppDeduction, 17.03);
   expect('ON 12 h/wk at $17.95, under 18: no CPP', on16.cppDeduction, 0);
   expect('under 18: EI unchanged', on16.eiDeduction, on18.eiDeduction);
   expect('under 18: net = 18+ net + the CPP', on16.netPayPerPeriod ?? 0, (on18.netPayPerPeriod ?? 0) + on18.cppDeduction);

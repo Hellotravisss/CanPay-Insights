@@ -117,7 +117,7 @@ export default function SalaryHourlyConverter() {
 
       <p className="mt-4 text-xs leading-5 text-mute">
         {h} hours × 52 weeks = {perYear.toLocaleString('en-CA')} hours a year, paid holidays and vacation counted as worked.
-        After tax: 2026 federal and provincial income tax, CPP or QPP, EI (and QPIP in Quebec), basic personal amounts.
+        After tax: 2027 federal and provincial income tax, CPP or QPP, EI (and QPIP in Quebec), basic personal amounts.
       </p>
     </div>
   );

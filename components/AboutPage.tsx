@@ -37,12 +37,12 @@ const AboutPage: React.FC = () => {
             <Section n={2} title="How our numbers are calculated">
                 <p>
                   Every result comes from a transparent calculation engine that applies the current rules, not a
-                  rough estimate. For the 2026 tax year, our engine accounts for:
+                  rough estimate. For the 2027 tax year, our engine accounts for:
                 </p>
                 <ul className="list-disc space-y-2 pl-5">
-                  <li><strong>Federal income tax</strong> — including the 2026 cut to the lowest bracket (15% → 14%) and the basic personal amount.</li>
+                  <li><strong>Federal income tax</strong> — including the 14% lowest bracket (cut from 15% for 2026) and the basic personal amount.</li>
                   <li><strong>Provincial &amp; territorial income tax</strong> — each province&apos;s own brackets and basic personal amount, plus Quebec&apos;s separate system.</li>
-                  <li><strong>CPP and CPP2</strong> — 5.95% up to the YMPE (~$74,600), plus the second additional CPP2 (4%) up to the YAMPE (~$85,000).</li>
+                  <li><strong>CPP and CPP2</strong> — 5.75% up to the YMPE (~$76,700), plus the second additional CPP2 (4%) up to the YAMPE (~$87,400).</li>
                   <li><strong>QPP, QPIP and the Quebec EI rate</strong> for workers in Quebec.</li>
                   <li><strong>Employment Insurance (EI)</strong> premiums and the annual maximum.</li>
                 </ul>
@@ -75,15 +75,15 @@ const AboutPage: React.FC = () => {
 
             <Section n={5} title="Open data — free to cite">
                 <p>
-                  Our 2026 take-home pay figures — net pay, federal and provincial tax, CPP/CPP2, EI and Quebec
+                  Our 2027 take-home pay figures — net pay, federal and provincial tax, CPP/CPP2, EI and Quebec
                   QPP/QPIP for every province and territory across $30k–$200k — are published as an open dataset
                   under a{" "}
                   <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" className={LINK}>CC BY 4.0</a>{" "}
                   licence. Free to use, republish, or cite — please attribute and link to canpayinsights.ca.
                 </p>
                 <div className="flex flex-wrap gap-3">
-                  <a href="/data/canpay-take-home-2026.csv" download className="inline-flex items-center rounded-xl border border-line bg-white px-4 py-2.5 text-sm font-semibold text-ink no-underline transition-colors hover:border-ink-5">Download CSV</a>
-                  <a href="/data/canpay-take-home-2026.json" download className="inline-flex items-center rounded-xl border border-line bg-white px-4 py-2.5 text-sm font-semibold text-ink no-underline transition-colors hover:border-ink-5">Download JSON</a>
+                  <a href="/data/canpay-take-home-2027.csv" download className="inline-flex items-center rounded-xl border border-line bg-white px-4 py-2.5 text-sm font-semibold text-ink no-underline transition-colors hover:border-ink-5">Download CSV</a>
+                  <a href="/data/canpay-take-home-2027.json" download className="inline-flex items-center rounded-xl border border-line bg-white px-4 py-2.5 text-sm font-semibold text-ink no-underline transition-colors hover:border-ink-5">Download JSON</a>
                 </div>
               </Section>
 
@@ -99,7 +99,7 @@ const AboutPage: React.FC = () => {
         </article>
         <div className="pb-12"><AboutTopics /></div>
       </main>
-      <SiteFooter lang="en" note="Calculations are estimates based on 2026 tax brackets and provincial employment standards." />
+      <SiteFooter lang="en" note="Calculations are estimates based on 2027 tax brackets and provincial employment standards." />
     </div>
   );
 };

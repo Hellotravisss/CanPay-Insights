@@ -57,7 +57,7 @@ const COPY = {
     salaryCol: 'Gross salary',
     netBiWeeklyCol: 'Net bi-weekly',
     assumptions:
-      'Estimates use 2026 federal and provincial rates with the basic personal amount only. Benefits, RRSP contributions, union dues, and other credits will change your actual paycheque — run your own numbers in the free calculator.',
+      'Estimates use 2027 federal and provincial rates with the basic personal amount only. Benefits, RRSP contributions, union dues, and other credits will change your actual paycheque — run your own numbers in the free calculator.',
   },
   fr: {
     kicker: 'Paie nette estimée',
@@ -100,7 +100,7 @@ const COPY = {
     salaryCol: 'Salaire brut',
     netBiWeeklyCol: 'Net aux deux semaines',
     assumptions:
-      "Les estimations utilisent les taux 2026 avec le montant personnel de base seulement. Les avantages sociaux, cotisations REER, frais syndicaux et autres crédits changeront votre paie réelle — vérifiez vos chiffres dans le calculateur gratuit.",
+      "Les estimations utilisent les taux 2027 avec le montant personnel de base seulement. Les avantages sociaux, cotisations REER, frais syndicaux et autres crédits changeront votre paie réelle — vérifiez vos chiffres dans le calculateur gratuit.",
   },
   zh: {
     kicker: '预计到手工资',
@@ -142,7 +142,7 @@ const COPY = {
     salaryCol: '税前年薪',
     netBiWeeklyCol: '每两周净收入',
     assumptions:
-      '估算采用 2026 年联邦与各省税率，仅计基本个人免税额。福利、RRSP 供款、工会会费等会改变你的实际工资——用上方免费计算器算你的具体数字。',
+      '估算采用 2027 年联邦与各省税率，仅计基本个人免税额。福利、RRSP 供款、工会会费等会改变你的实际工资——用上方免费计算器算你的具体数字。',
   },
 };
 

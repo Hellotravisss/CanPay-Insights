@@ -14,11 +14,11 @@ export const metadata: Metadata = {
     canonical: 'https://canpayinsights.ca',
   },
   title: {
-    default: 'Canadian Take-Home Pay & Paycheck Calculator 2026 | CanPay Insights',
+    default: 'Canadian Take-Home Pay & Paycheck Calculator 2027 | CanPay Insights',
     template: '%s | CanPay Insights',
   },
   description:
-    'See how much of your salary or hourly wage you actually keep. CanPay Insights is a free take-home pay and paycheck calculator for Canadian employees — federal and provincial income tax, CPP/CPP2, and EI, by province, for 2026.',
+    'See how much of your salary or hourly wage you actually keep. CanPay Insights is a free take-home pay and paycheck calculator for Canadian employees — federal and provincial income tax, CPP/CPP2, and EI, by province, for 2027.',
   keywords: [
     'take-home pay calculator',
     'paycheck calculator Canada',
@@ -92,7 +92,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 'https://github.com/Hellotravisss/canpay-open-data',
               ],
               description:
-                'CanPay Insights is a free online take-home-pay and income-tax calculator for Canadian employees and hourly workers. It estimates the net pay you keep from a salary or wage after federal tax, provincial tax, CPP/CPP2, EI, and Quebec QPP/QPIP, for the 2026 tax year.',
+                'CanPay Insights is a free online take-home-pay and income-tax calculator for Canadian employees and hourly workers. It estimates the net pay you keep from a salary or wage after federal tax, provincial tax, CPP/CPP2, EI, and Quebec QPP/QPIP, for the 2027 tax year.',
               disambiguatingDescription:
                 'A free consumer calculator website that shows individual employees and hourly workers how much take-home pay they keep from a salary or wage after Canadian income tax, CPP, and EI. It is NOT a payment processor, a payroll-processing service, or a merchant-services provider — it does not move money or process transactions.',
               slogan: 'Know your real take-home pay',
@@ -165,7 +165,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               applicationSubCategory: 'Take-home pay & income tax calculator',
               operatingSystem: 'Web Browser',
               offers: { '@type': 'Offer', price: '0', priceCurrency: 'CAD' },
-              description: 'Free take-home pay and paycheck calculator for Canadian employees — estimate the net pay you keep from a salary or hourly wage after income tax, CPP/CPP2, and EI, by province, for 2026.',
+              description: 'Free take-home pay and paycheck calculator for Canadian employees — estimate the net pay you keep from a salary or hourly wage after income tax, CPP/CPP2, and EI, by province, for 2027.',
               featureList: ['Take-home pay by province', 'Hourly wage and annual salary modes', 'Federal and provincial income tax', 'CPP, CPP2 and EI deductions', 'Quebec QPP and QPIP', 'RRSP and TFSA planning'],
               url: 'https://canpayinsights.ca/',
               inLanguage: ['en', 'fr', 'zh', 'pa', 'hi', 'tl', 'es', 'uk', 'ko', 'vi'],
@@ -175,28 +175,28 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               '@context': 'https://schema.org',
               '@type': 'Dataset',
               '@id': 'https://canpayinsights.ca/data#dataset',
-              name: 'Canadian Take-Home Pay & Payroll Deductions 2026',
+              name: 'Canadian Take-Home Pay & Payroll Deductions 2027',
               version: DATASET_VERSION,
               dateModified: DATASET_VERSION,
               description:
-                "Net pay, federal and provincial income tax, CPP/CPP2, EI, and Quebec QPP/QPIP by province/territory and income level ($30k–$200k) for 2026. Computed from CanPay Insights' open rules engine using CRA and Revenu Québec 2026 rates.",
+                "Net pay, federal and provincial income tax, CPP/CPP2, EI, and Quebec QPP/QPIP by province/territory and income level ($30k–$200k) for 2027. Computed from CanPay Insights' open rules engine using CRA and Revenu Québec 2027 rates.",
               creator: { '@id': 'https://canpayinsights.ca/#org' },
               license: 'https://creativecommons.org/licenses/by/4.0/',
               isAccessibleForFree: true,
               url: 'https://canpayinsights.ca/data',
               spatialCoverage: 'Canada',
-              temporalCoverage: '2026',
-              keywords: ['Canada payroll', 'take-home pay', 'net pay', 'CPP', 'CPP2', 'EI', 'income tax', 'provincial tax', '2026 tax'],
+              temporalCoverage: '2027',
+              keywords: ['Canada payroll', 'take-home pay', 'net pay', 'CPP', 'CPP2', 'EI', 'income tax', 'provincial tax', '2027 tax'],
               distribution: [
                 {
                   '@type': 'DataDownload',
                   encodingFormat: 'text/csv',
-                  contentUrl: 'https://canpayinsights.ca/data/canpay-take-home-2026.csv',
+                  contentUrl: 'https://canpayinsights.ca/data/canpay-take-home-2027.csv',
                 },
                 {
                   '@type': 'DataDownload',
                   encodingFormat: 'application/json',
-                  contentUrl: 'https://canpayinsights.ca/data/canpay-take-home-2026.json',
+                  contentUrl: 'https://canpayinsights.ca/data/canpay-take-home-2027.json',
                 },
               ],
             },

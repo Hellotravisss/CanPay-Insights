@@ -292,7 +292,7 @@ export const main: Record<string, string> = {
   'rep.estRefund': 'ਅੰਦਾਜ਼ਨ ਟੈਕਸ ਰਿਫੰਡ',
   'rep.biweeklyDeposit': 'ਦੋ-ਹਫ਼ਤਾਵਾਰੀ ਆਟੋ-ਡਿਪਾਜ਼ਿਟ',
   'rep.tfsaStrategy': 'TFSA ਰਣਨੀਤੀ',
-  'rep.tfsaRoom2026': '2026 ਯੋਗਦਾਨ ਥਾਂ',
+  'rep.tfsaRoom2026': '{year} ਯੋਗਦਾਨ ਥਾਂ',
   'rep.lifetimeRoom': 'ਜੀਵਨ ਭਰ ਦੀ ਉਪਲਬਧ ਥਾਂ',
   'rep.tfsaNote': 'TFSA ਵਿੱਚ ਸਾਰਾ ਨਿਵੇਸ਼ ਵਾਧਾ ਪੂਰੀ ਤਰ੍ਹਾਂ ਟੈਕਸ-ਮੁਕਤ ਹੈ। ਐਮਰਜੈਂਸੀ ਫੰਡ ਜਾਂ ਲੰਬੇ ਸਮੇਂ ਦੇ ਵਾਧੇ ਲਈ ਆਦਰਸ਼।',
   'rep.checklist': 'ਤੁਹਾਡੀ ਕਾਰਵਾਈ ਸੂਚੀ',
