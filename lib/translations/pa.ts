@@ -105,6 +105,8 @@ export const main: Record<string, string> = {
   'hourly.unpaidBreak': 'ਬਿਨਾਂ ਤਨਖਾਹ ਬ੍ਰੇਕ (ਮਿੰਟ)',
   'hourly.shiftPremium': 'ਸ਼ਿਫਟ ਪ੍ਰੀਮੀਅਮ',
   'hourly.premiumRate': 'ਪ੍ਰੀਮੀਅਮ ਰੇਟ ($/ਘੰਟਾ)',
+  'hourly.premiumOt': 'ਓਵਰਟਾਈਮ ਵਿੱਚ 1.5×',
+  'hourly.premiumOtHint': 'ਸਿਰਫ਼ ਜੇ ਤੁਹਾਡਾ ਮਾਲਕ ਇਸ ਤਰ੍ਹਾਂ ਦਿੰਦਾ ਹੈ',
   'hourly.from': 'ਤੋਂ',
   'hourly.to': 'ਤੱਕ',
   'hourly.addIncomeHint': 'ਸਟੈਟ ਹੌਲੀਡੇ ਤਨਖਾਹ, ਸਿੱਕ ਪੇਅ, ਬੋਨਸ, ਆਦਿ — ਇਸ ਪੀਰੀਅਡ ਦੀ ਕੁੱਲ ਆਮਦਨ ਵਿੱਚ ਜੋੜਿਆ ਗਿਆ',

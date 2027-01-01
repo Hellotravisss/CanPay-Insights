@@ -123,7 +123,7 @@ const AnnualSalaryInput: React.FC<Props> = ({ inputs, setInputs }) => {
         <label className="block text-sm font-bold text-ink-2 mb-2">
           {t('common.province')} <span className="text-red-600">*</span>
         </label>
-        <select
+        <select aria-label={t('common.province')}
           value={inputs.province}
           onChange={(e) => setInputs({ ...inputs, province: e.target.value })}
           className="w-full px-4 py-3 border-2 border-line rounded-lg focus:border-red-500 focus:outline-none font-medium"
@@ -239,6 +239,7 @@ const AnnualSalaryInput: React.FC<Props> = ({ inputs, setInputs }) => {
             <input
               type="checkbox"
               className="sr-only peer"
+              aria-label={t('annual.equity')}
               checked={equityOpen}
               onChange={(e) => { setEquityOn(e.target.checked); setInputs({ ...inputs, equityVestingAnnual: e.target.checked ? (inputs.equityVestingAnnual || 20000) : 0 }); }}
             />
@@ -281,6 +282,7 @@ const AnnualSalaryInput: React.FC<Props> = ({ inputs, setInputs }) => {
             <input
               type="checkbox"
               className="sr-only peer"
+              aria-label={t('annual.rrsp')}
               checked={!!(inputs.rrspType === 'percent' ? (inputs.rrspPercentage && inputs.rrspPercentage > 0) : (inputs.rrspContributionPerPeriod && inputs.rrspContributionPerPeriod > 0))}
               onChange={(e) => setInputs({
                 ...inputs,
@@ -368,7 +370,7 @@ const AnnualSalaryInput: React.FC<Props> = ({ inputs, setInputs }) => {
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-red-800 mb-1.5 ml-1">{t('annual.employerMatch')}</label>
-                    <select
+                    <select aria-label={t('annual.employerMatch')}
                       className="w-full py-2 pl-2 pr-7 bg-white text-ink border border-red-200 rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none text-xs sm:text-sm font-semibold truncate"
                       value={(inputs as any).rrspMatchPolicy || 'equal'}
                       onChange={(e) => {

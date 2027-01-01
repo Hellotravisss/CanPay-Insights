@@ -105,6 +105,8 @@ export const main: Record<string, string> = {
   'hourly.unpaidBreak': 'Descanso no pagado (min)',
   'hourly.shiftPremium': 'Prima por turno',
   'hourly.premiumRate': 'Tarifa de prima ($/h)',
+  'hourly.premiumOt': '1.5× en horas extra',
+  'hourly.premiumOtHint': 'Solo si su empleador paga la prima así',
   'hourly.from': 'Desde',
   'hourly.to': 'Hasta',
   'hourly.addIncomeHint': 'Pago de día festivo, pago por enfermedad, bono, etc. — se suma al bruto de este período',

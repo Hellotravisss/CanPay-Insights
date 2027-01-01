@@ -105,6 +105,8 @@ export const main: Record<string, string> = {
   'hourly.unpaidBreak': '무급 휴게 시간 (분)',
   'hourly.shiftPremium': '교대 근무 수당',
   'hourly.premiumRate': '수당 시급 ($/시간)',
+  'hourly.premiumOt': '초과근무 시간에는 1.5배',
+  'hourly.premiumOtHint': '고용주가 이렇게 지급하는 경우에만',
   'hourly.from': '시작',
   'hourly.to': '종료',
   'hourly.addIncomeHint': '공휴일 수당, 병가 수당, 보너스 등 — 이번 기간 총소득에 합산됩니다',

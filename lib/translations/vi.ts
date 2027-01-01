@@ -105,6 +105,8 @@ export const main: Record<string, string> = {
   'hourly.unpaidBreak': 'Thời Gian Nghỉ Không Lương (phút)',
   'hourly.shiftPremium': 'Phụ Cấp Ca Làm',
   'hourly.premiumRate': 'Mức Phụ Cấp ($/giờ)',
+  'hourly.premiumOt': '1,5× trong giờ tăng ca',
+  'hourly.premiumOtHint': 'Chỉ khi chủ trả phụ cấp theo cách này',
   'hourly.from': 'Từ',
   'hourly.to': 'Đến',
   'hourly.addIncomeHint': 'Lương ngày lễ, lương nghỉ ốm, tiền thưởng, v.v. — cộng vào lương gộp kỳ này',

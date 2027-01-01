@@ -105,6 +105,8 @@ export const main: Record<string, string> = {
   'hourly.unpaidBreak': 'Неоплачувана перерва (хв)',
   'hourly.shiftPremium': 'Надбавка за зміну',
   'hourly.premiumRate': 'Ставка надбавки ($/год)',
+  'hourly.premiumOt': '1,5× у понаднормові години',
+  'hourly.premiumOtHint': 'Лише якщо роботодавець платить надбавку саме так',
   'hourly.from': 'Від',
   'hourly.to': 'До',
   'hourly.addIncomeHint': 'Оплата за свято, лікарняні, бонус тощо — додається до валової суми цього періоду',

@@ -50,6 +50,37 @@ for (const [s, e, want] of [['22:00', '06:00', 80], ['18:00', '02:00', 40], ['00
   expect(`premium hours, shift ${s}–${e}`, shift(s, e).shiftPremiumHours, want);
 }
 
+// 2b. Premium at 1.5x during overtime (employer's rule, off by default). Hours that
+// fall in overtime are the end of the shift, worked out by hand for each case.
+type Prem = [province: string, startTime: string, endTime: string, days: number, brk: number, window: [string, string]];
+const prem = ([province, startTime, endTime, days, brk, window]: Prem, overtimeAt15?: boolean) => calculateSalary({
+  province, hourlyWage: 29,
+  shift: { startTime, endTime, unpaidBreakMinutes: brk, daysActive: Array.from({ length: 7 }, (_, i) => i < days) },
+  premium: { enabled: true, ratePerHour: 5, startTime: window[0], endTime: window[1], ...(overtimeAt15 === undefined ? {} : { overtimeAt15 }) },
+} as never);
+const dayBC: Prem = ['British Columbia', '06:00', '18:00', 5, 0, ['16:00', '06:00']];
+expect('premium option absent, BC 06-18, year', prem(dayBC).grossPayAnnual, 108160);
+expect('premium option off, BC 06-18, year', prem(dayBC, false).grossPayAnnual, 108160);
+expect('premium option on, BC 06-18, year', prem(dayBC, true).grossPayAnnual, 109460);
+// per week: premium hours, and how many of them are overtime hours
+const premCases: [string, Prem, number, number][] = [
+  ['BC night 18-06 past midnight, 4 days', ['British Columbia', '18:00', '06:00', 4, 0, ['22:00', '06:00']], 32, 16],
+  ['BC 20-06, premium only 20-02, 3 days', ['British Columbia', '20:00', '06:00', 3, 0, ['20:00', '02:00']], 18, 0],
+  ['BC 14 h with double time, 2 days', ['British Columbia', '08:00', '22:00', 2, 0, ['18:00', '23:00']], 8, 8],
+  ['BC 30 min break, 06-16:30, 5 days', ['British Columbia', '06:00', '16:30', 5, 30, ['16:00', '20:00']], 2.5, 2.5],
+  ['BC six 8 h days, over 40 in the week', ['British Columbia', '14:00', '22:00', 6, 0, ['18:00', '06:00']], 24, 4],
+  ['ON six 8 h days, over 44 in the week', ['Ontario', '14:00', '22:00', 6, 0, ['20:00', '06:00']], 12, 2],
+  ['ON five 8 h days, no overtime', ['Ontario', '14:00', '22:00', 5, 0, ['14:00', '22:00']], 40, 0],
+];
+for (const [label, args, premiumHours, inOvertime] of premCases) {
+  const on = prem(args, true), off = prem(args, false);
+  const e = on.earnings!;
+  expect(`${label}: premium hours`, on.shiftPremiumHours, premiumHours * 2);
+  expect(`${label}: premium pay off`, off.earnings!.shiftPremium!, premiumHours * 2 * 5);
+  expect(`${label}: premium pay on`, e.shiftPremium!, (premiumHours + inOvertime * 0.5) * 2 * 5);
+  expect(`${label}: rows add up to gross`, e.regular! + e.overtime15! + e.overtime20! + e.shiftPremium!, on.grossPayBiWeekly);
+}
+
 // 3. One-time bonus in hourly mode = the CRA bonus method, not × 26
 const hourly = (bonus: number, province: string) => calculateSalary({
   province, hourlyWage: 25,

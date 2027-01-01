@@ -360,6 +360,30 @@ const calculateTotalTax = (
   };
 };
 
+/**
+ * What the cheque-by-cheque view (lib/chequeYear.ts) needs to know about a REGULAR
+ * pay: one-time amounts and RSUs are not in it. `taxSlope` is the tax on one more
+ * dollar: enhanced CPP comes off taxable income, so a cheque without it is taxed more.
+ */
+const chequeBasis = (
+  periods: number, gross: number, result: { federalTax: number; provincialTax: number },
+  annual: { pensionable: number; insurable: number; qpip: number; cpp: number; ei: number; net: number },
+  taxAt: (extra: number) => { total: number }
+): NonNullable<CalculationResult['chequeBasis']> => {
+  const tax = result.federalTax + result.provincialTax;
+  return {
+    periods,
+    pensionable: annual.pensionable / periods,
+    insurable: annual.insurable / periods,
+    qpipInsurable: annual.qpip / periods,
+    tax: tax / periods,
+    taxSlope: (taxAt(500).total - tax) / 500,
+    // gross minus everything that is the same on every cheque (RRSP, pension, dues, LTD…)
+    beforeTax: (annual.net + tax + annual.cpp + annual.ei) / periods,
+    gross,
+  };
+};
+
 // ============================================
 // TIME CALCULATION HELPERS
 // ============================================
@@ -390,6 +414,30 @@ const getOverlapMinutes = (
     if (start < end) total += end - start;
   }
   return total;
+};
+
+/**
+ * Premium hours in a week that fall inside overtime, for employers who pay the
+ * shift premium at 1.5× there ($5 becomes $7.50, in double time too). That is an
+ * employer's or a union's rule, not the law, so it is an option and off by default.
+ *
+ * Overtime is the END of the shift: the hours after the daily threshold, and, once
+ * the week passes its own threshold, the last regular hours of that day. An unpaid
+ * break is taken to fall before the overtime starts.
+ */
+const overtimePremiumHours = (
+  start: number, elapsed: number, paidHours: number, days: number, rule: ProvincialRule, pStart: number, pEnd: number
+): number => {
+  const dailyOt = rule.dailyOtThreshold ? Math.max(0, paidHours - rule.dailyOtThreshold) : 0;
+  const regular = paidHours - dailyOt;
+  let minutes = 0, week = 0;
+  for (let i = 0; i < days; i++) {
+    const weeklyOt = Math.min(regular, Math.max(0, week + regular - rule.weeklyOtThreshold));
+    week += regular;
+    const ot = (dailyOt + weeklyOt) * 60;
+    if (ot > 0) minutes += getOverlapMinutes(start + elapsed - ot, start + elapsed, pStart, pEnd);
+  }
+  return minutes / 60;
 };
 
 // ============================================
@@ -509,6 +557,10 @@ const calculateSalaryRecurring = (inputs: SalaryInputs): CalculationResult => {
     premiumHoursPerDay = overlapMins / 60;
   }
   const totalPremiumHours = premiumHoursPerDay * daysWorkedCount;
+  const otPremiumHours = inputs.premium.enabled && inputs.premium.overtimeAt15
+    ? overtimePremiumHours(startMins, dailyWorkMinutes, dailyPaidHours, daysWorkedCount, provinceRule,
+        timeToMinutes(inputs.premium.startTime), timeToMinutes(inputs.premium.endTime))
+    : 0;
 
   // 4. Gross Pay (Bi-Weekly)
   const biWeeklyMultiplier = 2;
@@ -516,7 +568,7 @@ const calculateSalaryRecurring = (inputs: SalaryInputs): CalculationResult => {
   const biWeeklyRegularPay = regularHours * inputs.hourlyWage * biWeeklyMultiplier;
   const biWeeklyOt15Pay = otHours15 * (inputs.hourlyWage * provinceRule.otRate) * biWeeklyMultiplier;
   const biWeeklyOt20Pay = otHours20 * (inputs.hourlyWage * 2.0) * biWeeklyMultiplier;
-  const biWeeklyPremiumPay = totalPremiumHours * inputs.premium.ratePerHour * biWeeklyMultiplier;
+  const biWeeklyPremiumPay = (totalPremiumHours + otPremiumHours * 0.5) * inputs.premium.ratePerHour * biWeeklyMultiplier;
   
   // 4b. Additional income this period
   const addl = inputs.additionalIncome;
@@ -574,6 +626,10 @@ const calculateSalaryRecurring = (inputs: SalaryInputs): CalculationResult => {
     overtimeHours20: otHours20 * biWeeklyMultiplier,
     shiftPremiumHours: totalPremiumHours * biWeeklyMultiplier,
 
+    chequeBasis: chequeBasis(26, grossPayBiWeekly, taxResult,
+      { pensionable: inputs.under18 ? 0 : annualGross + annualTaxableBenefits + annualMatch, insurable: annualGross + annualMatch, qpip: isQuebec ? annualGross + annualTaxableBenefits : 0,
+        cpp: cppResult.total + qpipAnnual, ei: eiAnnual, net: netPayAnnual },
+      (extra) => calculateTotalTax(taxableIncome + extra, cppResult, inputs.province, eiAnnual, qpipAnnual, { spouseNetIncome: inputs.spouseNetIncome, totalClaims: inputs.totalClaims })),
     grossPayBiWeekly,
     federalTax: taxResult.federalTax / 26,
     provincialTax: taxResult.provincialTax / 26,
@@ -780,6 +836,10 @@ const calculateAnnualRecurring = (inputs: AnnualSalaryInputs): CalculationResult
     overtimeHours20: 0,
     shiftPremiumHours: 0,
     
+    chequeBasis: chequeBasis(periodsPerYear, grossPayPerPeriod, taxResult,
+      { pensionable: inputs.under18 ? 0 : annualGross + annualTaxableBenefits + annualMatch, insurable: annualGross + annualMatch, qpip: isQuebec ? annualGross + annualTaxableBenefits : 0,
+        cpp: cppResult.total + qpipAnnual, ei: eiAnnual, net: netPayAnnual },
+      (extra) => calculateTotalTax(taxableIncome + extra, cppResult, province, eiAnnual, qpipAnnual, { spouseNetIncome: inputs.spouseNetIncome, totalClaims: inputs.totalClaims })),
     grossPayBiWeekly: grossPayPerPeriod,
     federalTax: taxResult.federalTax / periodsPerYear,
     provincialTax: taxResult.provincialTax / periodsPerYear,
@@ -951,6 +1011,10 @@ export const calculateFromTimesheet = (inputs: TimesheetInputs): CalculationResu
     overtimeHours20: otHours20,
     shiftPremiumHours: 0,
     
+    chequeBasis: chequeBasis(periodsPerYear, totalGross, taxResult,
+      { pensionable: inputs.under18 ? 0 : annualGross + annualTaxableBenefits + annualMatch - annualDirectTips, insurable: annualGross + annualMatch - annualDirectTips, qpip: isQuebec ? annualGross + annualTaxableBenefits : 0,
+        cpp: cppResult.total + qpipAnnual, ei: eiAnnual, net: netPayAnnual },
+      (extra) => calculateTotalTax(taxableIncome + extra, cppResult, province, eiAnnual, qpipAnnual, { spouseNetIncome: inputs.spouseNetIncome, totalClaims: inputs.totalClaims })),
     grossPayBiWeekly: totalGross,
     federalTax: taxResult.federalTax / periodsPerYear,
     provincialTax: taxResult.provincialTax / periodsPerYear,

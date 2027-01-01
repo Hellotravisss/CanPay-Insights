@@ -105,6 +105,8 @@ export const main: Record<string, string> = {
   'hourly.unpaidBreak': 'Unpaid Break (mins)',
   'hourly.shiftPremium': 'Shift Premium',
   'hourly.premiumRate': 'Premium Rate ($/hr)',
+  'hourly.premiumOt': '1.5× sa oras ng overtime',
+  'hourly.premiumOtHint': 'Kung ganito lang magbayad ang employer mo',
   'hourly.from': 'Mula',
   'hourly.to': 'Hanggang',
   'hourly.addIncomeHint': 'Stat holiday pay, sick pay, bonus, atbp. — idinagdag sa gross ngayong period',

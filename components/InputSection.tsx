@@ -58,7 +58,7 @@ const InputSection: React.FC<Props> = ({ inputs, setInputs }) => {
       <div className="grid grid-cols-1 gap-6">
         <div>
           <label className="block text-sm font-bold text-ink-2 mb-2">{t('hourly.provinceTerritory')}</label>
-          <select 
+          <select aria-label={t('hourly.provinceTerritory')} 
             className="w-full p-3 bg-white text-ink border border-ink-5 rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none transition-all cursor-pointer hover:border-red-300 shadow-sm"
             value={inputs.province}
             onChange={(e) => setInputs({...inputs, province: e.target.value})}
@@ -165,6 +165,7 @@ const InputSection: React.FC<Props> = ({ inputs, setInputs }) => {
             <input 
               type="checkbox" 
               className="sr-only peer"
+              aria-label={t('hourly.shiftPremium')}
               checked={inputs.premium.enabled}
               onChange={(e) => updatePremium('enabled', e.target.checked)}
             />
@@ -207,6 +208,18 @@ const InputSection: React.FC<Props> = ({ inputs, setInputs }) => {
                   />
                </div>
              </div>
+             <label className="flex items-start gap-2.5 cursor-pointer">
+               <input
+                 type="checkbox"
+                 className="mt-0.5 h-4 w-4 accent-red-600"
+                 checked={!!inputs.premium.overtimeAt15}
+                 onChange={(e) => updatePremium('overtimeAt15', e.target.checked)}
+               />
+               <span className="text-sm text-ink">
+                 {t('hourly.premiumOt')}
+                 <span className="block text-xs text-ink-3">{t('hourly.premiumOtHint')}</span>
+               </span>
+             </label>
           </div>
         )}
       </div>
@@ -332,6 +345,7 @@ const InputSection: React.FC<Props> = ({ inputs, setInputs }) => {
             <input
               type="checkbox"
               className="sr-only peer"
+              aria-label={t('annual.rrsp')}
               checked={!!(inputs.rrspType === 'percent' ? (inputs.rrspPercentage && inputs.rrspPercentage > 0) : (inputs.rrspContributionPerPeriod && inputs.rrspContributionPerPeriod > 0))}
               onChange={(e) => setInputs({
                 ...inputs,
@@ -419,7 +433,7 @@ const InputSection: React.FC<Props> = ({ inputs, setInputs }) => {
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-red-800 mb-1.5 ml-1">{t('annual.employerMatch')}</label>
-                    <select
+                    <select aria-label={t('annual.employerMatch')}
                       className="w-full py-2 pl-2 pr-7 bg-white text-ink border border-red-200 rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none text-xs sm:text-sm font-semibold truncate"
                       value={(inputs as any).rrspMatchPolicy || 'equal'}
                       onChange={(e) => {

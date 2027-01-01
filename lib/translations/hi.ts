@@ -105,6 +105,8 @@ export const main: Record<string, string> = {
   'hourly.unpaidBreak': 'अनपेड ब्रेक (मिनट)',
   'hourly.shiftPremium': 'शिफ्ट प्रीमियम',
   'hourly.premiumRate': 'प्रीमियम रेट ($/घंटा)',
+  'hourly.premiumOt': 'ओवरटाइम में 1.5×',
+  'hourly.premiumOtHint': 'केवल तभी जब आपका नियोक्ता ऐसे देता हो',
   'hourly.from': 'से',
   'hourly.to': 'तक',
   'hourly.addIncomeHint': 'स्टैट हॉलिडे पे, सिक पे, बोनस, आदि — इस पीरियड की ग्रॉस में जुड़ता है',
