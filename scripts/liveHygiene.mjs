@@ -38,8 +38,11 @@ export function checkPage(path, html) {
   const canon = (html.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/i) || [])[1];
   if (canon && canon.replace(/\/$/, '') !== (BASE + path).replace(/\/$/, '')) fails.push(`canonical points elsewhere: ${canon}`);
 
-  const want = path.startsWith('/zh') ? 'zh' : path.startsWith('/fr') ? 'fr' : null;
-  if (want && !new RegExp(`lang="${want}`, 'i').test(html)) fails.push(`no lang="${want}…" on a ${want} page`);
+  // The <html> tag itself: lang="zh" on an inner <div>, or hreflang="zh-…" in the
+  // alternates, hid an English <html> on every /zh and /fr page until 2027-01-01.
+  const want = /^\/zh(\/|$)/.test(path) ? 'zh' : /^\/fr(\/|$)/.test(path) ? 'fr' : 'en';
+  const have = (html.match(/<html\b[^>]*?\slang="([^"]*)"/i) || [])[1];
+  if (have === undefined ? want !== 'en' : have.split('-')[0] !== want) fails.push(`<html lang="${have ?? ''}"> on a ${want} page`);
 
   for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
     try { JSON.parse(m[1]); } catch { fails.push('JSON-LD does not parse'); }
@@ -119,6 +122,9 @@ function selftest() {
     ['/a', '<title>A - CanPay Insights | CanPay Insights</title><h1>a</h1>', 'brand'],
     ['/a', '<title>Guide 2025 | CanPay Insights</title><h1>a</h1>', '2025'],
     ['/zh/x', '<html lang="en"><title>中文 | CanPay Insights</title><h1>a</h1>', 'lang'],
+    ['/zh/x', '<html lang="en"><link hrefLang="zh-Hans" href="/zh"><title>中文</title><div lang="zh-Hans"><h1>a</h1></div>', 'English <html> around a Chinese <div>'],
+    ['/fr/x', '<html lang="en"><title>Paie</title><div lang="fr-CA"><h1>a</h1></div>', 'English <html> on a French page'],
+    ['/a', '<html lang="zh-Hans"><title>A</title><h1>a</h1>', 'Chinese <html> on an English page'],
     ['/a', '<title>A</title><h1>a</h1><meta name="robots" content="noindex">', 'noindex'],
     ['/a', '<title>A</title><h1>a</h1><script type="application/ld+json">{bad</script>', 'JSON-LD'],
   ];
@@ -127,6 +133,7 @@ function selftest() {
   if (checkPage('/wages', '<title>Wages (2025 data) — 2026 | CanPay Insights</title><h1>w</h1>').length) { console.log('false alarm on "2025 data"'); missed++; }
   if (checkPage('/b', '<title>Wage Growth Slowest Since 2017, August 2026 | CanPay Insights</title><h1>w</h1>').length) { console.log('false alarm on a referenced year'); missed++; }
   if (checkPage('/about', '<title>About CanPay Insights — Free Canadian Take-Home Pay Calculator | CanPay Insights</title><h1>w</h1>').length) { console.log('false alarm on the brand inside a title'); missed++; }
+  if (checkPage('/zh/x', '<html lang="zh-Hans"><title>中文</title><h1>a</h1>').length) { console.log('false alarm on a Chinese page'); missed++; }
   for (const [p, html, what] of cases) if (!checkPage(p, html).length) { console.log(`MISSED planted ${what}`); missed++; }
   const today = '2026-10-01';
   if (!checkSitemapDates(Array(30).fill(today), today).length) { console.log('MISSED build-time sitemap dates'); missed++; }

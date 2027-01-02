@@ -4,7 +4,8 @@
   // separate, later step so each move can be rolled back on its own.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "canpay-insights",
-  "main": ".open-next/worker.js",
+  // Wraps the generated .open-next/worker.js to set <html lang> on /zh and /fr.
+  "main": "cloudflare/worker.mjs",
   "compatibility_date": "2026-08-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
