@@ -106,14 +106,20 @@ const FHSA_LIFETIME_LIMIT = 40000;
 const pensionInputs = (pensionAnnual: number) =>
   pensionAnnual > 0 ? { deductions: { ltdPremium: 0, unionDues: 0, otherDeductions: 0, pension: pensionAnnual / 26 } } : {};
 
-export const incomeTaxAt = (annualIncome: number, province: string, pensionAnnual = 0): number => {
-  const r = calculateFromAnnualSalary({ province, annualSalary: Math.max(0, annualIncome), payFrequency: PayFrequency.BI_WEEKLY, ...pensionInputs(pensionAnnual) } as AnnualSalaryInputs);
+export const incomeTaxAt = (annualIncome: number, province: string, pensionAnnual = 0, deducted = 0): number => {
+  const r = calculateFromAnnualSalary({ province, annualSalary: Math.max(0, annualIncome), payFrequency: PayFrequency.BI_WEEKLY, rrspType: 'amount', rrspContributionPerPeriod: Math.max(0, deducted) / 26, ...pensionInputs(pensionAnnual) } as AnnualSalaryInputs);
   return (r.federalTax + r.provincialTax) * 26;
 };
 
 /**
- * Tax a deduction (RRSP, FHSA) actually saves: tax at the income minus tax at
- * the income less the deduction, both from the engine.
+ * Tax a deduction (RRSP, FHSA) actually saves: tax without it minus tax with
+ * it, both from the engine.
+ *
+ * The deduction goes into the engine as a deduction. Until 2027-01-01 it was
+ * imitated by a salary lower by the same amount, which also took away CPP and
+ * EI and the tax relief they carry, so the saving came out too low: Ontario,
+ * $50,000, a $5,000 RRSP showed $1,032 and saves $1,102.
+ * `already` is what has been deducted before this amount (RRSP made so far).
  *
  * Multiplying the whole amount by the marginal rate — what this file did until
  * 2026-09-22 — assumes every dollar is saved at the top rate. A large
@@ -121,8 +127,8 @@ export const incomeTaxAt = (annualIncome: number, province: string, pensionAnnua
  * saving: Ontario, $120,000, a $17,280 RRSP was shown saving $7,501 when it
  * saves $6,007. The marginal rate is right only for the next dollar.
  */
-export const taxSavedByDeduction = (annualIncome: number, province: string, amount: number, pensionAnnual = 0): number =>
-  Math.max(0, Math.floor(incomeTaxAt(annualIncome, province, pensionAnnual) - incomeTaxAt(annualIncome - Math.max(0, amount), province, pensionAnnual)));
+export const taxSavedByDeduction = (annualIncome: number, province: string, amount: number, pensionAnnual = 0, already = 0): number =>
+  Math.max(0, Math.floor(incomeTaxAt(annualIncome, province, pensionAnnual, already) - incomeTaxAt(annualIncome, province, pensionAnnual, already + Math.max(0, amount))));
 
 /**
  * The nearest income below this one at which the combined marginal rate
@@ -133,10 +139,12 @@ export const taxSavedByDeduction = (annualIncome: number, province: string, amou
  */
 export const nextRateDrop = (annualIncome: number, province: string, maxDown: number, pensionAnnual = 0): number | null => {
   const step = 250;
-  const rateAt = (x: number) => (incomeTaxAt(x, province, pensionAnnual) - incomeTaxAt(x - step, province, pensionAnnual)) / step;
-  const top = rateAt(annualIncome);
-  for (let x = annualIncome - step; x >= Math.max(step, annualIncome - maxDown); x -= step) {
-    if (top - rateAt(x) >= 0.01) return x;
+  // Rate on the next $250 once `d` dollars are deducted. Walking the salary down instead
+  // met the CPP2 ceiling ($87,400) and called it a tax bracket (fixed 2027-01-01).
+  const rateAfter = (d: number) => (incomeTaxAt(annualIncome, province, pensionAnnual, d) - incomeTaxAt(annualIncome, province, pensionAnnual, d + step)) / step;
+  const top = rateAfter(0);
+  for (let d = step; d <= maxDown && d + step <= annualIncome; d += step) {
+    if (top - rateAfter(d) >= 0.01) return annualIncome - d;
   }
   return null;
 };
@@ -150,15 +158,17 @@ export const calculateMarginalRate = (
   // removes. A window centred on the income straddled the QPP2/CPP2 ceiling at
   // $85,000 — Quebec showed 35.3% beside a $1,731 refund on $5,000 (34.6%), and
   // "Federal 17% + Prov. 19%" that added to 36 (2026-10-26).
-  const hi = annualIncome;
-  const lo = Math.max(0, annualIncome - 1000);
-  const taxAt = (income: number) => {
-    const r = calculateFromAnnualSalary({ province, annualSalary: income, payFrequency: PayFrequency.BI_WEEKLY, ...pensionInputs(pensionAnnual) } as AnnualSalaryInputs);
+  // Measured as a deduction since 2027-01-01, like the refund beside it: a salary
+  // $1,000 lower also loses CPP and EI relief, which read Quebec as 34.6%, not 36.1%.
+  const step = Math.min(1000, annualIncome);
+  if (step <= 0) return { federal: 0, provincial: 0, combined: 0 };
+  const taxAt = (deducted: number) => {
+    const r = calculateFromAnnualSalary({ province, annualSalary: annualIncome, payFrequency: PayFrequency.BI_WEEKLY, rrspType: 'amount', rrspContributionPerPeriod: deducted / 26, ...pensionInputs(pensionAnnual) } as AnnualSalaryInputs);
     return { fed: r.federalTax * 26, prov: r.provincialTax * 26 };
   };  // split federal/provincial here; incomeTaxAt gives the combined figure
-  const a = taxAt(lo), b = taxAt(hi);
-  const federal = Math.max(0, (b.fed - a.fed) / (hi - lo));
-  const provincial = Math.max(0, (b.prov - a.prov) / (hi - lo));
+  const a = taxAt(step), b = taxAt(0);
+  const federal = Math.max(0, (b.fed - a.fed) / step);
+  const provincial = Math.max(0, (b.prov - a.prov) / step);
   return { federal, provincial, combined: federal + provincial };
 };
 
@@ -437,9 +447,9 @@ export const generateTaxOptimization = (
   const otherStrategies = generateOtherStrategies(annualIncome, province);
 
   // Calculate total potential savings
+  // RRSP and FHSA are measured together: added one by one, both would claim the top dollars.
   const totalPotentialSavings =
-    rrsp.taxSavings +
-    fhsa.taxSavings +
+    taxSavedByDeduction(annualIncome, province, rrsp.recommendedAmount + fhsa.recommendedAmount, pensionAnnual) +
     otherStrategies.reduce((sum, s) => sum + s.estimatedSavings, 0);
 
   // Generate action plan

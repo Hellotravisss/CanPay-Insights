@@ -295,10 +295,9 @@ const GeminiAdvisor: React.FC<Props> = ({ results, inputs, onReportOpen }) => {
 
     const remainingRRSPOptimum = Math.max(0, taxOptimization.rrsp.recommendedAmount - annualRRSPActual);
     const biweeklyTopUp = Math.round(remainingRRSPOptimum / periodsPerYear);
-    // Measured by the engine from where the visitor already is (income less the
-    // RRSP they already make), not "amount × top rate", which overstates a
+    // Measured by the engine on top of the RRSP the visitor already makes, not "amount × top rate", which overstates a
     // top-up that reaches into a lower bracket.
-    const extraRefund = taxSavedByDeduction(annualIncome - annualRRSPActual, inputs.province, remainingRRSPOptimum, pensionAnnual);
+    const extraRefund = taxSavedByDeduction(annualIncome, inputs.province, remainingRRSPOptimum, pensionAnnual, annualRRSPActual);
 
     // Read from FEDERAL_BRACKETS, the table the engine uses. This used to be a
     // hand-typed copy of the 2025 brackets (15% to $57,375 …), so every visitor
