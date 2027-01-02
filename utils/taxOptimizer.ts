@@ -448,9 +448,10 @@ export const generateTaxOptimization = (
 
   // Calculate total potential savings
   // RRSP and FHSA are measured together: added one by one, both would claim the top dollars.
+  // Nothing else belongs here. Until 2027-01-01 flat guesses for child care, tuition,
+  // medical costs and a first home were added for every visitor, and shown nowhere.
   const totalPotentialSavings =
-    taxSavedByDeduction(annualIncome, province, rrsp.recommendedAmount + fhsa.recommendedAmount, pensionAnnual) +
-    otherStrategies.reduce((sum, s) => sum + s.estimatedSavings, 0);
+    taxSavedByDeduction(annualIncome, province, rrsp.recommendedAmount + fhsa.recommendedAmount, pensionAnnual);
 
   // Generate action plan
   const actionPlan: string[] = [];

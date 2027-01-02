@@ -58,9 +58,8 @@ for (const p of Object.values(Province) as string[]) {
 
     // RRSP and FHSA together: one after the other, not both off the top dollars
     checks++;
-    const others = o.otherStrategies.reduce((sum: number, s: { estimatedSavings: number }) => sum + s.estimatedSavings, 0);
-    const both = saved(inc, p, r.recommendedAmount + f.recommendedAmount) + others;
-    if (Math.abs(o.summary.totalPotentialSavings - both) > 1) failures.push(`${p} $${inc}: total shown $${o.summary.totalPotentialSavings}, engine says $${both} for RRSP + FHSA together`);
+    const both = saved(inc, p, r.recommendedAmount + f.recommendedAmount);
+    if (Math.abs(o.summary.totalPotentialSavings - both) > 1) failures.push(`${p} $${inc}: total shown $${o.summary.totalPotentialSavings}, engine says $${both} for RRSP + FHSA together, and nothing else belongs in it`);
 
     // "drop into a lower bracket" must be true when it is said
     if (r.tierRecommendation === 'tier.bracket') {
