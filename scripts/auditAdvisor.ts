@@ -10,7 +10,7 @@
  * up to 25%; and advice to "contribute enough to drop into a lower bracket"
  * aimed at $90,000, which is not a bracket boundary anywhere.
  */
-import { generateTaxOptimization, calculateRRSPScenarios, incomeTaxAt, calculateMarginalRate, estimatePensionAdjustment } from '../utils/taxOptimizer';
+import { generateTaxOptimization, calculateRRSPScenarios, calculateMarginalRate, estimatePensionAdjustment } from '../utils/taxOptimizer';
 import { calculateFromAnnualSalary } from '../utils/taxEngine';
 import { PayFrequency, type AnnualSalaryInputs } from '../types';
 import { RRSP_DOLLAR_LIMIT } from '../constants';
@@ -19,7 +19,24 @@ import { Province } from '../types';
 const INCOMES = [30000, 45000, 52000, 60000, 75000, 90000, 100000, 120000, 150000, 200000, 300000];
 const failures: string[] = [];
 let checks = 0;
-const saved = (inc: number, p: string, amt: number) => Math.max(0, Math.floor(incomeTaxAt(inc, p) - incomeTaxAt(inc - amt, p)));
+// The truth is asked of the engine here, never of utils/taxOptimizer.ts. Until
+// 2027-01-01 it was computed with that file's own incomeTaxAt, so the gate repeated
+// the mistake it was meant to catch: a deduction imitated by a lower salary.
+const taxWith = (inc: number, p: string, rrsp: number, pen = 0) => {
+  const r = calculateFromAnnualSalary({ province: p, annualSalary: inc, payFrequency: PayFrequency.BI_WEEKLY,
+    rrspType: 'amount', rrspContributionPerPeriod: rrsp / 26,
+    deductions: { ltdPremium: 0, unionDues: 0, otherDeductions: 0, pension: pen / 26 } } as AnnualSalaryInputs);
+  return (r.federalTax + r.provincialTax) * 26;
+};
+const saved = (inc: number, p: string, amt: number, pen = 0) => Math.max(0, Math.floor(taxWith(inc, p, 0, pen) - taxWith(inc, p, amt, pen)));
+
+// Hand-worked, no engine: Ontario $50,000, $5,000 RRSP. 14% federal + 5.05% Ontario on
+// $5,000 = $952.50, plus the Ontario Health Premium step from $600 to $450 = $1,102.50.
+checks++;
+{
+  const r = generateTaxOptimization(50000, Province.ON).rrsp as { recommendedAmount: number; taxSavings: number };
+  if (r.recommendedAmount !== 5000 || Math.abs(r.taxSavings - 1102.5) > 1) failures.push(`Ontario $50,000: $${r.recommendedAmount} RRSP shown saving $${r.taxSavings}, worked by hand $1,102.50`);
+}
 
 for (const p of Object.values(Province) as string[]) {
   for (const inc of INCOMES) {
@@ -39,11 +56,16 @@ for (const p of Object.values(Province) as string[]) {
     const fTruth = saved(inc, p, f.recommendedAmount);
     if (Math.abs(f.taxSavings - fTruth) > 1) failures.push(`${p} $${inc}: FHSA $${f.recommendedAmount} shown saving $${f.taxSavings}, engine says $${fTruth}`);
 
+    // RRSP and FHSA together: one after the other, not both off the top dollars
+    checks++;
+    const both = saved(inc, p, r.recommendedAmount + f.recommendedAmount);
+    if (Math.abs(o.summary.totalPotentialSavings - both) > 1) failures.push(`${p} $${inc}: total shown $${o.summary.totalPotentialSavings}, engine says $${both} for RRSP + FHSA together, and nothing else belongs in it`);
+
     // "drop into a lower bracket" must be true when it is said
     if (r.tierRecommendation === 'tier.bracket') {
       checks++;
-      const after = inc - r.recommendedAmount;
-      const before = calculateMarginalRate(inc, p).combined, then = calculateMarginalRate(after - 500, p).combined;
+      // The rate once the recommended amount is in, from the engine, $500 past the edge
+      const before = calculateMarginalRate(inc, p).combined, then = (taxWith(inc, p, r.recommendedAmount + 500) - taxWith(inc, p, r.recommendedAmount + 1500)) / 1000;
       if (before - then < 0.009) failures.push(`${p} $${inc}: advice says the $${r.recommendedAmount} RRSP drops a bracket, but the rate goes ${(before * 100).toFixed(1)}% → ${(then * 100).toFixed(1)}%`);
     }
 
@@ -63,11 +85,6 @@ for (const p of Object.values(Province) as string[]) {
 const paCase = (inc: number, p: string, pen: number) => {
   const o = generateTaxOptimization(inc, p, pen);
   return o.rrsp as { recommendedAmount: number; maxDeductible: number; taxSavings: number; pensionAdjustment: number };
-};
-const penTax = (inc: number, p: string, pen: number) => {
-  const r = calculateFromAnnualSalary({ province: p, annualSalary: inc, payFrequency: PayFrequency.BI_WEEKLY,
-    deductions: { ltdPremium: 0, unionDues: 0, otherDeductions: 0, pension: pen / 26 } } as AnnualSalaryInputs);
-  return (r.federalTax + r.provincialTax) * 26;
 };
 {
   // The Manitoba pay stub (2026-11-07): $1,520.26 bi-weekly, $60.81 RPP each cheque.
@@ -94,12 +111,12 @@ for (const p of Object.values(Province) as string[]) {
     if (r.recommendedAmount < 0 || r.recommendedAmount > r.maxDeductible) failures.push(`${p} $${inc} RPP ${share * 100}%: recommends $${r.recommendedAmount} outside 0…${r.maxDeductible}`);
     // Savings are measured on income already reduced by the pension, by the engine itself.
     checks++;
-    const truth = Math.max(0, Math.floor(penTax(inc, p, pen) - penTax(inc - r.recommendedAmount, p, pen)));
+    const truth = Math.max(0, Math.floor(taxWith(inc, p, 0, pen) - taxWith(inc, p, r.recommendedAmount, pen)));
     if (Math.abs(r.taxSavings - truth) > 1) failures.push(`${p} $${inc} RPP ${share * 100}%: RRSP $${r.recommendedAmount} shown saving $${r.taxSavings}, engine with RPP says $${truth}`);
     for (const sc of calculateRRSPScenarios(inc, p, pen)) {
       checks++;
       if (sc.amount > r.maxDeductible) failures.push(`${p} $${inc} RPP: scenario $${sc.amount} above room $${r.maxDeductible}`);
-      const t = Math.max(0, Math.floor(penTax(inc, p, pen) - penTax(inc - sc.amount, p, pen)));
+      const t = Math.max(0, Math.floor(taxWith(inc, p, 0, pen) - taxWith(inc, p, sc.amount, pen)));
       if (Math.abs(sc.taxSavings - t) > 1) failures.push(`${p} $${inc} RPP: scenario $${sc.amount} saving $${sc.taxSavings}, engine with RPP says $${t}`);
     }
   }

@@ -22,6 +22,16 @@ export const metadata: Metadata = {
 const ENTRIES: { date: string; title: string; points: string[] }[] = [
   {
     date: '2027-01-01',
+    title: 'Two corrections: RRSP and FHSA savings, and two states in the North America ranking',
+    points: [
+      'The tax tips under your result understated what one RRSP or FHSA contribution saves, and the combined total could be too high or too low. In Ontario at $50,000, a $5,000 RRSP contribution saves $1,102; the page said $1,032. Take-home pay was never affected.',
+      'That total also included flat guesses for things like child care and a first home, for everyone. It now counts only RRSP and FHSA contributions, plus your employer match if you entered one.',
+      'At some salaries between $90,000 and $100,000 the page said an RRSP contribution would drop you into a lower tax bracket when it would not. It no longer does.',
+      'In the 2026 North America ranking, South Carolina\'s take-home was too high above $40,000 and Oregon\'s at $150,000. At $80,000, South Carolina moves from 15th to 26th.',
+    ],
+  },
+  {
+    date: '2027-01-01',
     title: 'The calculator is on 2027 rates',
     points: [
       'Federal, provincial and territorial income tax, CPP, EI, QPP and QPIP are all on their 2027 figures. The employee CPP rate drops from 5.95% to 5.75%; EI goes from 1.63% to 1.64%.',

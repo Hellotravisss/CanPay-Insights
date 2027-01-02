@@ -1,5 +1,5 @@
 {
- "updated": "2026-10-27",
+ "updated": "2027-01-01",
  "title": "North America take-home ranking, 2026",
  "persona": "Single, no dependants, salary only, paid bi-weekly; no pre-tax savings; no city or county income tax.",
  "method": {
@@ -19,8 +19,8 @@
   "canada": "canpay-insights (this repository)",
   "us": {
    "package": "@usapay/engine",
-   "version": "2026.1.0",
-   "commit": "00b81dc"
+   "version": "2027.1.0",
+   "commit": "394ffbb"
   }
  },
  "tiers": [
@@ -719,22 +719,13 @@
      "rank": 12
     },
     {
-     "code": "SC",
-     "country": "US",
-     "name": "South Carolina",
-     "gross": 60000,
-     "net": 49011.5,
-     "keptPct": 81.69,
-     "rank": 13
-    },
-    {
      "code": "LA",
      "country": "US",
      "name": "Louisiana",
      "gross": 60000,
      "net": 48976.25,
      "keptPct": 81.63,
-     "rank": 14
+     "rank": 13
     },
     {
      "code": "IA",
@@ -743,7 +734,7 @@
      "gross": 60000,
      "net": 48761.8,
      "keptPct": 81.27,
-     "rank": 15
+     "rank": 14
     },
     {
      "code": "VT",
@@ -752,7 +743,7 @@
      "gross": 60000,
      "net": 48751.18,
      "keptPct": 81.25,
-     "rank": 15
+     "rank": 14
     },
     {
      "code": "NM",
@@ -761,7 +752,16 @@
      "gross": 60000,
      "net": 48735.7,
      "keptPct": 81.23,
-     "rank": 17
+     "rank": 16
+    },
+    {
+     "code": "SC",
+     "country": "US",
+     "name": "South Carolina",
+     "gross": 60000,
+     "net": 48727.56,
+     "keptPct": 81.21,
+     "rank": 16
     },
     {
      "code": "MS",
@@ -770,7 +770,7 @@
      "gross": 60000,
      "net": 48722,
      "keptPct": 81.2,
-     "rank": 17
+     "rank": 16
     },
     {
      "code": "AR",
@@ -1328,22 +1328,13 @@
      "rank": 15
     },
     {
-     "code": "SC",
-     "country": "US",
-     "name": "South Carolina",
-     "gross": 80000,
-     "net": 62689.5,
-     "keptPct": 78.36,
-     "rank": 15
-    },
-    {
      "code": "AR",
      "country": "US",
      "name": "Arkansas",
      "gross": 80000,
      "net": 62637.55,
      "keptPct": 78.3,
-     "rank": 17
+     "rank": 16
     },
     {
      "code": "MS",
@@ -1352,7 +1343,7 @@
      "gross": 80000,
      "net": 62642,
      "keptPct": 78.3,
-     "rank": 17
+     "rank": 16
     },
     {
      "code": "PA",
@@ -1361,7 +1352,7 @@
      "gross": 80000,
      "net": 62598,
      "keptPct": 78.25,
-     "rank": 17
+     "rank": 16
     },
     {
      "code": "NM",
@@ -1370,7 +1361,7 @@
      "gross": 80000,
      "net": 62515.7,
      "keptPct": 78.14,
-     "rank": 20
+     "rank": 19
     },
     {
      "code": "KY",
@@ -1379,7 +1370,7 @@
      "gross": 80000,
      "net": 62427.6,
      "keptPct": 78.03,
-     "rank": 21
+     "rank": 20
     },
     {
      "code": "NC",
@@ -1388,7 +1379,7 @@
      "gross": 80000,
      "net": 62426.73,
      "keptPct": 78.03,
-     "rank": 21
+     "rank": 20
     },
     {
      "code": "NE",
@@ -1397,7 +1388,7 @@
      "gross": 80000,
      "net": 62349.54,
      "keptPct": 77.94,
-     "rank": 23
+     "rank": 22
     },
     {
      "code": "WV",
@@ -1406,7 +1397,7 @@
      "gross": 80000,
      "net": 62335.1,
      "keptPct": 77.92,
-     "rank": 23
+     "rank": 22
     },
     {
      "code": "MO",
@@ -1415,7 +1406,7 @@
      "gross": 80000,
      "net": 62287.33,
      "keptPct": 77.86,
-     "rank": 23
+     "rank": 22
     },
     {
      "code": "VT",
@@ -1424,6 +1415,15 @@
      "gross": 80000,
      "net": 62252.68,
      "keptPct": 77.82,
+     "rank": 25
+    },
+    {
+     "code": "SC",
+     "country": "US",
+     "name": "South Carolina",
+     "gross": 80000,
+     "net": 62121.61,
+     "keptPct": 77.65,
      "rank": 26
     },
     {
@@ -1937,15 +1937,6 @@
      "rank": 18
     },
     {
-     "code": "SC",
-     "country": "US",
-     "name": "South Carolina",
-     "gross": 100000,
-     "net": 75717.5,
-     "keptPct": 75.72,
-     "rank": 19
-    },
-    {
      "code": "NC",
      "country": "US",
      "name": "North Carolina",
@@ -1970,7 +1961,7 @@
      "gross": 100000,
      "net": 75610.9,
      "keptPct": 75.61,
-     "rank": 22
+     "rank": 21
     },
     {
      "code": "NE",
@@ -1979,7 +1970,7 @@
      "gross": 100000,
      "net": 75509.54,
      "keptPct": 75.51,
-     "rank": 23
+     "rank": 22
     },
     {
      "code": "WV",
@@ -1988,7 +1979,7 @@
      "gross": 100000,
      "net": 75489.1,
      "keptPct": 75.49,
-     "rank": 23
+     "rank": 22
     },
     {
      "code": "MO",
@@ -1997,7 +1988,7 @@
      "gross": 100000,
      "net": 75417.33,
      "keptPct": 75.42,
-     "rank": 25
+     "rank": 24
     },
     {
      "code": "OK",
@@ -2006,7 +1997,7 @@
      "gross": 100000,
      "net": 75225.5,
      "keptPct": 75.23,
-     "rank": 26
+     "rank": 25
     },
     {
      "code": "MI",
@@ -2015,7 +2006,7 @@
      "gross": 100000,
      "net": 75180.75,
      "keptPct": 75.18,
-     "rank": 26
+     "rank": 25
     },
     {
      "code": "AL",
@@ -2024,7 +2015,7 @@
      "gross": 100000,
      "net": 75078.5,
      "keptPct": 75.08,
-     "rank": 28
+     "rank": 27
     },
     {
      "code": "CO",
@@ -2033,7 +2024,7 @@
      "gross": 100000,
      "net": 75048.4,
      "keptPct": 75.05,
-     "rank": 28
+     "rank": 27
     },
     {
      "code": "VT",
@@ -2042,7 +2033,7 @@
      "gross": 100000,
      "net": 74980.68,
      "keptPct": 74.98,
-     "rank": 30
+     "rank": 29
     },
     {
      "code": "GA",
@@ -2051,7 +2042,16 @@
      "gross": 100000,
      "net": 74938.5,
      "keptPct": 74.94,
-     "rank": 31
+     "rank": 30
+    },
+    {
+     "code": "SC",
+     "country": "US",
+     "name": "South Carolina",
+     "gross": 100000,
+     "net": 74936,
+     "keptPct": 74.94,
+     "rank": 30
     },
     {
      "code": "RI",
@@ -2060,7 +2060,7 @@
      "gross": 100000,
      "net": 74931.88,
      "keptPct": 74.93,
-     "rank": 31
+     "rank": 30
     },
     {
      "code": "MT",
@@ -2069,7 +2069,7 @@
      "gross": 100000,
      "net": 74890.9,
      "keptPct": 74.89,
-     "rank": 31
+     "rank": 30
     },
     {
      "code": "MD",
@@ -2573,15 +2573,6 @@
      "rank": 21
     },
     {
-     "code": "SC",
-     "country": "US",
-     "name": "South Carolina",
-     "gross": 150000,
-     "net": 107723.5,
-     "keptPct": 71.82,
-     "rank": 25
-    },
-    {
      "code": "MO",
      "country": "US",
      "name": "Missouri",
@@ -2606,7 +2597,7 @@
      "gross": 150000,
      "net": 107586.5,
      "keptPct": 71.72,
-     "rank": 28
+     "rank": 27
     },
     {
      "code": "CO",
@@ -2615,7 +2606,7 @@
      "gross": 150000,
      "net": 107239.4,
      "keptPct": 71.49,
-     "rank": 29
+     "rank": 28
     },
     {
      "code": "RI",
@@ -2624,7 +2615,7 @@
      "gross": 150000,
      "net": 107167.88,
      "keptPct": 71.45,
-     "rank": 29
+     "rank": 28
     },
     {
      "code": "UT",
@@ -2633,7 +2624,7 @@
      "gross": 150000,
      "net": 107116,
      "keptPct": 71.41,
-     "rank": 31
+     "rank": 30
     },
     {
      "code": "GA",
@@ -2642,7 +2633,16 @@
      "gross": 150000,
      "net": 107054.5,
      "keptPct": 71.37,
-     "rank": 31
+     "rank": 30
+    },
+    {
+     "code": "SC",
+     "country": "US",
+     "name": "South Carolina",
+     "gross": 150000,
+     "net": 106942,
+     "keptPct": 71.29,
+     "rank": 32
     },
     {
      "code": "MD",
@@ -2651,7 +2651,7 @@
      "gross": 150000,
      "net": 106874.88,
      "keptPct": 71.25,
-     "rank": 33
+     "rank": 32
     },
     {
      "code": "ID",
@@ -2856,8 +2856,8 @@
      "country": "US",
      "name": "Oregon",
      "gross": 150000,
-     "net": 100198.59,
-     "keptPct": 66.8,
+     "net": 99935.59,
+     "keptPct": 66.62,
      "rank": 56
     },
     {
@@ -3126,21 +3126,21 @@
      "rank": 9
     },
     {
-     "code": "SC",
-     "country": "US",
-     "name": "South Carolina",
-     "gross": 46490,
-     "net": 38860.09,
-     "keptPct": 83.59,
-     "rank": 9
-    },
-    {
      "code": "AK",
      "country": "US",
      "name": "Alaska",
      "gross": 61000,
      "net": 50922.5,
      "keptPct": 83.48,
+     "rank": 11
+    },
+    {
+     "code": "SC",
+     "country": "US",
+     "name": "South Carolina",
+     "gross": 46490,
+     "net": 38767.87,
+     "keptPct": 83.39,
      "rank": 12
     },
     {
